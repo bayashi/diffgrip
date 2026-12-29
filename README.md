@@ -10,7 +10,7 @@ Review diffs across multiple Git repositories in one place, and improve them in 
 
 ## Install diffgrip
 
-`diffgrip` is a single binary. Download the archive and put the binary on your `PATH`.
+Download the archive and just put the `diffgrip` binary on your `PATH`.
 
 ### Linux (x86-64)
 
