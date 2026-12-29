@@ -666,7 +666,7 @@ onBeforeUnmount(() => listeners.abort());
           <FileDiff
             :ref="(v) => keep(file.path, v)" :was="kept.files?.get(file.path)"
             :file="file" :split="settings.diffView === 'split' && roomy" :ignore-space="diff!.ignoreSpace" :edit-binary="settings.editBinary" :comments="commentsFor(file.path)" :draft-id="draftKey(repoId, scope, file.path)" :submit="submit" :to-text="commentText" :reply="reply"
-            :read-whole="() => api.wholeFile(repoId, scope, file, pairs[repoId])" @problem="complain"
+            :read-whole="() => api.wholeFile(repoId, scope, file, pairs[repoId])" :sizes="() => api.sizes(repoId, scope, file, pairs[repoId])" :image-url="(side) => api.imageUrl(repoId, scope, file, side, pairs[repoId])" @problem="complain"
             @view="view(file.path)" @edit="edit(file.path, $event)" @viewed="setViewed(file, $event)" @update="update" @remove="remove"
           />
         </LazyFiles>

@@ -21,7 +21,27 @@ var rawTypes = map[string]string{
 	".avif": "image/avif", ".bmp": "image/bmp", ".ico": "image/x-icon", ".svg": "image/svg+xml",
 }
 
-// raw gives a Markdown file, or an image in it, for the page to render.
+type fileSizes struct {
+	Old *int64 `json:"old,omitempty"` // bytes
+	New *int64 `json:"new,omitempty"`
+}
+
+func (s *Server) sizes(w http.ResponseWriter, r *http.Request, at place) {
+	q := r.URL.Query()
+	name, old := q.Get("path"), q.Get("oldPath")
+	if !inside(w, name) || old != "" && !inside(w, old) {
+		return
+	}
+	before, after, err := gitread.Sizes(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), name, old)
+	if err != nil {
+		diffError(w, err)
+		return
+	}
+	reply(w, http.StatusOK, fileSizes{before, after})
+}
+
+// raw gives a Markdown file or an image for the page to show. With side=old the
+// path is the one before the change.
 func (s *Server) raw(w http.ResponseWriter, r *http.Request, at place) {
 	q := r.URL.Query()
 	name := q.Get("path")
@@ -42,7 +62,7 @@ func (s *Server) raw(w http.ResponseWriter, r *http.Request, at place) {
 		storeError(w, err)
 		return
 	}
-	data, err := gitread.ReadRaw(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), name, views[at.root].Ignored, limit)
+	data, err := gitread.ReadRaw(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), name, q.Get("side") == "old", views[at.root].Ignored, limit)
 	switch {
 	case errors.Is(err, gitread.ErrNoFile):
 		fail(w, http.StatusNotFound, err.Error())

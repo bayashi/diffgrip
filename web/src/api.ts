@@ -170,6 +170,12 @@ export interface TreeFile {
   ignored?: boolean;
 }
 
+/** Bytes. A side is missing when the file is not there. */
+export interface FileSizes {
+  old?: number;
+  new?: number;
+}
+
 export interface FilePart {
   /** Missing when the file has no changes. */
   status?: DiffFile["status"];
@@ -297,6 +303,11 @@ const server = {
     if (!res.ok) throw new ApiError((await res.json().catch(() => ({}))).error ?? `Request failed (${res.status})`, res.status);
     return res.text();
   },
+  sizes: (repo: string, scope: Scope, f: Pick<DiffFile, "path" | "oldPath">, pair: Pair = {}) =>
+    call<FileSizes>("GET", `/repos/${repo}/sizes?${query({ scope, path: f.path, oldPath: f.oldPath, ...pair })}`),
+  /** One side of an image that changed. The hash makes the browser read it again after an edit. */
+  imageUrl: (repo: string, scope: Scope, f: DiffFile, side: Side, pair: Pair = {}) =>
+    `/api/repos/${repo}/raw?${query({ scope, path: side === "old" ? (f.oldPath ?? f.path) : f.path, side, hash: f.hash, ...pair })}`,
   /** Where the browser gets an image of a Markdown file. */
   rawUrl: (repo: string, scope: Scope, path: string, pair: Pair = {}) => `/api/repos/${repo}/raw?${query({ scope, path, ...pair })}`,
   branchState: (repo: string, pair: Pair = {}) => call<BranchState>("GET", `/repos/${repo}/branch-state?${query({ ...pair })}`),

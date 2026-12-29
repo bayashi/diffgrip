@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ThemedToken } from "shiki/core";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
-import type { Comment, DiffFile, Hunk, Line, NewComment, Side, ReplyChange } from "./api";
+import type { Comment, DiffFile, FileSizes, Hunk, Line, NewComment, Side, ReplyChange } from "./api";
+import BinaryChange from "./BinaryChange.vue";
 import CodeText from "./CodeText";
 import CommentThread from "./CommentThread.vue";
 import CopyButton from "./CopyButton.vue";
@@ -26,6 +27,8 @@ const props = defineProps<{
   toText: (id: string) => Promise<string>;
   reply: (comment: string, change: ReplyChange) => Promise<boolean>;
   readWhole: () => Promise<DiffFile>;
+  sizes: () => Promise<FileSizes>;
+  imageUrl: (side: Side) => string;
   /** How it was before the person went to another session. Counts only at the start. */
   was?: FilePlace;
 }>();
@@ -387,7 +390,7 @@ const after = (l: Line) => [
     <Transition :css="false" @enter="slide.enter" @leave="slide.leave">
       <div v-if="open">
         <p v-if="file.note" class="note">{{ file.note }}</p>
-        <p v-if="file.binary" class="note">Binary file</p>
+        <BinaryChange v-if="file.binary" :file="file" :sizes="sizes" :image-url="imageUrl" />
         <p v-else-if="file.tooLarge" class="note">This file is too large to show here. Choose View file to see it.</p>
         <p v-else-if="!file.hunks.length && !file.note" class="note">No content changes</p>
         <div v-else-if="file.hunks.length" class="scroll">

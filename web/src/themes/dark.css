@@ -11,6 +11,10 @@
   --plt-bg06: #14171c;
   --plt-bg07: #323843;
 
+  /* Squares behind an image */
+  --plt-img01: #323843;
+  --plt-img02: #232932;
+
   /* Session tabs */
   --plt-tab01: #14171c;
   --plt-tab02: #1b1f26;
