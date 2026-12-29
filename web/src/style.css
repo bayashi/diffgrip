@@ -107,7 +107,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .repos { margin: 0; padding: 0; list-style: none; }
 .repos > li { position: relative; margin-bottom: 2px; border-radius: 8px; }
 .repos > .open { background: var(--plt-bg01); }
-.repos > .lazy { content-visibility: auto; contain-intrinsic-size: auto 48px; }
+.repos > .lazy { content-visibility: auto; contain-intrinsic-size: auto 50px; }
 .repos.sorting { cursor: grabbing; user-select: none; }
 .repos.sorting button { cursor: inherit; }
 .repos > .held { opacity: 0.45; }
@@ -115,17 +115,18 @@ button:disabled { opacity: 0.5; cursor: default; }
 .repos > .before::before, .repos > .after::after { content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: 3px; border-radius: 2px; background: var(--plt-deco01); pointer-events: none; }
 .repos > .after::after { inset: auto 0 0; }
 .held-repo { position: fixed; z-index: 10; max-width: 320px; padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--plt-line01); border-radius: 6px; background: var(--plt-bg05); font-weight: 600; box-shadow: 0 4px 14px var(--plt-shade01); pointer-events: none; }
-.repo-head { position: relative; }
-.sticky .repo-head.expanded { position: sticky; top: var(--tools); z-index: 2; border-radius: 8px; background: var(--plt-bg04); }
-.sticky .open > .repo-head.expanded { background: var(--plt-bg01); }
+.repo-head { position: relative; border-radius: 8px; background: var(--plt-bg07); }
+.repo-head:not(:last-child) { border-radius: 8px 8px 0 0; } /* its files are below */
+.open > .repo-head { box-shadow: inset 2px 0 var(--plt-deco11); }
+.sticky .repo-head.expanded { position: sticky; top: var(--tools); z-index: 2; }
 .sticky .repo-head.expanded:has(> .menu) { z-index: 3; } /* its menu covers the headers below */
-.sticky .tree .entry { scroll-margin-top: calc(var(--tools) + 48 * var(--u)); } /* Tab does not stop under the header */
+.sticky .tree .entry { scroll-margin-top: calc(var(--tools) + 50 * var(--u)); } /* Tab does not stop under the header */
 .repo { padding: 3px 34px 3px 2px; border: 1px solid transparent; border-radius: 6px; }
 .repo-name { display: block; width: 100%; padding: 0; border: 0; background: none; font-size: var(--plt-text04); font-weight: 600; text-align: left; }
 .repo-name .mark { display: inline-block; width: calc(18 * var(--u)); text-align: center; color: var(--plt-ink02); }
 .open-comments { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: auto; color: var(--plt-deco03); font-weight: 600; }
 .repo-info .ref { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: calc(15 * var(--u)); }
-.repo-info { display: flex; align-items: center; gap: 5px; min-height: calc(17 * var(--u)); margin-top: 2px; padding-left: calc(18 * var(--u) - 1px); font-size: var(--plt-text05); color: var(--plt-ink02); }
+.repo-info { display: flex; align-items: center; gap: 5px; min-height: calc(17 * var(--u)); margin-top: 4px; padding-left: calc(18 * var(--u) - 1px); font-size: var(--plt-text05); color: var(--plt-ink02); }
 .count { margin-right: 2px; font-weight: 700; }
 .count.modified { color: var(--plt-mark01); }
 .count.added { color: var(--plt-mark02); }
@@ -262,7 +263,7 @@ button.entry:hover { background: var(--plt-state02); }
 .resizer:hover, .resizer:focus-visible { background: var(--plt-deco01); outline: 0; }
 
 .head { grid-area: 2 / 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; min-height: calc(var(--button) + 18px); padding: 8px 18px 10px; background: var(--plt-bg04); }
-.head-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.head-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: inset 0 -1.5px var(--plt-deco11); font-weight: 600; line-height: var(--button); }
 main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18px 18px 60px; }
 .viewer { grid-area: 3 / 2; z-index: 3; display: flex; flex-direction: column; min-width: 0; background: var(--plt-bg01); }
 .viewer .file-head { flex: none; border-radius: 0; border-bottom: 1px solid var(--plt-line01); }

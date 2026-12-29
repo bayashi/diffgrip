@@ -10,6 +10,7 @@
   --plt-bg04: #e8ebf0; /* Frame: open session tab and left pane */
   --plt-bg05: #ffffff; /* Raised: menus, dialogs, comment cards, repository name while dragging */
   --plt-bg06: #ffffff; /* Text fields */
+  --plt-bg07: #d9dde3; /* Band behind a repository name in the left pane */
 
   /* Session tabs */
   --plt-tab01: #d9dde3; /* Closed tab */
@@ -77,6 +78,7 @@
   --plt-deco08: #9aa4b2; /* Bar under the viewed count: the rest */
   --plt-deco09: #0061ff; /* Slider: thumb and the part before it */
   --plt-deco10: #d9dde3; /* Slider: the rest */
+  --plt-deco11: #0061ff; /* Line that marks the open repository: left edge in the left pane, underline in the right pane */
 
   /* Hover and pressed */
   --plt-state01: #f5f6f8; /* Menu item and folder, hover */
