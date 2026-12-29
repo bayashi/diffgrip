@@ -2,15 +2,19 @@
 <img src="web/public/favicon.svg" width="64" height="64" alt="diffgrip">
 </p>
 
-Review diffs across multiple Git repositories in one place, and improve them in conversation with your AI agent.
+**diffgrip** is a multi-repo diff viewer for you and your AI agents.
 
 <p align="center">
 <img src="screenshot/diffgrip-screenshot.png" alt="screenshot" />
 </p>
 
+* Lightweight, local, browser-based UI
+* One tab per task, so you can work on several in parallel
+* AI agents create a session for each task via MCP
+
 ## Install diffgrip
 
-`diffgrip` is a single binary. Download the archive and put the binary on your `PATH`.
+Download the archive and just put the **diffgrip** binary on your `PATH`.
 
 ### Linux (x86-64)
 
@@ -33,25 +37,15 @@ curl.exe -fL -o "$env:TEMP\diffgrip.zip" https://github.com/bayashi/diffgrip/rel
 tar.exe -xf "$env:TEMP\diffgrip.zip" -C "$env:LOCALAPPDATA\Microsoft\WindowsApps" diffgrip.exe
 ```
 
-### Build from source
-
-You need Git, Go 1.27 or later, Node.js 22.12 or later, and Make.
-
-```sh
-git clone https://github.com/bayashi/diffgrip.git
-cd diffgrip
-make build
-```
-
 ## Start
 
-Run `diffgrip` to just start.
+Run **diffgrip**, and it opens in your browser.
 
 ```sh
 diffgrip
 ```
 
-This opens the app in your browser, where you can add any repositories. Press Ctrl+C in the terminal to stop it.
+Add any repositories there. Press `Ctrl+C` in the terminal to stop **diffgrip**.
 
 | Option         |                                                                           |
 |----------------|---------------------------------------------------------------------------|
@@ -65,14 +59,12 @@ Run `diffgrip help` for all commands and options.
 ## Create a session from the command line
 
 ```sh
-# The repository of the current folder
+# Add the current directory as a repository and start
 diffgrip .
 
 # Two repositories, with a name for the session
 diffgrip --name "Login fix" ./api-repo ./web-repo
 ```
-
-This opens the session in your browser. When diffgrip is not running, it starts.
 
 | Option        |                                                |
 |---------------|------------------------------------------------|
@@ -91,12 +83,13 @@ claude mcp add --transport http --scope user diffgrip http://127.0.0.1:9949/mcp
 
 Then ask your agent,
 
-- "Show all your changes in diffgrip."  
-  The agent creates a session with every repository it changed, and gives you a link to see all the diffs in one place.
-- "Address my comments in diffgrip."  
-  The agent reads the comments that you wrote on the diffs, and marks them as resolved when they are done.
+> "Show all your changes in diffgrip."
 
-It gets four tools:
+The agent puts all its changes into one diffgrip session and gives you the link.
+
+> "Address my comments in diffgrip."
+
+The agent reads your comments in **diffgrip** and updates the code to address them.
 
 | MCP Tool           |                                                                                                                 |
 |--------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -105,7 +98,7 @@ It gets four tools:
 | `list_comments`    | Read the open comments in one session, or in one of its repositories.                                           |
 | `resolve_comments` | Mark comments as resolved. The open page updates right away.                                                    |
 
-Through these tools, the agent cannot edit or delete your comments, or change the sessions that exist.
+The agent never edits or deletes your comments or sessions.
 
 ## Clean up old comments
 
@@ -113,19 +106,27 @@ Through these tools, the agent cannot edit or delete your comments, or change th
 diffgrip prune
 ```
 
-This removes comments of finished branches and removed sessions, including open ones. It shows a list and asks first.
+Deletes comments of finished branches and removed sessions, even unresolved ones.
 
-## Development
+----------
 
-| Command      |                                                                                                                                      |
-|--------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `make dev`   | Start the app at http://127.0.0.1:4999 with hot reload. It also restarts the server when you change Go code. The API uses port 9994. |
-| `make run`   | Same as `make dev`, and open the page.                                                                                               |
-| `make mock`  | Start only the UI with sample data at http://127.0.0.1:5174.                                                                         |
-| `make test`  | Run the Go checks and tests.                                                                                                         |
-| `make build` | Build the binary.                                                                                                                    |
+## Build diffgrip
 
-Stop `diffgrip` before you run `make dev` or `make run`, because they use the same ports.
+You need Git, Go 1.27 or later, Node.js 22.12 or later, and Make.
+
+```sh
+git clone https://github.com/bayashi/diffgrip.git
+cd diffgrip
+make build
+```
+
+| make Command |                                                                                                                                 |
+|---------|--------------------------------------------------------------------------------------------------------------------------------------|
+| `dev`   | Start the app at http://127.0.0.1:4999 with hot reload. It also restarts the server when you change Go code. The API uses port 9994. |
+| `run`   | Same as `make dev`, and open the page.                                                                                               |
+| `mock`  | Start only the UI with sample data at http://127.0.0.1:5174.                                                                         |
+| `test`  | Run the Go checks and tests.                                                                                                         |
+| `build` | Build the binary.                                                                                                                    |
 
 ----------
 
