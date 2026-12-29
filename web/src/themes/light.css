@@ -1,0 +1,98 @@
+/* Light palette. Every palette is a plain value, never another palette. The notes
+   say what each one is for. "npm run check" compares the other themes with this file. */
+:root {
+  color-scheme: light;
+
+  /* Background */
+  --plt-bg01: #ffffff; /* Ground: right pane, open repository, single-file view */
+  --plt-bg02: #f5f6f8; /* Panel: file header, hunk header, comment area, quoted code */
+  --plt-bg03: #cdd3dc; /* Strip behind the session tabs */
+  --plt-bg04: #e8ebf0; /* Frame: open session tab and left pane */
+  --plt-bg05: #ffffff; /* Raised: menus, dialogs, comment cards, repository name while dragging */
+  --plt-bg06: #ffffff; /* Text fields */
+
+  /* Session tabs */
+  --plt-tab01: #d9dde3; /* Closed tab */
+  --plt-tab02: #e1e5eb; /* Closed tab, hover */
+  --plt-tab03: #4d5661; /* Text of closed tabs */
+  --plt-tab04: #9aa4b2; /* Outline of tabs, and the line they stand on */
+
+  /* Button faces */
+  --plt-face01: #5b6470; /* Action button */
+  --plt-face02: #8a5a00; /* Comments button */
+  --plt-face03: #ffffff; /* Text on face02 */
+  --plt-face04: #0061ff; /* + on a line number */
+  --plt-face05: #c81e1e; /* Red button */
+  --plt-face06: #ffffff; /* Text on face01, face04 and face05 */
+
+  /* Toggle: Uncommitted / Branch */
+  --plt-tgl01: #1c2128; /* Chosen side */
+  --plt-tgl02: #ffffff; /* Text on tgl01 */
+  --plt-tgl03: #ffffff; /* Other side */
+
+  /* Borders */
+  --plt-line01: #d9dde3; /* Borders and dividers */
+  --plt-line02: #8a5a00; /* Border and resize handle of the field where a comment is written, same as Save */
+
+  /* Text */
+  --plt-ink01: #1c2128; /* Main text */
+  --plt-ink02: #5b6470; /* Quiet text: line numbers, hints, unchanged files */
+  --plt-ink03: #0061ff; /* Branch names, commit IDs, line number of a comment, pressed icon buttons */
+  --plt-ink04: #c81e1e; /* Error box */
+  --plt-ink05: #e00b0b; /* Failure: dialog and menu text */
+  --plt-ink06: #00852c; /* Success and choice: check marks, the other branch, number of viewed files */
+  --plt-ink07: color-mix(in srgb, #5b6470 72%, transparent); /* Files that Git ignores */
+
+  /* File marks */
+  --plt-mark01: #00852c; /* M: modified */
+  --plt-mark02: #0061ff; /* +: added */
+  --plt-mark03: #e00b0b; /* D: deleted */
+  --plt-mark04: #5b6470; /* R: renamed */
+
+  /* File status labels */
+  --plt-tag01: #00852c; /* MODIFIED */
+  --plt-tag02: #0061ff; /* ADDED */
+  --plt-tag03: #e00b0b; /* DELETED */
+  --plt-tag04: #5b6470; /* RENAMED */
+  --plt-tag05: #ffffff; /* Text on tag01 to tag04 */
+
+  /* Diff */
+  --plt-diff01: #e4f6e8; /* Added line */
+  --plt-diff02: #fdeaea; /* Deleted line */
+  --plt-diff03: #00852c; /* Number of added lines */
+  --plt-diff04: #e00b0b; /* Number of deleted lines */
+  --plt-diff05: #fff1c2; /* Lines selected for a comment */
+  --plt-diff06: #fff1c2; /* Lines chosen by number in the file view */
+  --plt-diff07: color-mix(in srgb, #00852c 25%, transparent); /* Changed words in an added line */
+  --plt-diff08: color-mix(in srgb, #e00b0b 20%, transparent); /* Changed words in a deleted line */
+
+  /* Decoration */
+  --plt-deco01: #0061ff; /* Focus outline, drop places, pane splitter */
+  --plt-deco02: #0061ff; /* Dot on a new session */
+  --plt-deco03: #8a5a00; /* Number of open comments */
+  --plt-deco04: #0061ff; /* Edge of a repository that was just added */
+  --plt-deco05: color-mix(in srgb, #0061ff 15%, transparent); /* Flash on a repository that was just added */
+  --plt-deco06: color-mix(in srgb, #5b6470 60%, transparent); /* Scrollbar thumb of the left pane */
+  --plt-deco07: #00852c; /* Bar under the viewed count: viewed part */
+  --plt-deco08: #9aa4b2; /* Bar under the viewed count: the rest */
+  --plt-deco09: #0061ff; /* Slider: thumb and the part before it */
+  --plt-deco10: #d9dde3; /* Slider: the rest */
+
+  /* Hover and pressed */
+  --plt-state01: #f5f6f8; /* Menu item and folder, hover */
+  --plt-state02: color-mix(in srgb, #5b6470 15%, transparent); /* Tree row, hover */
+  --plt-state03: color-mix(in srgb, #1c2128 6%, transparent); /* Commit, hover */
+  --plt-state04: color-mix(in srgb, #0061ff 18%, transparent); /* Commit, chosen */
+  --plt-state05: color-mix(in srgb, #1c2128 12%, transparent); /* Sort order, chosen; menu button, hover and open */
+  --plt-state06: color-mix(in srgb, #0061ff 15%, transparent); /* Show-more button, pressed icon button */
+  --plt-state07: color-mix(in srgb, #0061ff 35%, transparent); /* Show-more button, hover */
+
+  /* Shade */
+  --plt-shade01: color-mix(in srgb, #000000 35%, transparent); /* Shadow of what is being dragged, and of the error message */
+  --plt-shade02: color-mix(in srgb, #000000 20%, transparent); /* Shadow of menus */
+  --plt-shade03: color-mix(in srgb, #000000 40%, transparent); /* Dim layer behind dialogs */
+
+  /* Error message at the bottom left */
+  --plt-alert01: #c81e1e; /* Background */
+  --plt-alert02: #ffffff; /* Text */
+}

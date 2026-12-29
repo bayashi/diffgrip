@@ -1,0 +1,95 @@
+name: build-release
+
+# See .github/WORKFLOW-SPEC.md for the systems. A version tag makes a draft
+# release. Run it by hand to only build the files.
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: build web UI
+        run: make web
+
+      - name: run Go checks and tests
+        run: make test
+
+      # Go builds for every system from Linux.
+      - name: build binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p out/bin out/release
+          build() {
+            GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "-s -w" -o "out/bin/$1-$2/$3" .
+          }
+          build linux amd64 diffgrip
+          build darwin arm64 diffgrip
+          build windows amd64 diffgrip.exe
+
+      # Go reads the version from the tag.
+      - name: verify version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(out/bin/linux-amd64/diffgrip --version)
+          if [ "$version" != "diffgrip $GITHUB_REF_NAME" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but the binary says: $version"
+            git status --short
+            exit 1
+          fi
+
+      # No version in the names: the commands in README.md download the latest
+      # release by name.
+      - name: package
+        run: |
+          cp LICENSE out/
+          scripts/licenses.sh > out/THIRD_PARTY_LICENSES
+          tar -czf out/release/diffgrip-linux-amd64.tar.gz -C out/bin/linux-amd64 diffgrip -C ../.. LICENSE THIRD_PARTY_LICENSES
+          tar -czf out/release/diffgrip-macos-arm64.tar.gz -C out/bin/darwin-arm64 diffgrip -C ../.. LICENSE THIRD_PARTY_LICENSES
+          zip -j out/release/diffgrip-windows-amd64.zip out/bin/windows-amd64/diffgrip.exe out/LICENSE out/THIRD_PARTY_LICENSES
+          cd out/release
+          sha256sum -- * > checksums.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: out/release/
+          if-no-files-found: error
+
+  # Only this job can write to the repository, and it runs no code from packages.
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+
+      - name: create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes --title "diffgrip $GITHUB_REF_NAME" release/*

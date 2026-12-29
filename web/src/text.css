@@ -1,0 +1,29 @@
+/* Text sizes, by use. The note says what each palette is for. They are the same in
+   all themes. The numbers are pixels at the usual "Font size" in Settings, 14px.
+   --u in style.css is 1px then, and grows with the setting. */
+:root {
+  --plt-text01: calc(14 * var(--u)); /* Body: messages, menus, dialogs, comments */
+  --plt-text02: calc(18 * var(--u)); /* Title of a dialog */
+  --plt-text03: calc(16 * var(--u)); /* Title of the folder picker */
+  --plt-text04: calc(14 * var(--u)); /* Repository name in the left pane */
+  --plt-text05: calc(10 * var(--u)); /* Second line of a repository: counts and branch */
+  --plt-text06: calc(12 * var(--u)); /* File tree */
+  --plt-text07: calc(12 * var(--u)); /* Code: diff, single-file view, quoted code */
+  --plt-text08: calc(12 * var(--u)); /* File name above a diff */
+  --plt-text09: calc(10 * var(--u)); /* File status, such as MODIFIED */
+  --plt-text10: calc(12 * var(--u)); /* Buttons that are 24px high: +Add Repo, Comments, Uncommitted / Branch */
+  --plt-text11: calc(10 * var(--u)); /* Buttons and fields that are 18px high: Path, View file, Go to line, Render */
+  --plt-text12: calc(12 * var(--u)); /* Other action buttons: Save, Edit, Cancel, Remove */
+  --plt-text13: calc(12 * var(--u)); /* Viewed count */
+  --plt-text14: calc(12 * var(--u)); /* List of commits */
+  --plt-text15: calc(12 * var(--u)); /* Small notes: hints, times, labels in menus */
+  --plt-text16: calc(12 * var(--u)); /* Branch names to choose, and commit IDs */
+  --plt-text17: 1em; /* Branch name in a blue box, as large as the text around it */
+  --plt-text18: calc(12 * var(--u)); /* Numbers in a file header: +1 -0, lines */
+  --plt-text19: calc(14 * var(--u)); /* Arrows that show more lines */
+  --plt-text20: calc(14 * var(--u)); /* Rendered Markdown: text, and headings from the fourth level */
+  --plt-text21: calc(24 * var(--u)); /* Rendered Markdown: first heading */
+  --plt-text22: calc(20 * var(--u)); /* Rendered Markdown: second heading */
+  --plt-text23: calc(17 * var(--u)); /* Rendered Markdown: third heading */
+  --plt-text24: calc(12 * var(--u)); /* Rendered Markdown: code */
+}

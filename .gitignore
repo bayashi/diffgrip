@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+node_modules/
+/diffgrip
+/diffgrip.exe
+/web/dist/*
+!/web/dist/.gitkeep
+/.tools/
+/out/
+*.log

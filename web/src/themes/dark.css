@@ -1,0 +1,97 @@
+/* Dark palette. See light.css for what each one is for. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Background */
+  --plt-bg01: #14171c;
+  --plt-bg02: #1b1f26;
+  --plt-bg03: #0a0c0f;
+  --plt-bg04: #232932;
+  --plt-bg05: #14171c;
+  --plt-bg06: #14171c;
+
+  /* Session tabs */
+  --plt-tab01: #14171c;
+  --plt-tab02: #1b1f26;
+  --plt-tab03: #9aa4b2;
+  --plt-tab04: #4a5361;
+
+  /* Button faces */
+  --plt-face01: #4a5361;
+  --plt-face02: #f2b705;
+  --plt-face03: #14171c;
+  --plt-face04: #0061ff;
+  --plt-face05: #c81e1e;
+  --plt-face06: #ffffff;
+
+  /* Toggle: Uncommitted / Branch */
+  --plt-tgl01: #e2e6ec;
+  --plt-tgl02: #14171c;
+  --plt-tgl03: #14171c;
+
+  /* Borders */
+  --plt-line01: #323843;
+  --plt-line02: #f2b705;
+
+  /* Text */
+  --plt-ink01: #e2e6ec;
+  --plt-ink02: #9aa4b2;
+  --plt-ink03: #4a9eff;
+  --plt-ink04: #f28b82;
+  --plt-ink05: #ff5555;
+  --plt-ink06: #2bdc66;
+  --plt-ink07: color-mix(in srgb, #9aa4b2 65%, transparent);
+
+  /* File marks */
+  --plt-mark01: #2bdc66;
+  --plt-mark02: #4a9eff;
+  --plt-mark03: #ff5555;
+  --plt-mark04: #9aa4b2;
+
+  /* File status labels */
+  --plt-tag01: color-mix(in srgb, #2bdc66 50%, transparent);
+  --plt-tag02: color-mix(in srgb, #4a9eff 50%, transparent);
+  --plt-tag03: color-mix(in srgb, #ff5555 50%, transparent);
+  --plt-tag04: color-mix(in srgb, #9aa4b2 50%, transparent);
+  --plt-tag05: #ffffff;
+
+  /* Diff */
+  --plt-diff01: #14301f;
+  --plt-diff02: #3a1c20;
+  --plt-diff03: #2bdc66;
+  --plt-diff04: #ff5555;
+  --plt-diff05: #4a3c0c;
+  --plt-diff06: #4a3c0c;
+  --plt-diff07: color-mix(in srgb, #2bdc66 30%, transparent);
+  --plt-diff08: color-mix(in srgb, #ff5555 35%, transparent);
+
+  /* Decoration */
+  --plt-deco01: #4a9eff;
+  --plt-deco02: #4a9eff;
+  --plt-deco03: #f2b705;
+  --plt-deco04: #4a9eff;
+  --plt-deco05: color-mix(in srgb, #4a9eff 15%, transparent);
+  --plt-deco06: color-mix(in srgb, #9aa4b2 60%, transparent);
+  --plt-deco07: #2bdc66;
+  --plt-deco08: #4a5361;
+  --plt-deco09: #4a9eff;
+  --plt-deco10: #323843;
+
+  /* Hover and pressed */
+  --plt-state01: #1b1f26;
+  --plt-state02: color-mix(in srgb, #9aa4b2 15%, transparent);
+  --plt-state03: color-mix(in srgb, #e2e6ec 6%, transparent);
+  --plt-state04: color-mix(in srgb, #4a9eff 18%, transparent);
+  --plt-state05: color-mix(in srgb, #e2e6ec 12%, transparent);
+  --plt-state06: color-mix(in srgb, #4a9eff 15%, transparent);
+  --plt-state07: color-mix(in srgb, #4a9eff 35%, transparent);
+
+  /* Shade */
+  --plt-shade01: color-mix(in srgb, #0a0c0f 35%, transparent);
+  --plt-shade02: color-mix(in srgb, #0a0c0f 20%, transparent);
+  --plt-shade03: color-mix(in srgb, #0a0c0f 40%, transparent);
+
+  /* Error message at the bottom left */
+  --plt-alert01: #c81e1e;
+  --plt-alert02: #ffffff;
+}

@@ -1,0 +1,27 @@
+{
+  "name": "diffgrip-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "mock": "vite --mode mock --port 5174",
+    "check": "node scripts/check-themes.mjs && vue-tsc --noEmit",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@shikijs/langs": "^4.8.2",
+    "@shikijs/themes": "^4.8.2",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.5",
+    "shiki": "^4.8.2",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tm-grammars": "^1.34.5",
+    "tm-themes": "^1.12.13",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.4"
+  }
+}
