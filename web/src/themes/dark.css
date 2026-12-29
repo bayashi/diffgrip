@@ -9,6 +9,7 @@
   --plt-bg04: #232932;
   --plt-bg05: #14171c;
   --plt-bg06: #14171c;
+  --plt-bg07: #323843;
 
   /* Session tabs */
   --plt-tab01: #14171c;
@@ -76,6 +77,7 @@
   --plt-deco08: #4a5361;
   --plt-deco09: #4a9eff;
   --plt-deco10: #323843;
+  --plt-deco11: #4a9eff;
 
   /* Hover and pressed */
   --plt-state01: #1b1f26;
