@@ -1,8 +1,4 @@
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
-</p>
-
-<p align="center">
 <a href="../../README.md">English</a> |
 <a href="README-ja.md">日本語</a> |
 <a href="README-zh.md">中文</a> |
@@ -16,6 +12,14 @@
 <a href="README-id.md">Bahasa Indonesia</a> |
 한국어
 </p>
+
+&nbsp;
+
+<p align="center">
+<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+</p>
+
+<h1 align="center">diffgrip</h1>
 
 **diffgrip**은 당신과 AI 에이전트를 위한 멀티 저장소 diff 뷰어입니다.
 
