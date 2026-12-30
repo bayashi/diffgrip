@@ -24,6 +24,7 @@ import SettingsDialog from "./SettingsDialog.vue";
 import { applySize } from "./text";
 import { applyTheme } from "./theme";
 import RepoList from "./RepoList.vue";
+import { marking, SeenText } from "./seen";
 
 const sessions = ref<Session[]>();
 const session = ref(""); // its ID
@@ -467,7 +468,7 @@ async function openFile(id: string, path: string) {
   fileViews.get(path)?.reveal();
 }
 
-const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, allFiles: false, editBinary: false });
+const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, allFiles: false, editBinary: false });
 const pane = ref<HTMLElement>();
 const paneWidth = ref(0);
 const roomy = computed(() => paneWidth.value >= 800);
@@ -485,6 +486,7 @@ onBeforeUnmount(() => paneResizes.disconnect());
 const settingsOpen = ref(false);
 watch(() => settings.value.theme, applyTheme);
 watch(() => settings.value.fontSize, applySize);
+watch(() => settings.value.markUnseen, (on) => (marking.value = on));
 const changeSettings = async (change: Partial<Settings>) => {
   settings.value = { ...settings.value, ...change };
   const ok = await attempt(() => api.setSettings(change));
@@ -644,21 +646,21 @@ onBeforeUnmount(() => listeners.abort());
         <section v-if="adrift.length" class="file elsewhere">
           <p>Your unsaved comments are on files that are no longer in this diff. You can still finish and add them.</p>
           <div v-for="d in adrift" :key="d.key">
-            <strong class="path">{{ d.draft.path }}</strong>
+            <strong class="path"><SeenText :text="d.draft.path" /></strong>
             <DraftForm :id="d.key" :submit="submit" show-code />
           </div>
         </section>
         <section v-if="outside.length" class="file elsewhere">
           <p>These comments are on files outside this diff.</p>
           <div v-for="c in outside" :key="c.id">
-            <strong class="path">{{ c.path }}</strong>
+            <strong class="path"><SeenText :text="c.path" /></strong>
             <CommentThread :comment="c" :to-text="commentText" :reply="reply" show-code @update="update" @remove="remove" @edit="edit(c.path, $event)" />
           </div>
         </section>
         <details v-if="otherBranches.length" :key="`other:${repoId}`" class="file elsewhere" :open="otherBranches.some((c) => edits[c.id] !== undefined)">
           <summary>{{ otherBranches.length }} {{ otherBranches.length === 1 ? "comment" : "comments" }} from other branches</summary>
           <div v-for="c in otherBranches" :key="c.id">
-            <strong class="path">{{ c.path }}</strong>
+            <strong class="path"><SeenText :text="c.path" /></strong>
             <CommentThread :comment="c" :to-text="commentText" :reply="reply" show-code @update="update" @remove="remove" @edit="edit(c.path, $event)" />
           </div>
         </details>

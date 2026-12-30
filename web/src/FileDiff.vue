@@ -5,6 +5,7 @@ import type { Comment, DiffFile, FileSizes, Hunk, Line, NewComment, Side, ReplyC
 import { isSvg } from "./binary";
 import BinaryChange from "./BinaryChange.vue";
 import CodeText from "./CodeText";
+import { SeenText } from "./seen";
 import CommentThread from "./CommentThread.vue";
 import CopyButton from "./CopyButton.vue";
 import DraftForm from "./DraftForm.vue";
@@ -359,7 +360,7 @@ const after = (l: Line) => [
     <header class="file-head">
       <button class="toggle" :aria-expanded="open" @click="open = !open">
         <span aria-hidden="true">{{ open ? "▾" : "▸" }}</span>
-        <span class="path"><template v-if="file.oldPath">{{ file.oldPath }} → </template>{{ file.path }}</span>
+        <span class="path"><template v-if="file.oldPath"><SeenText :text="file.oldPath" /> → </template><SeenText :text="file.path" /></span>
       </button>
       <CopyButton icon short label="Path" :text="() => file.path" />
       <button v-if="open && expandable" class="whole" :aria-pressed="all" :title="all ? 'Show only the changes' : 'Show the whole file'" :aria-label="all ? 'Show only the changes' : 'Show the whole file'" @click="toggleAll">
@@ -407,9 +408,9 @@ const after = (l: Line) => [
                     <button v-if="hi" :title="`Show ${STEP} more lines below`" :aria-label="`Show ${STEP} more lines below line ${gaps[hi]!.from - 1}`" @click="grow(gaps[hi]!.from, gaps[hi]!.from + STEP - 1)">↓</button>
                     <button :title="`Show ${STEP} more lines above`" :aria-label="`Show ${STEP} more lines above line ${gaps[hi]!.to + 1}`" @click="grow(gaps[hi]!.to - STEP + 1, gaps[hi]!.to)">↑</button>
                   </template>
-                  <span v-if="sides" class="at">{{ h.header }}</span>
+                  <span v-if="sides" class="at"><SeenText :text="h.header" /></span>
                 </td>
-                <td v-if="!sides || !gaps[hi]!.size" :colspan="gaps[hi]!.size ? 1 : columns">{{ h.header }}</td>
+                <td v-if="!sides || !gaps[hi]!.size" :colspan="gaps[hi]!.size ? 1 : columns"><SeenText :text="h.header" /></td>
               </tr>
               <template v-for="(row, ri) in rows[hi]" :key="ri">
                 <tr v-if="!sides" :class="[row.lines[0]!.kind, { selected: selected(hi, row.lines[0]!) }]" @pointerenter="drag(hi, row)">

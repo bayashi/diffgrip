@@ -6,6 +6,7 @@ import { hasEditor } from "./editor";
 import { edits, lineLabel, replyKey, setEdit } from "./drafts";
 import CommentReplies from "./CommentReplies.vue";
 import RemoveButton from "./RemoveButton.vue";
+import { SeenText } from "./seen";
 
 const props = defineProps<{ comment: Comment; toText: (id: string) => Promise<string>; reply: (id: string, change: ReplyChange) => Promise<boolean>; showCode?: boolean; /** The file is deleted. */ gone?: boolean }>();
 const emit = defineEmits<{
@@ -53,7 +54,7 @@ watch(() => props.comment.body, (body) => body === draft.value?.trim() && setEdi
         {{ comment.resolvedBy === "ai" ? "Resolved by AI" : "Resolved" }}
       </label>
     </header>
-    <pre v-if="showCode && comment.code.some((l) => l.trim())" class="quote">{{ comment.code.join("\n") }}</pre>
+    <pre v-if="showCode && comment.code.some((l) => l.trim())" class="quote"><SeenText :text="comment.code.join('\n')" /></pre>
     <span v-if="draft !== undefined" class="field">
       <textarea
         :value="draft" rows="3" aria-label="Edit comment"

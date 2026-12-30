@@ -62,6 +62,10 @@ async function turn() {
           <input type="checkbox" :checked="settings.editBinary" @change="emit('change', { editBinary: ($event.target as HTMLInputElement).checked })" />
           Show "Open in Editor" for binaries
         </label>
+        <label class="check">
+          <input type="checkbox" :checked="settings.markUnseen" @change="emit('change', { markUnseen: ($event.target as HTMLInputElement).checked })" />
+          Mark invisible characters
+        </label>
       </SettingsSection>
       <EditorSetting @save="(command, args) => emit('editor', command, args)" />
       <SettingsSection title="Color Theme">

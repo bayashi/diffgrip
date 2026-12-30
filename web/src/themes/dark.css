@@ -69,6 +69,7 @@
   --plt-diff06: #4a3c0c;
   --plt-diff07: color-mix(in srgb, #2bdc66 30%, transparent);
   --plt-diff08: color-mix(in srgb, #ff5555 35%, transparent);
+  --plt-diff09: #ff5555;
 
   /* Decoration */
   --plt-deco01: #4a9eff;

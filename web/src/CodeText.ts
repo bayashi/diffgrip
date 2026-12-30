@@ -1,6 +1,7 @@
 import type { ThemedToken } from "shiki/core";
 import { h, type FunctionalComponent } from "vue";
 import type { Line } from "./api";
+import { seen } from "./seen";
 import type { Mark } from "./words";
 
 const SIGNS = { add: "+", del: "-", ctx: " " };
@@ -26,7 +27,7 @@ const CodeText: FunctionalComponent<{ line: Line; parts?: ThemedToken[]; marks?:
   const shown = marks?.length ? cut(plain, marks) : plain;
   return [
     h("span", { class: "sign" }, SIGNS[line.kind]),
-    shown.map((p, i) => (p.colored || p.changed ? h("span", { key: i, class: { tok: p.colored, changed: p.changed }, style: p.style }, p.text) : p.text)),
+    shown.map((p, i) => (p.colored || p.changed ? h("span", { key: i, class: { tok: p.colored, changed: p.changed }, style: p.style }, seen(p.text)) : seen(p.text))),
   ];
 };
 CodeText.props = ["line", "parts", "marks"];
