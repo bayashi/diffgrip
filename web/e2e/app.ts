@@ -44,14 +44,25 @@ export class App {
         await writeFile(join(root, path), text);
       }
     };
-    const git = (...args: string[]) => exec("git", ["-C", root, "-c", "user.name=E2E", "-c", "user.email=e2e@example.com", ...args], { env: this.env });
     await mkdir(root);
-    await git("init", "--quiet", "--initial-branch=main");
+    await this.git(root, "init", "--quiet", "--initial-branch=main");
     await write(committed);
-    await git("add", ".");
-    await git("commit", "--quiet", "--message=Start");
+    await this.git(root, "add", ".");
+    await this.git(root, "commit", "--quiet", "--message=Start");
     await write(changed);
     return root;
+  }
+
+  async git(root: string, ...args: string[]) {
+    await exec("git", ["-C", root, "-c", "user.name=E2E", "-c", "user.email=e2e@example.com", ...args], { env: this.env });
+  }
+
+  /** Calls the API that the page uses, to set up what a test needs. */
+  async call<T>(method: string, path: string, body?: unknown) {
+    const answer = await fetch(`${this.url}api/${path}`, { method, headers: { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const text = await answer.text();
+    if (!answer.ok) throw new Error(`${method} ${path}: ${answer.status} ${text}`);
+    return (text ? JSON.parse(text) : undefined) as T;
   }
 
   /** Runs a command that ends by itself. */
