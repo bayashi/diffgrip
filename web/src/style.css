@@ -85,7 +85,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .tab input { width: 180px; margin: 0 6px; padding: 2px 8px; border: 1px solid var(--plt-line01); border-radius: 6px; background: var(--plt-bg06); }
 .tabs-menu { padding: calc((var(--tab) - 22px) / 2) 4px 0; }
 .tabs-menu .menu { z-index: 5; top: calc(var(--tab) - 2px); right: auto; left: 4px; white-space: nowrap; }
-.tabs-menu .menu button { max-width: 250px; overflow: hidden; text-overflow: ellipsis; }
+.menu-title { max-width: 250px; margin: 0; padding: 4px 11px 2px; overflow: hidden; text-overflow: ellipsis; font-size: var(--plt-text15); color: var(--plt-ink02); }
 .tabs-menu .menu.flip { right: 4px; left: auto; }
 .side {
   grid-row: 2 / 4;
@@ -160,6 +160,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .menu button { display: block; width: 100%; border-color: transparent; background: none; text-align: left; }
 .menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--plt-line01); }
 .menu button:hover { background: var(--plt-state01); }
+.menu .agree { display: flex; justify-content: flex-end; margin: 0; padding: 4px 8px; color: inherit; }
+.menu .agree button { width: auto; background: var(--plt-face05); }
 .menu .failed { color: var(--plt-ink05); font-weight: 600; }
 .hint { margin: 2px 8px; font-size: var(--plt-text15); color: var(--plt-ink02); }
 .picker input { width: 100%; padding: 4px 8px; border: 1px solid var(--plt-line01); border-radius: 6px; background: var(--plt-bg06); }

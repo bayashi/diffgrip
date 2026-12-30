@@ -111,8 +111,11 @@ onBeforeUnmount(() => stop?.abort());
         <button @click="menu = false; emit('create')">+Session</button>
         <template v-if="open">
           <hr />
-          <button :title="`Rename ${open.name}`" @click="start(open)">Rename {{ open.name }}</button>
-          <button :title="`Remove ${open.name}`" @click="menu = false; removing = open">Remove {{ open.name }}</button>
+          <div role="group" :aria-label="open.name">
+            <p class="menu-title" :title="open.name">{{ open.name }}</p>
+            <button @click="start(open)">Rename</button>
+            <button @click="menu = false; removing = open">Remove</button>
+          </div>
         </template>
       </div>
     </div>
