@@ -145,6 +145,8 @@ make build
 
 ## License
 
+Copyright (c) 2027 Dai Okabayashi
+
 [The Artistic License 2.0](LICENSE)
 
 ## Author
