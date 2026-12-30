@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch, type Directive } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRaw, watch, type Directive } from "vue";
 import { api, type Pair, type Repo, type RepoStatus, type Scope, type TreeFile } from "./api";
 import { vCloseMenu } from "./directives";
 import { errorText } from "./errors";
@@ -8,7 +8,7 @@ import ChangeCounts from "./ChangeCounts.vue";
 import CopyButton from "./CopyButton.vue";
 import MenuIcon from "./MenuIcon.vue";
 import type { ListPlace } from "./places";
-import { counts } from "./tree";
+import { counts, matching } from "./tree";
 
 const props = defineProps<{
   repos: Repo[];
@@ -123,10 +123,43 @@ async function loadTree(id: string) {
   trees.value[id] = result;
   ticks.value[id] = tick;
 }
+const filters = ref<Record<string, string>>({ ...props.was?.filters }); // repositories whose filter box is open
+const filterOf = (id: string) => filters.value[id]?.trim() ?? "";
+const FOUND = 500; // files of a repository to draw at once
+const found = computed(() => {
+  const map: Record<string, { files: TreeFile[]; total: number }> = {};
+  for (const id of Object.keys(filters.value)) {
+    const tree = trees.value[id];
+    if (!filterOf(id) || !tree || typeof tree === "string") continue;
+    const files = matching(toRaw(tree), filterOf(id)); // a tree is only replaced as a whole, and watching each file is slow
+    map[id] = { files: files.slice(0, FOUND), total: files.length };
+  }
+  return map;
+});
+// Folders that the person opened or closed among the found files. The usual tree does not change with them.
+const foundFolders = ref<Record<string, Record<string, boolean>>>({});
+function setFilter(id: string, text?: string) {
+  if (text === undefined) delete filters.value[id];
+  else filters.value[id] = text;
+  delete foundFolders.value[id];
+}
+async function toggleFilter(id: string, e: Event) {
+  const head = (e.currentTarget as Element).closest(".repo-head")!;
+  setFilter(id, id in filters.value ? undefined : "");
+  await nextTick();
+  head.querySelector<HTMLElement>(".filter")?.focus({ preventScroll: true });
+}
+function foldFolder(id: string, path: string, open: boolean | null) {
+  if (!filterOf(id)) return emit("fold", id, path, open);
+  const folders = (foundFolders.value[id] ??= {});
+  if (open === null) delete folders[path];
+  else folders[path] = open;
+}
 function fold(id: string, open: boolean) {
   if (!open) {
     expanded.value.delete(id);
     oldTrees.delete(id);
+    setFilter(id);
     delete trees.value[id];
     delete ticks.value[id];
   } else if (!expanded.value.has(id)) {
@@ -149,7 +182,7 @@ watch(() => props.current, (id) => {
   if (id && id !== clicked) fold(id, true);
   clicked = "";
 }, { immediate: !props.was });
-defineExpose({ place: (): ListPlace => ({ expanded: expanded.value, trees: trees.value, ticks: ticks.value, statuses: { ...statuses.value } }) });
+defineExpose({ place: (): ListPlace => ({ expanded: expanded.value, filters: filters.value, trees: trees.value, ticks: ticks.value, statuses: { ...statuses.value } }) });
 
 function click(id: string, e: MouseEvent) {
   if (dragged) return;
@@ -291,6 +324,10 @@ const openText = (n: number) => `${n} open ${n === 1 ? "comment" : "comments"}`;
           </div>
         </div>
         <button class="more" :aria-label="`Menu for repository ${r.name}`" :aria-expanded="menu === r.id" @click="menu = menu === r.id ? '' : r.id"><MenuIcon /></button>
+        <button v-if="expanded.has(r.id)" class="more find" :title="r.id in filters ? 'Close the filter' : 'Filter files'" :aria-label="`Filter files of ${r.name}`" :aria-expanded="r.id in filters" @click="toggleFilter(r.id, $event)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+        </button>
+        <input v-if="expanded.has(r.id) && r.id in filters" class="filter" type="search" :value="filters[r.id]" placeholder="Filter files" :aria-label="`Filter files of ${r.name}`" autocomplete="off" spellcheck="false" @input="setFilter(r.id, ($event.target as HTMLInputElement).value)" @keydown.esc="setFilter(r.id)" />
         <div v-if="menu === r.id" v-close-menu="() => (menu = '')" class="menu">
           <fieldset>
             <legend>Show changes</legend>
@@ -308,7 +345,9 @@ const openText = (n: number) => `${n} open ${n === 1 ? "comment" : "comments"}`;
       <template v-if="expanded.has(r.id)">
         <p v-if="typeof trees[r.id] === 'string'" class="hint">{{ trees[r.id] }}</p>
         <p v-else-if="trees[r.id]?.length === 0 && notable(r.id)" class="hint">No changed files</p>
-        <FileTree v-else-if="trees[r.id]?.length" :repo="r.id" :tick="ticks[r.id]!" :files="trees[r.id] as TreeFile[]" :folders="r.folders" @fold="(path, open) => emit('fold', r.id, path, open)" @open="emit('open', r.id, $event)" @view="emit('view', r.id, $event)" />
+        <p v-else-if="trees[r.id]?.length && found[r.id]?.total === 0" class="hint">No matching files</p>
+        <FileTree v-else-if="trees[r.id]?.length" :repo="r.id" :tick="ticks[r.id]!" :files="found[r.id]?.files ?? (trees[r.id] as TreeFile[])" :found="!!filterOf(r.id)" :folders="filterOf(r.id) ? foundFolders[r.id] : r.folders" @fold="(path, open) => foldFolder(r.id, path, open)" @open="emit('open', r.id, $event)" @view="emit('view', r.id, $event)" />
+        <p v-if="found[r.id] && found[r.id]!.total > FOUND" class="hint">Showing {{ FOUND }} of {{ found[r.id]!.total.toLocaleString("en-US") }} files. Type more to narrow them down.</p>
       </template>
     </li>
   </ul>
