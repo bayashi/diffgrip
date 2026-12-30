@@ -56,7 +56,20 @@ export class App {
 
   /** Runs a command that ends by itself. */
   async run(...args: string[]) {
-    return exec(binary, args, { cwd: this.home, env: this.env, timeout: 10_000 });
+    return this.answer("", ...args);
+  }
+
+  /** The same, for a command that asks. */
+  async answer(input: string, ...args: string[]) {
+    const running = exec(binary, args, { cwd: this.home, env: this.env, timeout: 10_000 });
+    running.child.stdin!.end(input);
+    try {
+      return { code: 0, ...(await running) };
+    } catch (e) {
+      const failed = e as { code?: unknown; stdout: string; stderr: string };
+      if (typeof failed.code !== "number") throw e; // such as after the timeout
+      return { code: failed.code, stdout: failed.stdout, stderr: failed.stderr };
+    }
   }
 
   async start(args = ["--no-open", "--port", "0", "--port-mcp", "0"], cwd = this.home) {

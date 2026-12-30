@@ -92,3 +92,24 @@ test("a session made while diffgrip does not run opens at the next start", async
   await expect(page).toHaveTitle("Login fix");
   await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
 });
+
+test("a wrong command creates no session", async ({ stopped: app, page }) => {
+  const root = await app.repository("shop", { "cart.txt": "apple\n" }, {});
+  expect((await app.run("--no-open", "--name", "Taken", root)).code).toBe(0);
+  const refuse = async (reason: string, ...args: string[]) => {
+    const { code, stdout, stderr } = await app.run(...args);
+    expect({ code, stdout }, args.join(" ")).toEqual({ code: 1, stdout: "" });
+    expect(stderr).toContain(reason);
+  };
+
+  await refuse('a session named "Taken" already exists', "--no-open", "--name", "Taken", root);
+  await refuse("This folder does not exist.", "--no-open", root, "missing"); // the other one is fine
+  await refuse("the session was not created", "--no-open", root, app.home); // not a repository
+  await refuse("--name needs a repository", "--name", "Alone");
+  await refuse("have no effect here", "--no-open", "--port", "0", root);
+  await app.start();
+  await refuse("diffgrip is already running", "--port", "0", root);
+
+  await page.goto(app.url);
+  await expect(page.getByRole("navigation", { name: "Sessions" }).locator(".tab")).toHaveText(["Taken"]);
+});
