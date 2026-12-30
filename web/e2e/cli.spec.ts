@@ -76,3 +76,19 @@ test("a start with a repository works after diffgrip was killed", async ({ app, 
   await expect(page).toHaveTitle("Login fix");
   await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
 });
+
+test("a session made while diffgrip does not run opens at the next start", async ({ app, page }) => {
+  const root = await app.repository("shop", { "cart.txt": "apple\n" }, { "cart.txt": "banana\n" });
+  await app.stop();
+
+  const made = await app.run("--no-open", "--name", "Login fix", root); // it ends, so it did not start the app
+  expect(made.stdout).toBe("");
+  expect(made.stderr).toContain("diffgrip is not running.");
+  expect(await app.opened()).toEqual([]);
+
+  await app.start();
+  await page.goto(app.url);
+  await expect(page.getByRole("navigation", { name: "Sessions" }).locator(".tab")).toHaveCount(2);
+  await expect(page).toHaveTitle("Login fix");
+  await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
+});
