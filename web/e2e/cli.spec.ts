@@ -1,4 +1,6 @@
+import { writeFile } from "node:fs/promises";
 import { createServer, type AddressInfo } from "node:net";
+import { join } from "node:path";
 import { expect, saving, test } from "./app";
 
 test("a start with a repository opens its diff in a new session", async ({ stopped: app, page }) => {
@@ -14,6 +16,20 @@ test("a start with a repository opens its diff in a new session", async ({ stopp
   await expect(page.getByRole("button", { name: "Uncommitted" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "src/cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
   await expect(page.getByRole("region", { name: "new.txt" }).getByRole("row", { name: "cherry" })).toBeVisible();
+});
+
+test("a start with a repository without uncommitted changes opens its branch", async ({ stopped: app, page }) => {
+  const root = await app.repository("shop", { "cart.txt": "apple\n" }, {});
+  await app.git(root, "switch", "--quiet", "--create", "feature");
+  await writeFile(join(root, "cart.txt"), "banana\n");
+  await app.git(root, "commit", "--quiet", "--all", "--message=Change");
+  await app.start(["--port", "0", "--port-mcp", "0", root]);
+
+  await expect.poll(() => app.opened()).toHaveLength(1);
+  await page.goto((await app.opened())[0]!);
+  await expect(page.getByRole("button", { name: "Branch", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Uncommitted" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
 });
 
 test("a repository given while diffgrip runs goes to the running app", async ({ app, page }) => {
