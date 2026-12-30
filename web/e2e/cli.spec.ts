@@ -53,3 +53,26 @@ test("ports that are in use do not stop the start", async ({ stopped: app, page 
     other.close();
   }
 });
+
+test("Ctrl+C ends diffgrip while a page is open", async ({ app, browser }) => {
+  const other = await browser.newPage(); // page would report that it lost the app
+  const listening = other.waitForResponse((r) => r.url().endsWith("/api/events"));
+  await other.goto(app.url);
+  await listening;
+
+  expect(await app.stop("SIGINT")).toBe(0); // 1 when the connection of the page held it up
+  await other.close();
+});
+
+test("a start with a repository works after diffgrip was killed", async ({ app, page }) => {
+  const root = await app.repository("shop", { "cart.txt": "apple\n" }, { "cart.txt": "banana\n" });
+  await app.stop("SIGKILL");
+  await app.start(["--port", "0", "--port-mcp", "0", "--name", "Login fix", root]);
+
+  await expect.poll(() => app.opened()).toHaveLength(1);
+  const [address] = await app.opened();
+  expect(address!.split("#")[0]).toBe(app.url);
+  await page.goto(address!);
+  await expect(page).toHaveTitle("Login fix");
+  await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
+});

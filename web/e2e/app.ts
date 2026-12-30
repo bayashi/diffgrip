@@ -76,13 +76,14 @@ export class App {
     });
   }
 
-  async stop() {
+  /** Returns the exit code, or null when the signal ended it. */
+  async stop(signal: NodeJS.Signals = "SIGTERM") {
     const child = this.process;
     this.process = undefined;
-    if (!child || child.exitCode !== null || child.signalCode !== null) return;
-    const ended = new Promise((resolve) => child.once("exit", resolve));
-    child.kill();
-    await ended;
+    if (!child || child.exitCode !== null || child.signalCode !== null) return child?.exitCode;
+    const ended = new Promise<number | null>((resolve) => child.once("exit", resolve));
+    child.kill(signal);
+    return ended;
   }
 }
 
