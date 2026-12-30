@@ -54,3 +54,32 @@ test("the settings start with their defaults", async ({ app, page }) => {
   await expect(settings.getByRole("combobox", { name: "Color Theme" })).toHaveValue("system");
   await expect(settings.getByRole("slider", { name: "Font Size" })).toHaveValue("14");
 });
+
+test("changed settings are kept after another start", async ({ app, page }) => {
+  await page.goto(app.url);
+  const settings = page.getByRole("dialog", { name: "Settings" });
+  const open = async () => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    for (const name of ["Behavior", "Color Theme"]) await settings.getByRole("button", { name, exact: true }).click();
+  };
+  const saved = async (change: () => Promise<unknown>) => {
+    const answer = page.waitForResponse((r) => r.url().endsWith("/api/settings") && r.request().method() !== "GET");
+    await change();
+    expect((await answer).ok()).toBe(true);
+  };
+  const width = page.getByRole("separator", { name: "Sidebar width" });
+  await expect(width).toHaveAttribute("aria-valuenow", "350");
+  await saved(() => width.press("ArrowRight"));
+  await open();
+  await saved(() => settings.getByRole("combobox", { name: "Tab Action Location" }).selectOption("Right"));
+  await saved(() => settings.getByRole("combobox", { name: "Color Theme" }).selectOption("Dark"));
+
+  await page.goto("about:blank");
+  await app.stop();
+  await app.start();
+  await page.goto(app.url);
+  await expect(width).toHaveAttribute("aria-valuenow", "370");
+  await open();
+  await expect(settings.getByRole("combobox", { name: "Tab Action Location" })).toHaveValue("right");
+  await expect(settings.getByRole("combobox", { name: "Color Theme" })).toHaveValue("dark");
+});
