@@ -13,19 +13,11 @@ Français |
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** est une visionneuse de diffs multi-dépôts pour vous et vos agents IA.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="capture d'écran" />
-</p>
+## Points forts
 
 * Interface légère et locale, dans le navigateur
 * Un onglet par tâche, pour en mener plusieurs en parallèle

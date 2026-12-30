@@ -13,19 +13,11 @@ Deutsch |
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** ist ein Diff-Viewer für mehrere Repositorys, für dich und deine KI-Agenten.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="Screenshot" />
-</p>
+## Stärken
 
 * Schlanke, lokale Oberfläche im Browser
 * Ein Tab pro Aufgabe, damit du an mehreren parallel arbeiten kannst

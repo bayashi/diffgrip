@@ -13,19 +13,11 @@
 한국어
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip**은 당신과 AI 에이전트를 위한 멀티 저장소 diff 뷰어입니다.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="스크린샷" />
-</p>
+## 특장점
 
 * 로컬 브라우저에서 가볍게 동작하는 UI
 * 작업마다 탭을 나누어 여러 작업을 병렬로 진행

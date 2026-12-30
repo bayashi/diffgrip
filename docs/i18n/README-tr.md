@@ -13,19 +13,11 @@ Türkçe |
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip**, siz ve yapay zekâ ajanlarınız için çoklu depo destekli bir diff görüntüleyicisidir.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="ekran görüntüsü" />
-</p>
+## Öne çıkan özellikler
 
 * Hafif, yerel, tarayıcı tabanlı arayüz
 * Her görev için bir sekme; birden fazla görevde paralel çalışabilirsiniz

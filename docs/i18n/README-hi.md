@@ -13,19 +13,11 @@
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** आपके और आपके AI एजेंट के लिए एक multi-repo diff viewer है।
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="स्क्रीनशॉट" />
-</p>
+## खूबियाँ
 
 * हल्का, लोकल, ब्राउज़र में चलने वाला UI
 * हर काम के लिए एक टैब, ताकि आप कई काम साथ-साथ कर सकें

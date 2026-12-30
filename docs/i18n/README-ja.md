@@ -13,19 +13,11 @@
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** は、あなたと AI エージェントのための、複数リポジトリ対応の diff ビューアです。
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="スクリーンショット" />
-</p>
+## 特長
 
 * ローカルのブラウザで軽快に動く
 * 作業ごとにタブを分けて、並行して進められる
