@@ -2,6 +2,7 @@
 import type { ThemedToken } from "shiki/core";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, triggerRef, watch } from "vue";
 import { api, type FilePart, type Line, type Pair, type Scope } from "./api";
+import CodeText from "./CodeText";
 import CopyButton from "./CopyButton.vue";
 import { hasEditor } from "./editor";
 import { errorText } from "./errors";
@@ -12,6 +13,7 @@ import RenderedSvg from "./RenderedSvg.vue";
 import { isMarkdown, rendering } from "./render";
 import { linesText, parseLines, type LineRange } from "./lines";
 import type { ViewerPlace } from "./places";
+import { SeenText } from "./seen";
 import { row as rowSize } from "./text";
 
 // The parent gives every file its own key, so the file does not change while this is open.
@@ -362,7 +364,7 @@ watch(() => props.stamp, () => {
   <section class="viewer" :aria-label="path">
     <header class="file-head">
       <button class="back" @click="emit('close')">&lt; Back</button>
-      <span class="path"><template v-if="oldPath">{{ oldPath }} → </template>{{ path }}<template v-if="marked">:{{ linesText(marked) }}</template></span>
+      <span class="path"><template v-if="oldPath"><SeenText :text="oldPath" /> → </template><SeenText :text="path" /><template v-if="marked">:{{ linesText(marked) }}</template></span>
       <form v-if="info?.total" @submit.prevent="go">
         <input v-model="wanted" class="go" placeholder="Go to line" aria-label="Go to line" title="A line or a range, such as 120 or 120-135" pattern="\s*[Ll]?\d{1,9}(\s*-\s*[Ll]?\d{1,9})?\s*" autocomplete="off" spellcheck="false" />
       </form>
@@ -388,10 +390,7 @@ watch(() => props.stamp, () => {
           <div v-for="r in rows" :key="r.n" class="row" :class="[r.line?.kind, { chosen: isChosen(r.line) }]" :data-row="r.line && r.n" :style="r.line ? undefined : { height: `${ROW + extraOf(r.n)}px` }">
             <span v-if="twoSides" class="num">{{ r.line?.old }}</span>
             <span class="num pick" @mousedown.prevent @pointerdown="pick($event, r.line)">{{ numberOf(r.line) || "" }}</span>
-            <span class="code"><span class="sign">{{ r.line?.kind === "add" ? "+" : r.line?.kind === "del" ? "-" : " " }}</span><template
-                v-if="r.parts"
-              ><span v-for="(t, i) in r.parts" :key="i" class="tok" :style="t.htmlStyle">{{ t.content }}</span></template
-              ><template v-else>{{ r.line?.text }}</template></span>
+            <span class="code"><CodeText v-if="r.line" :line="r.line" :parts="r.parts" /></span>
           </div>
         </div>
       </div>

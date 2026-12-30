@@ -26,4 +26,5 @@
   --plt-text22: calc(20 * var(--u)); /* Rendered Markdown: second heading */
   --plt-text23: calc(17 * var(--u)); /* Rendered Markdown: third heading */
   --plt-text24: calc(12 * var(--u)); /* Rendered Markdown: code */
+  --plt-text25: calc(10 * var(--u)); /* Name of an invisible character, such as U+202E */
 }

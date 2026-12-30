@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { api } from "./api";
 import { errorText } from "./errors";
+import { SeenText, seenText } from "./seen";
 
 // Read only when the person opens the folder, because all of node_modules would be slow.
 const props = defineProps<{ repo: string; path: string; folders?: Record<string, boolean>; /** Changes when it should be read again. */ tick: number }>();
@@ -37,12 +38,12 @@ const isOpen = (path: string) => !!props.folders?.[path];
   <ul v-else class="tree">
     <li v-for="e in page" :key="e.path">
       <template v-if="e.folder">
-        <button class="entry folder ignored" :aria-expanded="isOpen(e.path)" :title="e.path" @click="emit('fold', e.path, isOpen(e.path) ? null : true)">
-          <span class="mark" aria-hidden="true">{{ isOpen(e.path) ? "▾" : "▸" }}</span>{{ e.name }}
+        <button class="entry folder ignored" :aria-expanded="isOpen(e.path)" :title="seenText(e.path)" @click="emit('fold', e.path, isOpen(e.path) ? null : true)">
+          <span class="mark" aria-hidden="true">{{ isOpen(e.path) ? "▾" : "▸" }}</span><SeenText :text="e.name" />
         </button>
         <IgnoredFolder v-if="isOpen(e.path)" :repo="repo" :path="e.path" :folders="folders" :tick="tick" @view="emit('view', $event)" @fold="(path, open) => emit('fold', path, open)" />
       </template>
-      <button v-else class="entry ignored" :title="e.path" @click="emit('view', e.path)"><span class="mark" />{{ e.name }}</button>
+      <button v-else class="entry ignored" :title="seenText(e.path)" @click="emit('view', e.path)"><span class="mark" /><SeenText :text="e.name" /></button>
     </li>
     <li v-if="rest"><button class="entry more-entries" @click="shown += PAGE"><span class="mark" />Show {{ Math.min(rest, PAGE).toLocaleString("en-US") }} more of {{ rest.toLocaleString("en-US") }}</button></li>
   </ul>

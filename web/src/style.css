@@ -433,6 +433,9 @@ table:not(.split) tr:hover .no button::before, .split .no:hover button::before, 
 .code { padding: 0 10px 0 calc(18 * var(--u)); text-indent: calc(-14 * var(--u)); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
 .sign { display: inline-block; width: calc(14 * var(--u)); text-indent: 0; color: var(--plt-ink02); user-select: none; }
 .tok { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+/* An inline-block, so that a character that turns the direction of text cannot reach the text around it. */
+.unseen-char { display: inline-block; margin: 0 1px; border-bottom: 1px solid; color: var(--plt-diff09); font-size: var(--plt-text25); line-height: 1.2; text-indent: 0; white-space: nowrap; }
+.unseen-char::before { content: attr(data-name); }
 .add { background: var(--plt-diff01); }
 .del { background: var(--plt-diff02); }
 .add .changed { background: var(--plt-diff07); }
