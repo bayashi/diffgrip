@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 line=$(printf '=%.0s' {1..80})
 [ -s web/dist/licenses.txt ] || { echo "web/dist/licenses.txt is missing" >&2; exit 1; }
 
-echo "diffgrip contains the software below. Its own license is in the file LICENSE."
+echo "diffgrip is Copyright (c) 2027 Dai Okabayashi. Its own license is in the file LICENSE."
+echo "It contains the software below."
 printf '\n%s\nGo %s\n\n' "$line" "$(go env GOVERSION)"
 cat "$(go env GOROOT)/LICENSE"
 
