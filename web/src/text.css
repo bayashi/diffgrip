@@ -11,7 +11,7 @@
   --plt-text07: calc(12 * var(--u)); /* Code: diff, single-file view, quoted code */
   --plt-text08: calc(12 * var(--u)); /* File name above a diff */
   --plt-text09: calc(10 * var(--u)); /* File status, such as MODIFIED */
-  --plt-text10: calc(12 * var(--u)); /* Buttons that are 24px high: +Add Repo, Comments, Uncommitted / Branch */
+  --plt-text10: calc(12 * var(--u)); /* Buttons that are 24px high: +Repo, Comments, Uncommitted / Branch */
   --plt-text11: calc(10 * var(--u)); /* Buttons and fields that are 18px high: Path, View file, Go to line, Render */
   --plt-text12: calc(12 * var(--u)); /* Other action buttons: Save, Edit, Cancel, Remove */
   --plt-text13: calc(12 * var(--u)); /* Viewed count */

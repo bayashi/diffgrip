@@ -8,7 +8,7 @@ test("the first start opens an empty session", async ({ app, page }) => {
   await expect(tabs).toHaveText(/^s[0-9a-f]{8}$/); // the ID, until the person gives a name
   const name = await tabs.innerText();
 
-  await expect(page.getByRole("button", { name: "+Add Repo" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "+Repo" })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Comments (0)" })).toBeDisabled();
   await expect(page.getByText("Drop Repo Here")).toBeVisible();
   await expect(page.getByRole("heading", { name: `No repositories in ${name}` })).toBeVisible();

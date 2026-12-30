@@ -636,7 +636,7 @@ onBeforeUnmount(() => {
 
     <nav class="side" :class="{ sticky: settings.stickyHeader }" :style="{ '--tools': `${toolsHeight}px` }" aria-label="Repositories">
       <div ref="tools" class="tools">
-        <button v-if="session" class="add-repo" :disabled="choosing || looking" @click="choose">{{ choosing ? "Choosing a folder…" : looking ? "Looking for the folder…" : "+Add Repo" }}</button>
+        <button v-if="session" class="add-repo" :disabled="choosing || looking" @click="choose">{{ choosing ? "Choosing a folder…" : looking ? "Looking for the folder…" : "+Repo" }}</button>
         <CopyButton v-if="session" class="primary" :disabled="!openCount" icon :label="`Comments (${openCount})`" title="Copy the open comments of all repositories in this session" :text="async () => (await api.sessionComments(session)).text" />
       </div>
       <RepoList
@@ -677,7 +677,7 @@ onBeforeUnmount(() => {
       </div>
       <div v-else-if="session && reposRead && !repos.length && !error" class="empty">
         <h2>No repositories in {{ nameOf(session) }}</h2>
-        <p>Drop a repository folder on this page, or choose +Add Repo on the left.</p>
+        <p>Drop a repository folder on this page, or choose +Repo on the left.</p>
       </div>
       <template v-if="repo">
         <CommitList v-if="branchState?.count && commitsOpen" :key="repoId" :state="branchState" :rows="settings.commitRows" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
