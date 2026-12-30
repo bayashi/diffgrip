@@ -27,7 +27,7 @@ onMounted(() => {
       <button @click="dialog!.close()">Cancel</button>
     </footer>
     <button class="close" aria-label="Close" @click="dialog!.close()">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
     </button>
   </dialog>
 </template>
