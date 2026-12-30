@@ -1,8 +1,4 @@
 <p align="center">
-<img src="web/public/favicon.svg" width="64" height="64" alt="diffgrip">
-</p>
-
-<p align="center">
 English |
 <a href="docs/i18n/README-ja.md">日本語</a> |
 <a href="docs/i18n/README-zh.md">中文</a> |
@@ -16,6 +12,14 @@ English |
 <a href="docs/i18n/README-id.md">Bahasa Indonesia</a> |
 <a href="docs/i18n/README-ko.md">한국어</a>
 </p>
+
+&nbsp;
+
+<p align="center">
+<img src="web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+</p>
+
+<h1 align="center">diffgrip</h1>
 
 **diffgrip** is a multi-repo diff viewer for you and your AI agents.
 
