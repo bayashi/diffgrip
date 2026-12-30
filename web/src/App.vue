@@ -287,6 +287,17 @@ async function reloadSessions(want = session.value) {
   await openSession(nameOf(want) ? want : (sessions.value[0]?.id ?? ""));
 }
 const refresh = () => Promise.all([reloadSessions(), loadDiff()]);
+const fetching = ref(false);
+/** For the button only: a reload that nobody asked for must not use the network. */
+async function reload() {
+  const id = repoId.value;
+  void refresh(); // what is here already shows at once
+  if (!settings.value.fetchOnReload || !id || fetching.value) return;
+  fetching.value = true;
+  const ok = await attempt(() => api.fetch(id));
+  fetching.value = false;
+  if (ok && id === repoId.value) await loadDiff();
+}
 
 const complain = (e: unknown) => warn(e instanceof ServerDown ? `diffgrip is not running. ${errorText(e)}` : errorText(e));
 async function attempt(fn: () => Promise<unknown>): Promise<boolean> {
@@ -496,7 +507,7 @@ async function openFile(id: string, path: string) {
   fileViews.get(path)?.reveal();
 }
 
-const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false });
+const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, fetchOnReload: false });
 const pane = ref<HTMLElement>();
 const paneWidth = ref(0);
 const roomy = computed(() => paneWidth.value >= 800);
@@ -610,7 +621,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="layout" :style="{ '--side': `${settings.sidebarWidth}px` }">
-    <button class="reload" :class="{ outdated }" aria-label="Reload" :title="outdated ? 'Reload to see new changes' : 'Reload'" :disabled="loading" @click="refresh">
+    <button class="reload" :class="{ outdated, loading }" aria-label="Reload" :title="fetching ? 'Fetching…' : outdated ? 'Reload to see new changes' : 'Reload'" :disabled="fetching" @click="reload">
       <svg viewBox="0 0 24 24" width="16.2" height="16.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19.76 13.94A8 8 0 1 1 17.66 6.34L20 8.7" /><path d="M20 3.7v5h-5" />
       </svg>

@@ -150,6 +150,7 @@ export interface Settings {
   stickyHeader: boolean;
   markUnseen: boolean;
   showSpaces: boolean;
+  fetchOnReload: boolean;
   /** What the tree shows in repositories where the person did not choose. */
   allFiles: boolean;
   /** Binary files have Open in Editor too. */
@@ -319,6 +320,8 @@ const server = {
   /** Where the browser gets an image. A new version makes it read the image again. */
   rawUrl: (repo: string, scope: Scope, path: string, pair: Pair = {}, version?: string) => `/api/repos/${repo}/raw?${query({ scope, path, version, ...pair })}`,
   branchState: (repo: string, pair: Pair = {}) => call<BranchState>("GET", `/repos/${repo}/branch-state?${query({ ...pair })}`),
+  /** Runs "git fetch". The server refuses unless fetchOnReload is on. */
+  fetch: (repo: string) => call<unknown>("POST", `/repos/${repo}/fetch`),
   /** false when it is not sure. */
   merged: (repo: string, pair: Pair = {}) => call<boolean>("GET", `/repos/${repo}/merged?${query({ ...pair })}`),
   branches: (repo: string) => call<string[]>("GET", `/repos/${repo}/branches`),
