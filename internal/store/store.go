@@ -399,6 +399,7 @@ type UI struct {
 	ShowSpaces   bool   `json:"showSpaces"`
 	AllFiles     bool   `json:"allFiles"`   // for repositories where the person did not choose
 	EditBinary   bool   `json:"editBinary"` // Open in Editor for binary files
+	TabAction    string `json:"tabAction"`  // where tabs have the button to remove a session: "left", "right" or "menu"
 	CommitRows   int    `json:"commitRows"` // how many commits the list shows without scrolling
 	// FetchOnReload lets the reload button run "git fetch".
 	FetchOnReload bool `json:"fetchOnReload"`
@@ -407,6 +408,8 @@ type UI struct {
 const minSidebar, maxSidebar = 200, 800
 const minFont, maxFont = 10, 18
 const minCommits, maxCommits = 1, 100 // the page gets 100 commits at most
+
+var tabActions = []string{"left", "right", "menu"} // the first is the default
 
 var themeName = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
 
@@ -431,6 +434,9 @@ func (s *Store) UI() (UI, error) {
 	}
 	if cfg.UI.CommitRows < minCommits || cfg.UI.CommitRows > maxCommits {
 		cfg.UI.CommitRows = 5
+	}
+	if !slices.Contains(tabActions, cfg.UI.TabAction) {
+		cfg.UI.TabAction = tabActions[0]
 	}
 	if cfg.UI.DiffView != "split" {
 		cfg.UI.DiffView = "unified"
@@ -460,6 +466,9 @@ func (s *Store) EditUI(edit func(*UI) error) error {
 		m["fetchOnReload"] = ui.FetchOnReload
 		if ui.DiffView == "unified" || ui.DiffView == "split" {
 			m["diffView"] = ui.DiffView
+		}
+		if slices.Contains(tabActions, ui.TabAction) {
+			m["tabAction"] = ui.TabAction
 		}
 		if themeName.MatchString(ui.Theme) {
 			m["theme"] = ui.Theme

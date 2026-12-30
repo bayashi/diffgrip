@@ -151,6 +151,8 @@ export interface Settings {
   markUnseen: boolean;
   showSpaces: boolean;
   fetchOnReload: boolean;
+  /** Where the session tabs have the button to remove a session. "menu" is no button. */
+  tabAction: "left" | "right" | "menu";
   /** How many commits the list shows without scrolling, 1 to 100. */
   commitRows: number;
   /** What the tree shows in repositories where the person did not choose. */
