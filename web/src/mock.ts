@@ -221,6 +221,7 @@ export const mock: Api = {
     return { path: name ? `/home/me/repos/${name}` : "" };
   },
   locate: async (name) => ({ paths: [`/home/me/repos/${name}`] }),
+  version: async () => "v0.1.0",
   settings: async () => copy(settings),
   setSettings: async (s) => void Object.assign(settings, s),
   editor: async () => ({ command: "code", args: ["-g", "{path}:{line}"], problem: "" }),
