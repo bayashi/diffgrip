@@ -22,7 +22,7 @@ const toggle = (d: Dir) => emit("fold", d.path, isOpen(d) === usual(d) ? !isOpen
   <ul class="tree">
     <li v-for="d in node.dirs" :key="d.path">
       <button class="entry folder" :class="{ ignored: d.ignored }" :aria-expanded="isOpen(d)" :title="seenText(d.path)" @click="toggle(d)">
-        <span class="mark" aria-hidden="true">{{ isOpen(d) ? "▾" : "▸" }}</span><SeenText :text="d.name" />/<span v-if="changed(d)" class="dots" role="img" :title="summary(d)" :aria-label="counts(d.changes).map((c) => c.text).join(', ')"><svg v-for="c in counts(d.changes)" :key="c.kind" :class="c.kind" viewBox="0 0 8 8"><circle cx="4" cy="4" r="2.75" /></svg></span>
+        <span class="mark fold-mark" aria-hidden="true">{{ isOpen(d) ? "▾" : "▸" }}</span><SeenText :text="d.name" />/<span v-if="changed(d)" class="dots" role="img" :title="summary(d)" :aria-label="counts(d.changes).map((c) => c.text).join(', ')"><svg v-for="c in counts(d.changes)" :key="c.kind" :class="c.kind" viewBox="0 0 8 8"><circle cx="4" cy="4" r="2.75" /></svg></span>
       </button>
       <IgnoredFolder v-if="d.ignored && isOpen(d)" :repo="repo" :path="d.path" :folders="folders" :tick="tick" @fold="(path, open) => emit('fold', path, open)" @view="emit('view', $event)" />
       <FileTree v-else-if="isOpen(d)" :repo="repo" :tick="tick" :dir="d" :folders="folders" :found="found" @fold="(path, open) => emit('fold', path, open)" @open="emit('open', $event)" @view="emit('view', $event)" />

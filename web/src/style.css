@@ -33,6 +33,7 @@ button {
 button:where(:hover:not(:disabled)) { background: color-mix(in srgb, currentColor, var(--plt-face01) 88%); }
 button:where(.tab *, .menu *, .no *, .repo-name, .reload, .gear, .folder, .entry, .toggle, .commit) { color: inherit; }
 button:disabled { opacity: 0.5; cursor: default; }
+.fold-mark { display: inline-block; transform: scale(1.35); } /* does not move the text next to it */
 :focus-visible { outline: 2px solid var(--plt-deco01); outline-offset: 1px; }
 .primary { background: var(--plt-face02); border-color: var(--plt-face02); color: var(--plt-face03); }
 .fill-red { background: var(--plt-face05); border-color: var(--plt-face05); color: var(--plt-face06); }

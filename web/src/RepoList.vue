@@ -310,7 +310,7 @@ const openText = (n: number) => `${n} open ${n === 1 ? "comment" : "comments"}`;
       <div class="repo-head" :class="{ expanded: expanded.has(r.id) }">
         <div class="repo" @pointerdown="hold(r, $event)">
           <button class="repo-name" :aria-expanded="expanded.has(r.id)" :aria-current="r.id === current" :title="`${r.name}\n${r.path}`" @click="click(r.id, $event)">
-            <span class="mark" aria-hidden="true">{{ expanded.has(r.id) ? "▾" : "▸" }}</span>{{ r.name }}
+            <span class="mark fold-mark" aria-hidden="true">{{ expanded.has(r.id) ? "▾" : "▸" }}</span>{{ r.name }}
           </button>
           <div class="repo-info" :title="hint(r.id)">
             <template v-if="!statuses[r.id]">…</template>
