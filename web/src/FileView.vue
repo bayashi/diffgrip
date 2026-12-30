@@ -6,7 +6,9 @@ import CopyButton from "./CopyButton.vue";
 import { hasEditor } from "./editor";
 import { errorText } from "./errors";
 import { highlightLines, type Colors } from "./highlight";
+import { isSvg } from "./binary";
 import RenderedMarkdown from "./RenderedMarkdown.vue";
+import RenderedSvg from "./RenderedSvg.vue";
 import { isMarkdown, rendering } from "./render";
 import { linesText, parseLines, type LineRange } from "./lines";
 import type { ViewerPlace } from "./places";
@@ -97,8 +99,8 @@ const rows = computed(() => {
 /** Both numbers are useful only when the two sides differ. */
 const twoSides = computed(() => ["modified", "renamed"].includes(info.value?.status ?? ""));
 // The rendered file has only the new side.
-const canRender = computed(() => isMarkdown(props.path) && !(info.value && (info.value.status === "deleted" || info.value.binary || info.value.tooLarge || !info.value.total)));
-const rendered = ref<InstanceType<typeof RenderedMarkdown>>();
+const canRender = computed(() => (isMarkdown(props.path) || isSvg(props.path)) && !(info.value && (info.value.status === "deleted" || info.value.binary || info.value.tooLarge || !info.value.total)));
+const rendered = ref<{ top: () => number }>();
 if (props.was) rendering.value = props.was.rendered !== undefined;
 const digits = computed(() => String(info.value?.total ?? 0).length);
 
@@ -394,7 +396,8 @@ watch(() => props.stamp, () => {
         </div>
       </div>
     </div>
-    <RenderedMarkdown v-if="canRender && rendering" ref="rendered" :repo="repo" :scope="scope" :pair="pair" :path="path" :stamp="stamp" :was="was?.rendered" @open="emit('open', $event)" />
+    <RenderedSvg v-if="canRender && rendering && isSvg(path)" ref="rendered" :repo="repo" :scope="scope" :pair="pair" :path="path" :version="info?.version" :was="was?.rendered" />
+    <RenderedMarkdown v-else-if="canRender && rendering" ref="rendered" :repo="repo" :scope="scope" :pair="pair" :path="path" :stamp="stamp" :was="was?.rendered" @open="emit('open', $event)" />
     </div>
   </section>
 </template>

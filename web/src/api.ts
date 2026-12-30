@@ -308,8 +308,8 @@ const server = {
   /** One side of an image that changed. The hash makes the browser read it again after an edit. */
   imageUrl: (repo: string, scope: Scope, f: DiffFile, side: Side, pair: Pair = {}) =>
     `/api/repos/${repo}/raw?${query({ scope, path: side === "old" ? (f.oldPath ?? f.path) : f.path, side, hash: f.hash, ...pair })}`,
-  /** Where the browser gets an image of a Markdown file. */
-  rawUrl: (repo: string, scope: Scope, path: string, pair: Pair = {}) => `/api/repos/${repo}/raw?${query({ scope, path, ...pair })}`,
+  /** Where the browser gets an image. A new version makes it read the image again. */
+  rawUrl: (repo: string, scope: Scope, path: string, pair: Pair = {}, version?: string) => `/api/repos/${repo}/raw?${query({ scope, path, version, ...pair })}`,
   branchState: (repo: string, pair: Pair = {}) => call<BranchState>("GET", `/repos/${repo}/branch-state?${query({ ...pair })}`),
   branches: (repo: string) => call<string[]>("GET", `/repos/${repo}/branches`),
   commentText: (repo: string, comment: string) => call<{ text: string }>("GET", `/repos/${repo}/comments-text?comment=${comment}`),

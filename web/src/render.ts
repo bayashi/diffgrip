@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-/** Whether Markdown files show rendered. It stays from file to file until the page is reloaded. */
+/** Whether Markdown and SVG files show rendered. It stays from file to file until the page is reloaded. */
 export const rendering = ref(false);
 
 export const isMarkdown = (path: string) => /\.(md|markdown|mdc)$/i.test(path);
