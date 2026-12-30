@@ -160,7 +160,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .menu button { display: block; width: 100%; border-color: transparent; background: none; text-align: left; }
 .menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--plt-line01); }
 .menu button:hover { background: var(--plt-state01); }
-.menu .agree { display: flex; justify-content: flex-end; margin: 0; padding: 4px 8px; color: inherit; }
+.menu .agree { display: flex; justify-content: flex-end; margin: 0; padding: 4px 11px; color: inherit; }
 .menu .agree button { width: auto; background: var(--plt-face05); }
 .menu .failed { color: var(--plt-ink05); font-weight: 600; }
 .hint { margin: 2px 8px; font-size: var(--plt-text15); color: var(--plt-ink02); }
@@ -236,10 +236,11 @@ button:disabled { opacity: 0.5; cursor: default; }
 .failure + .failure { margin-top: 12px; }
 .failure .path { overflow-wrap: anywhere; letter-spacing: 0; }
 
-.menu fieldset { margin: 0; padding: 6px 8px; border: 0; }
+.menu fieldset { margin: 0; padding: 6px 11px; border: 0; } /* 11: the padding and border of a button in a menu */
 .menu legend { padding: 0; font-size: var(--plt-text15); color: var(--plt-ink02); }
-.menu label { display: block; }
-.menu .check { padding: 4px 8px; white-space: nowrap; }
+.menu label { display: flex; align-items: center; gap: 6px; }
+.menu label input { flex: none; margin: 0; }
+.menu .check { padding: 4px 11px; white-space: nowrap; }
 
 .tree { margin: 0; padding: 0 0 0 14px; list-style: none; }
 .repos > li.fresh::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: 8px; background: var(--plt-deco05); box-shadow: inset 0 0 0 2px var(--plt-deco04); pointer-events: none; animation: fade 2.5s ease-in forwards; }
