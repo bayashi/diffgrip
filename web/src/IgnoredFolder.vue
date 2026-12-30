@@ -39,7 +39,7 @@ const isOpen = (path: string) => !!props.folders?.[path];
     <li v-for="e in page" :key="e.path">
       <template v-if="e.folder">
         <button class="entry folder ignored" :aria-expanded="isOpen(e.path)" :title="seenText(e.path)" @click="emit('fold', e.path, isOpen(e.path) ? null : true)">
-          <span class="mark" aria-hidden="true">{{ isOpen(e.path) ? "▾" : "▸" }}</span><SeenText :text="e.name" />
+          <span class="mark fold-mark" aria-hidden="true">{{ isOpen(e.path) ? "▾" : "▸" }}</span><SeenText :text="e.name" />
         </button>
         <IgnoredFolder v-if="isOpen(e.path)" :repo="repo" :path="e.path" :folders="folders" :tick="tick" @view="emit('view', $event)" @fold="(path, open) => emit('fold', path, open)" />
       </template>

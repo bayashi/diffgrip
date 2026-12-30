@@ -12,7 +12,7 @@ const pickFrom = (from: string) => emit("compare", { into: props.state.into, fro
 <template>
   <section class="branch-line" aria-label="Branch">
     <button class="count-commits" :disabled="!state.count" :aria-expanded="open && !!state.count" @click="emit('toggle')">
-      <span v-if="state.count" class="mark" aria-hidden="true">{{ open ? "▾" : "▸" }}</span>{{ state.count }} {{ state.count === 1 ? "commit" : "commits" }}
+      <span v-if="state.count" class="mark fold-mark" aria-hidden="true">{{ open ? "▾" : "▸" }}</span>{{ state.count }} {{ state.count === 1 ? "commit" : "commits" }}
     </button>
     into <BranchPicker :repo="repo" label="Into" :value="state.into" :current="state.current" :sort="sort" @sort="emit('sort', $event)" @pick="pickInto" />
     from <BranchPicker :repo="repo" label="From" :value="state.from" :note="merged ? `Merged into ${state.into}` : ''" :current="state.current" :sort="sort" @sort="emit('sort', $event)" @pick="pickFrom" />

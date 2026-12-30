@@ -359,7 +359,7 @@ const after = (l: Line) => [
   <section ref="root" class="file" :aria-label="file.path">
     <header class="file-head">
       <button class="toggle" :aria-expanded="open" @click="open = !open">
-        <span aria-hidden="true">{{ open ? "▾" : "▸" }}</span>
+        <span class="fold-mark" aria-hidden="true">{{ open ? "▾" : "▸" }}</span>
         <span class="path"><template v-if="file.oldPath"><SeenText :text="file.oldPath" /> → </template><SeenText :text="file.path" /></span>
       </button>
       <CopyButton icon short label="Path" :text="() => file.path" />

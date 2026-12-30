@@ -12,7 +12,7 @@ const flip = () => opened.delete(props.title) || opened.add(props.title);
 <template>
   <section>
     <h3>
-      <button class="fold" :aria-expanded="opened.has(title)" @click="flip"><span class="mark" aria-hidden="true">{{ opened.has(title) ? "▾" : "▸" }}</span>{{ title }}</button>
+      <button class="fold" :aria-expanded="opened.has(title)" @click="flip"><span class="mark fold-mark" aria-hidden="true">{{ opened.has(title) ? "▾" : "▸" }}</span>{{ title }}</button>
     </h3>
     <!-- Hidden, not removed, so that text that is not saved yet stays. -->
     <div v-show="opened.has(title)" class="inside"><slot /></div>
