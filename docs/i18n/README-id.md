@@ -17,6 +17,8 @@ Bahasa Indonesia |
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+Lihat diff dari banyak repositori di satu tempat
+
 ## Keunggulan
 
 * UI ringan dan lokal di browser

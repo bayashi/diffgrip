@@ -17,6 +17,8 @@
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+複数リポジトリ横断の差分をまとめて閲覧するツール
+
 ## 特長
 
 * ローカルのブラウザで軽快に動く
