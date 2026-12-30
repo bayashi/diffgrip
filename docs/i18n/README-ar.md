@@ -1,10 +1,6 @@
 <div dir="rtl">
 
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
-</p>
-
-<p align="center">
 <a href="../../README.md">English</a> |
 <a href="README-ja.md">日本語</a> |
 <a href="README-zh.md">中文</a> |
@@ -18,6 +14,14 @@
 <a href="README-id.md">Bahasa Indonesia</a> |
 <a href="README-ko.md">한국어</a>
 </p>
+
+&nbsp;
+
+<p align="center">
+<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+</p>
+
+<h1 align="center">diffgrip</h1>
 
 **diffgrip** عارض فروقات (diff) لعدة مستودعات، لك ولوكلاء الذكاء الاصطناعي لديك.
 
