@@ -121,6 +121,23 @@ async function loadDiff() {
   }
 }
 
+/** The diff that is known to be old. A newly loaded one is another object. */
+const stale = shallowRef<Diff>();
+const outdated = computed(() => !!diff.value && stale.value === diff.value);
+/** Milliseconds between two checks. After a slow one, it waits this many times as long as that took. */
+const CHECK_EVERY = 3000, CHECK_REST = 10;
+let checkTimer = 0;
+async function checkDiff() {
+  const start = performance.now();
+  const d = diff.value;
+  if (d && !outdated.value && !document.hidden && !loading.value && !commit.value) {
+    // A problem shows when the person reloads.
+    const now = await api.diffState(repoId.value, scope.value, pairs.value[repoId.value]).catch(() => d.state);
+    if (now !== d.state) stale.value = d;
+  }
+  if (!listeners.signal.aborted) checkTimer = window.setTimeout(checkDiff, Math.max(CHECK_EVERY, (performance.now() - start) * CHECK_REST));
+}
+
 const chosen = ref<LineRange>();
 const viewer = ref<InstanceType<typeof FileView>>();
 function view(path: string, lines?: LineRange) {
@@ -547,6 +564,7 @@ onMounted(async () => {
     tick.value++; // counts too
     void loadDiff();
   }, refresh, listeners.signal);
+  checkTimer = window.setTimeout(checkDiff, CHECK_EVERY);
   void attempt(loadEditor);
   if (await attempt(async () => (settings.value = await api.settings()))) {
     applyTheme(settings.value.theme);
@@ -573,13 +591,16 @@ window.addEventListener("hashchange", (e) => {
   if (lines && viewer.value && cut(e.newURL) === cut(e.oldURL)) void viewer.value.jump(lines);
   else location.reload();
 }, { signal: listeners.signal });
-onBeforeUnmount(() => listeners.abort());
+onBeforeUnmount(() => {
+  listeners.abort();
+  clearTimeout(checkTimer);
+});
 </script>
 
 <template>
   <div class="layout" :style="{ '--side': `${settings.sidebarWidth}px` }">
-    <button class="reload" aria-label="Reload" title="Reload" :disabled="loading" @click="refresh">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button class="reload" :class="{ outdated }" aria-label="Reload" :title="outdated ? 'Reload to see new changes' : 'Reload'" :disabled="loading" @click="refresh">
+      <svg viewBox="0 0 24 24" width="16.2" height="16.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19.76 13.94A8 8 0 1 1 17.66 6.34L20 8.7" /><path d="M20 3.7v5h-5" />
       </svg>
     </button>

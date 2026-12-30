@@ -102,6 +102,9 @@ button:disabled { opacity: 0.5; cursor: default; }
 .tools { flex-wrap: wrap; position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 6px; padding: 8px 0 10px; background: var(--plt-bg04); }
 .reload, .gear { position: absolute; z-index: 6; top: calc(var(--tab) / 2 - 6px); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-color: transparent; background: none; }
 .reload { left: 9px; }
+.reload.outdated svg { animation: turn 2.5s ease-in-out infinite; }
+@keyframes turn { 32%, to { transform: rotate(1turn); } } /* one turn in 0.8s, then a rest */
+@media (prefers-reduced-motion: reduce) { .reload.outdated { color: var(--plt-ink03); } .reload.outdated svg { animation: none; } }
 .gear { right: 9px; }
 .add-repo, .tools .primary, .scopes button { height: var(--button); padding: 0 10px; font-size: var(--plt-text10); }
 .repos { margin: 0; padding: 0; list-style: none; }

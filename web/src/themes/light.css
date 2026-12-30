@@ -42,7 +42,7 @@
   /* Text */
   --plt-ink01: #1c2128; /* Main text */
   --plt-ink02: #5b6470; /* Quiet text: line numbers, hints, unchanged files */
-  --plt-ink03: #0061ff; /* Branch names, commit IDs, line number of a comment, pressed icon buttons */
+  --plt-ink03: #0061ff; /* Branch names, commit IDs, line number of a comment, pressed icon buttons, reload button when motion is reduced */
   --plt-ink04: #c81e1e; /* Error box */
   --plt-ink05: #e00b0b; /* Failure: dialog and menu text */
   --plt-ink06: #00852c; /* Success and choice: check marks, the other branch, number of viewed files */

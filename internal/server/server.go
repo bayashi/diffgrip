@@ -13,6 +13,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/bayashi/diffgrip/internal/comment"
 	"github.com/bayashi/diffgrip/internal/gitread"
@@ -58,6 +59,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/repos/{repo}/branches", s.withRepo(s.branches))
 	mux.HandleFunc("GET /api/repos/{repo}/branch-state", s.withRepo(s.branchState))
 	mux.HandleFunc("GET /api/repos/{repo}/diff", s.withRepo(s.diff))
+	mux.HandleFunc("GET /api/repos/{repo}/diff-state", s.withRepo(s.diffState))
 	mux.HandleFunc("GET /api/repos/{repo}/diff-file", s.withRepo(s.diffFile))
 	mux.HandleFunc("GET /api/repos/{repo}/whole-file", s.withRepo(s.wholeFile))
 	mux.HandleFunc("GET /api/repos/{repo}/lines", s.withRepo(s.lines))
@@ -243,6 +245,18 @@ const maxDiffLines = 10_000
 
 func (s *Server) diff(w http.ResponseWriter, r *http.Request, at place) {
 	scope := gitread.Scope(r.URL.Query().Get("scope"))
+	// At the same time as the diff, because each can take a second on a slow disk.
+	state := make(chan string, 1)
+	start := time.Now()
+	go func() {
+		id, latest, err := gitread.State(r.Context(), at.root, scope, at.pair(r))
+		// The diff may have a file as it was before this. "" differs from every
+		// state. A time in the future is only a wrong clock.
+		if err != nil || latest.After(start) && !latest.After(time.Now()) {
+			id = ""
+		}
+		state <- id
+	}()
 	compared, err := gitread.Compare(r.Context(), at.root, scope, at.pair(r))
 	if err != nil {
 		diffError(w, err)
@@ -311,8 +325,17 @@ func (s *Server) diff(w http.ResponseWriter, r *http.Request, at place) {
 		}
 	}
 	reply(w, http.StatusOK, map[string]any{
-		"files": files, "comments": views, "ignoreSpace": noSpace,
+		"files": files, "comments": views, "ignoreSpace": noSpace, "state": <-state,
 	})
+}
+
+func (s *Server) diffState(w http.ResponseWriter, r *http.Request, at place) {
+	state, _, err := gitread.State(r.Context(), at.root, gitread.Scope(r.URL.Query().Get("scope")), at.pair(r))
+	if err != nil {
+		diffError(w, err)
+		return
+	}
+	reply(w, http.StatusOK, state)
 }
 
 func (s *Server) diffFile(w http.ResponseWriter, r *http.Request, at place) {
