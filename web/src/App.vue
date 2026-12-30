@@ -523,6 +523,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => paneResizes.disconnect());
 const settingsOpen = ref(false);
+watch(() => nameOf(session.value), (name) => (document.title = name || "diffgrip"));
 watch(() => settings.value.theme, applyTheme);
 watch(() => settings.value.fontSize, applySize);
 watch(() => settings.value.markUnseen, (on) => (marking.value = on));
