@@ -146,6 +146,7 @@ export interface Settings {
   ignoreSpace: boolean;
   diffView: "unified" | "split";
   stickyHeader: boolean;
+  markUnseen: boolean;
   /** What the tree shows in repositories where the person did not choose. */
   allFiles: boolean;
   /** Binary files have Open in Editor too. */

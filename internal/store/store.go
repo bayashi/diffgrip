@@ -395,6 +395,7 @@ type UI struct {
 	IgnoreSpace  bool   `json:"ignoreSpace"`
 	DiffView     string `json:"diffView"` // "unified" or "split"
 	StickyHeader bool   `json:"stickyHeader"`
+	MarkUnseen   bool   `json:"markUnseen"` // invisible characters
 	AllFiles     bool   `json:"allFiles"`   // for repositories where the person did not choose
 	EditBinary   bool   `json:"editBinary"` // Open in Editor for binary files
 }
@@ -409,6 +410,7 @@ func (s *Store) UI() (UI, error) {
 		UI UI `json:"ui"`
 	}
 	cfg.UI.StickyHeader = true // unless config.json says otherwise
+	cfg.UI.MarkUnseen = true
 	err := readJSON(s.ConfigPath(), &cfg)
 	if cfg.UI.SidebarWidth < minSidebar || cfg.UI.SidebarWidth > maxSidebar {
 		cfg.UI.SidebarWidth = 350
@@ -442,6 +444,7 @@ func (s *Store) EditUI(edit func(*UI) error) error {
 		m["session"] = ui.Session
 		m["ignoreSpace"] = ui.IgnoreSpace
 		m["stickyHeader"] = ui.StickyHeader
+		m["markUnseen"] = ui.MarkUnseen
 		m["allFiles"] = ui.AllFiles
 		m["editBinary"] = ui.EditBinary
 		if ui.DiffView == "unified" || ui.DiffView == "split" {

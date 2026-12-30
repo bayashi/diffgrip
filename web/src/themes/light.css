@@ -70,7 +70,7 @@
   --plt-diff06: #fff1c2; /* Lines chosen by number in the file view */
   --plt-diff07: color-mix(in srgb, #00852c 25%, transparent); /* Changed words in an added line */
   --plt-diff08: color-mix(in srgb, #e00b0b 20%, transparent); /* Changed words in a deleted line */
-  --plt-diff09: #c81e1e; /* Name of an invisible character, such as U+202E */
+  --plt-diff09: #c81e1e; /* Box in place of an invisible character */
 
   /* Decoration */
   --plt-deco01: #0061ff; /* Focus outline, drop places, pane splitter */
