@@ -47,7 +47,7 @@ func (s *Server) lines(w http.ResponseWriter, r *http.Request, at place) {
 		storeError(w, err)
 		return
 	}
-	f, err := gitread.ReadFile(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), path, old, s.noSpace(), views[at.root].Ignored)
+	f, err := gitread.ReadFile(r.Context(), at.root, gitread.Scope(q.Get("scope")), at.pair(r), path, old, s.noSpace(), views[at.root].Ignored)
 	if errors.Is(err, gitread.ErrNoFile) {
 		fail(w, http.StatusNotFound, err.Error())
 		return

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -53,6 +54,9 @@ type Session struct {
 	// Scope is the diff to show first, "uncommitted" or "branch". Without it, that
 	// is "uncommitted". What the person chose later is in Views.
 	Scope string `json:"scope,omitempty"`
+	// Into is the branch to compare with, by repository. The default branch is
+	// used for the others, and when the branch is gone.
+	Into map[string]string `json:"into,omitempty"`
 }
 
 func (s *Store) ConfigPath() string { return filepath.Join(s.ConfigDir, "config.json") }
@@ -71,6 +75,11 @@ func (s *Store) Sessions() ([]Session, error) {
 		for i, r := range p.Repos {
 			p.Repos[i] = cleanPath(r)
 		}
+		into := make(map[string]string, len(p.Into))
+		for r, branch := range p.Into {
+			into[cleanPath(r)] = branch
+		}
+		p.Into = into
 	}
 	return cfg.Sessions, nil
 }
@@ -112,6 +121,9 @@ func (s *Store) AddSession(add Session) (string, error) {
 		p := map[string]any{"id": id, "name": add.Name, "createdAt": time.Now().UTC().Format(time.RFC3339), "repos": []any{}}
 		if add.Scope != "" {
 			p["scope"] = add.Scope
+		}
+		if len(add.Into) > 0 {
+			p["into"] = add.Into
 		}
 		*ps = append(*ps, p)
 		for _, r := range add.Repos {
@@ -296,6 +308,9 @@ func (ps sessionList) removeRepo(i int, repo string) error {
 	repos, err := ps.repos(i)
 	if j := indexOf(repos, repo); j >= 0 {
 		ps[i]["repos"] = slices.Delete(repos, j, j+1)
+	}
+	if into, ok := ps[i]["into"].(map[string]any); ok {
+		maps.DeleteFunc(into, func(path string, _ any) bool { return cleanPath(path) == repo })
 	}
 	return err
 }

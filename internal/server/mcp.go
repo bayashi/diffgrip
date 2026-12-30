@@ -26,7 +26,7 @@ The person groups repositories into sessions. Call list_sessions with the paths 
 Call list_comments with the ID of a session to read its open comments. Address each comment in the code, then call resolve_comments with its ID.
 Tools take IDs. When you talk to the person, use the name of the session, because that is what they see.
 Do not resolve a comment that you did not address. Tell the person why instead.
-When the person should look at changes that you made, call create_session with the repositories that you changed and say whether you committed the changes, and give the person the link that it returns.
+When the person should look at changes that you made, call create_session with the repositories that you changed and say whether you committed the changes, and which branch they are for if that is not the default branch. Give the person the link that it returns.
 The person may give you a link to a place in diffgrip. Do not fetch it, because the page is empty without a browser. Read it: #SESSION/REPOSITORY/VIEW/INTO/FROM/FILE/LINES, where each part is URL-encoded and later parts can be empty or missing.
 SESSION is the ID of a session. REPOSITORY is the folder name of a repository in it, a hyphen and 8 more characters. Call list_sessions for its full path. FILE is relative to that path, and LINES is such as L35 or L35-L50.
 VIEW says which version the line numbers are from: "uncommitted" is the working directory, "commit:ID" is that commit, and "branch" is the latest commit of the branch FROM, or of the checked out branch when FROM is empty.`
@@ -59,9 +59,10 @@ type repoInfo struct {
 }
 
 type createSessionInput struct {
-	Name         string   `json:"name,omitempty" jsonschema:"A short name that tells the person what the changes are about. It is shown on a tab. Without it, the tab shows the ID."`
-	Repositories []string `json:"repositories" jsonschema:"Absolute paths of the working directories with the changes."`
-	Show         string   `json:"show" jsonschema:"The diff that the person sees first. Use \"uncommitted\" for changes that you did not commit, or \"branch\" for commits on the checked out branch that are not on the default branch."`
+	Name         string            `json:"name,omitempty" jsonschema:"A short name that tells the person what the changes are about. It is shown on a tab. Without it, the tab shows the ID."`
+	Repositories []string          `json:"repositories" jsonschema:"Absolute paths of the working directories with the changes."`
+	Show         string            `json:"show" jsonschema:"The diff that the person sees first. Use \"uncommitted\" for changes that you did not commit, or \"branch\" for commits on the checked out branch that are not on the branch they are compared with."`
+	Into         map[string]string `json:"into,omitempty" jsonschema:"The branch that each repository is compared with when the person looks at its commits. The keys are paths from repositories, and the values are branch names, such as origin/develop. Pass it for a repository when the checked out branch was started from another branch than the default branch. The others are compared with their default branch."`
 }
 
 type listCommentsInput struct {
@@ -275,13 +276,26 @@ func (s *Server) createAgentSession(ctx context.Context, _ *mcp.CallToolRequest,
 			roots = append(roots, root)
 		}
 	}
+	into := map[string]string{}
+	for p, branch := range in.Into {
+		root, err := gitread.Root(ctx, folders.Normalize(p))
+		switch {
+		case err != nil || !slices.Contains(roots, root):
+			bad = append(bad, fmt.Sprintf("%s: it is in into, but not in repositories", p))
+		case !gitread.HasBranch(ctx, root, branch):
+			bad = append(bad, fmt.Sprintf("%s: there is no branch %q", p, branch))
+		default:
+			into[root] = branch
+		}
+	}
 	if len(bad) > 0 {
+		slices.Sort(bad)
 		return nil, nil, fmt.Errorf("the session was not created:\n%s", strings.Join(bad, "\n"))
 	}
 	// An empty page would leave the person guessing, so check what they will see.
 	var empty []string
 	for _, root := range roots {
-		d, err := gitread.Changed(ctx, root, scope, gitread.Pair{})
+		d, err := gitread.Changed(ctx, root, scope, gitread.Pair{Into: into[root]})
 		var compare gitread.CompareError
 		switch {
 		case errors.As(err, &compare):
@@ -295,7 +309,7 @@ func (s *Server) createAgentSession(ctx context.Context, _ *mcp.CallToolRequest,
 	if len(empty) == len(roots) {
 		return nil, nil, fmt.Errorf("the session was not created, because there is nothing to see with show %q:\n%s", scope, strings.Join(empty, "\n"))
 	}
-	id, err := s.Store.AddSession(store.Session{Name: name, Repos: roots, Scope: string(scope)})
+	id, err := s.Store.AddSession(store.Session{Name: name, Repos: roots, Scope: string(scope), Into: into})
 	if errors.Is(err, store.ErrSessionExists) {
 		return nil, nil, fmt.Errorf("a session named %q already exists. Use another name, or leave it out. If the existing one has the same repositories, it already shows your changes", name)
 	}

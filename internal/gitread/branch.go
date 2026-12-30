@@ -64,6 +64,11 @@ func sides(ctx context.Context, dir string, p Pair) (into, from side, err error)
 	return into, from, err
 }
 
+func HasBranch(ctx context.Context, dir, name string) bool {
+	_, ok := branchCommit(ctx, dir, name)
+	return ok
+}
+
 // branchCommit accepts branch names only, not other revision syntax.
 func branchCommit(ctx context.Context, dir, name string) (string, bool) {
 	if name == "" || strings.ContainsAny(name, "~^:?*[\\ ") || strings.Contains(name, "..") || strings.Contains(name, "@{") {

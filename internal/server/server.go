@@ -1,6 +1,7 @@
 package server
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"io/fs"
@@ -192,9 +193,10 @@ func diffError(w http.ResponseWriter, err error) {
 	fail(w, code, err.Error())
 }
 
-func pair(r *http.Request) gitread.Pair {
+// pair falls back to the branch that the agent gave when it created the session.
+func (at place) pair(r *http.Request) gitread.Pair {
 	q := r.URL.Query()
-	return gitread.Pair{Into: q.Get("into"), From: q.Get("from")}
+	return gitread.Pair{Into: cmp.Or(q.Get("into"), at.session.Into[at.root]), From: q.Get("from")}
 }
 
 func (s *Server) branches(w http.ResponseWriter, r *http.Request, at place) {
@@ -207,7 +209,7 @@ func (s *Server) branches(w http.ResponseWriter, r *http.Request, at place) {
 }
 
 func (s *Server) branchState(w http.ResponseWriter, r *http.Request, at place) {
-	state, err := gitread.ReadBranchState(r.Context(), at.root, pair(r))
+	state, err := gitread.ReadBranchState(r.Context(), at.root, at.pair(r))
 	if err != nil {
 		diffError(w, err)
 		return
@@ -226,7 +228,7 @@ const maxDiffLines = 10_000
 
 func (s *Server) diff(w http.ResponseWriter, r *http.Request, at place) {
 	scope := gitread.Scope(r.URL.Query().Get("scope"))
-	compared, err := gitread.Compare(r.Context(), at.root, scope, pair(r))
+	compared, err := gitread.Compare(r.Context(), at.root, scope, at.pair(r))
 	if err != nil {
 		diffError(w, err)
 		return
@@ -304,7 +306,7 @@ func (s *Server) diffFile(w http.ResponseWriter, r *http.Request, at place) {
 	if !inside(w, path) || old != "" && !inside(w, old) {
 		return
 	}
-	compared, err := gitread.Compare(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r))
+	compared, err := gitread.Compare(r.Context(), at.root, gitread.Scope(q.Get("scope")), at.pair(r))
 	if err != nil {
 		diffError(w, err)
 		return
@@ -332,7 +334,7 @@ func (s *Server) wholeFile(w http.ResponseWriter, r *http.Request, at place) {
 			return
 		}
 	}
-	compared, err := gitread.Compare(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r))
+	compared, err := gitread.Compare(r.Context(), at.root, gitread.Scope(q.Get("scope")), at.pair(r))
 	if err != nil {
 		diffError(w, err)
 		return
@@ -438,7 +440,7 @@ func (s *Server) addComment(w http.ResponseWriter, r *http.Request, at place) {
 		var origin store.Comment
 		if scope := r.URL.Query().Get("scope"); scope != "" {
 			var err error
-			if origin.Branch, origin.Commit, err = gitread.Origin(r.Context(), at.root, gitread.Scope(scope), pair(r)); err != nil {
+			if origin.Branch, origin.Commit, err = gitread.Origin(r.Context(), at.root, gitread.Scope(scope), at.pair(r)); err != nil {
 				diffError(w, err)
 				return
 			}
