@@ -20,6 +20,7 @@ test("another start opens the same session", async ({ app, page }) => {
   await expect(tabs).toHaveCount(1);
   const name = await tabs.innerText();
 
+  await page.goto("about:blank"); // an open page reports that it lost the app
   await app.stop();
   await app.start();
   await page.goto(app.url);
