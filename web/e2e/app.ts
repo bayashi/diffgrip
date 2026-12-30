@@ -1,37 +1,73 @@
 import { test as base, expect } from "@playwright/test";
-import { spawn, type ChildProcess } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { execFile, spawn, type ChildProcess } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const binary = process.env.DIFFGRIP_BIN ?? fileURLToPath(new URL("../../out/e2e/diffgrip", import.meta.url));
+
+const exec = promisify(execFile);
 
 /** A diffgrip of its own, with an empty home folder, so that a test never sees the data of the person who runs it. */
 export class App {
   url = "";
+  output = ""; // of the last start, standard error too
   private process?: ChildProcess;
+  private readonly bin: string;
+  private readonly env: NodeJS.ProcessEnv;
 
-  constructor(readonly home: string) {}
+  constructor(readonly home: string) {
+    this.bin = join(home, "bin");
+    this.env = { PATH: `${this.bin}${delimiter}${process.env.PATH}`, HOME: home }; // no XDG_*, which would point outside
+  }
 
-  async start() {
-    const child = spawn(binary, ["--no-open", "--port", "0", "--port-mcp", "0"], {
-      cwd: this.home,
-      env: { PATH: process.env.PATH, HOME: this.home }, // no XDG_*, which would point outside
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+  /** Replaces the commands that open a browser, so that a test never opens a real one. */
+  async prepare() {
+    await mkdir(this.bin);
+    for (const name of ["xdg-open", "open"]) await writeFile(join(this.bin, name), `#!/bin/sh\necho "$1" >> "$HOME/opened"\n`, { mode: 0o755 });
+  }
+
+  /** The addresses that diffgrip opened in the browser. */
+  async opened() {
+    const text = await readFile(join(this.home, "opened"), "utf8").catch(() => "");
+    return text.split("\n").filter(Boolean);
+  }
+
+  /** Makes a repository with one commit. The changed files are not committed. */
+  async repository(name: string, committed: Record<string, string>, changed: Record<string, string>) {
+    const root = join(this.home, name);
+    const write = async (files: Record<string, string>) => {
+      for (const [path, text] of Object.entries(files)) {
+        await mkdir(dirname(join(root, path)), { recursive: true });
+        await writeFile(join(root, path), text);
+      }
+    };
+    const git = (...args: string[]) => exec("git", ["-C", root, "-c", "user.name=E2E", "-c", "user.email=e2e@example.com", ...args], { env: this.env });
+    await mkdir(root);
+    await git("init", "--quiet", "--initial-branch=main");
+    await write(committed);
+    await git("add", ".");
+    await git("commit", "--quiet", "--message=Start");
+    await write(changed);
+    return root;
+  }
+
+  async start(args = ["--no-open", "--port", "0", "--port-mcp", "0"], cwd = this.home) {
+    const child = spawn(binary, args, { cwd, env: this.env, stdio: ["ignore", "pipe", "pipe"] });
     this.process = child;
-    let output = "";
+    this.output = "";
     this.url = await new Promise<string>((resolve, reject) => {
       const read = (data: Buffer) => {
-        output += data;
-        const found = /running at (http:\S+)/.exec(output);
+        this.output += data;
+        const found = /running at (http:\S+)/.exec(this.output);
         if (found) resolve(found[1]!);
       };
       child.stdout.on("data", read);
       child.stderr.on("data", read);
       child.on("error", reject);
-      child.on("exit", (code) => reject(new Error(`diffgrip ended with ${code}:\n${output}`)));
+      child.on("exit", (code) => reject(new Error(`diffgrip ended with ${code}:\n${this.output}`)));
     });
   }
 
@@ -45,17 +81,22 @@ export class App {
   }
 }
 
-export const test = base.extend<{ app: App }>({
-  app: async ({}, use) => {
+/** stopped is the same app before its first start. */
+export const test = base.extend<{ stopped: App; app: App }>({
+  stopped: async ({}, use) => {
     const home = await mkdtemp(join(tmpdir(), "diffgrip-e2e-"));
     const app = new App(home);
     try {
-      await app.start();
+      await app.prepare();
       await use(app);
     } finally {
       await app.stop();
       await rm(home, { recursive: true, force: true });
     }
+  },
+  app: async ({ stopped }, use) => {
+    await stopped.start();
+    await use(stopped);
   },
   // Every test also checks that the page has no errors and stays off the network.
   page: async ({ page }, use) => {
