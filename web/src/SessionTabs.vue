@@ -105,7 +105,7 @@ onBeforeUnmount(() => stop?.abort());
   <nav ref="bar" class="tabs" aria-label="Sessions">
     <div
       v-for="p in sessions" :key="p.id" class="tab"
-      :class="[action, { current: p.id === current, target: p.id === target, held: p.id === held?.id, before: p.id === spot?.id && !spot.after, after: p.id === spot?.id && spot.after }]"
+      :class="[`action-${action}`, { current: p.id === current, target: p.id === target, held: p.id === held?.id, before: p.id === spot?.id && !spot.after, after: p.id === spot?.id && spot.after }]"
       :style="p.id === held?.id ? { transform: `translate(${held.dx}px, ${held.dy}px)` } : undefined" :data-session="p.id"
     >
       <form v-if="p.id === renaming" @submit.prevent="save">

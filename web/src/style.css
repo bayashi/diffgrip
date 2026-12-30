@@ -81,10 +81,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .tab.after::after { right: -4px; }
 .tab button { border: 0; background: none; }
 .tab-name { min-width: 0; height: 100%; padding: 0 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tab.left .tab-name { padding-left: 4px; }
-.tab.right .tab-name { padding-right: 4px; }
-.tab.left .tab-remove { order: -1; margin-left: 7px; }
-.tab.right .tab-remove { margin-right: 7px; }
+.tab.action-left .tab-name { padding-left: 4px; }
+.tab.action-right .tab-name { padding-right: 4px; }
+.tab.action-left .tab-remove { order: -1; margin-left: 7px; }
+.tab.action-right .tab-remove { margin-right: 7px; }
 .tab-remove { flex: none; height: 100%; padding: 0; color: var(--plt-ink02); }
 /* From the baseline to the middle of the letters, because fonts put them at different heights. */
 .tab-remove svg { --side: calc(8 * var(--u) + 10px); width: var(--side); height: var(--side); padding: 5px; border-radius: 5px; vertical-align: calc(0.6ex - var(--side) / 2); }
