@@ -680,7 +680,7 @@ onBeforeUnmount(() => {
         <p>Drop a repository folder on this page, or choose +Add Repo on the left.</p>
       </div>
       <template v-if="repo">
-        <CommitList v-if="branchState?.count && commitsOpen" :state="branchState" :rows="settings.commitRows" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
+        <CommitList v-if="branchState?.count && commitsOpen" :key="repoId" :state="branchState" :rows="settings.commitRows" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
         <p v-if="!diff && loading" class="empty">Loading…</p>
         <p v-if="diff && !diff.files.length" class="empty">{{ scope === "uncommitted" ? "No uncommitted changes." : "No changes here." }}</p>
         <p v-if="waiting.length" class="waiting">

@@ -369,7 +369,10 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .sort { display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 2px 8px 6px; color: var(--plt-ink02); font-size: var(--plt-text15); }
 .menu.branches .sort button { width: auto; padding: 1px 8px; border-radius: 6px; color: var(--plt-ink02); font: inherit; }
 .menu.branches .sort [aria-pressed="true"] { background: var(--plt-state05); color: var(--plt-ink01); }
-.commits { --row: calc(20.4 * var(--u) + 4px); max-height: calc(var(--rows) * var(--row) + 10px); margin: 0 0 18px; padding: 4px 0; overflow-y: auto; border: 1px solid var(--plt-line01); border-radius: 8px; list-style: none; scrollbar-width: thin; }
+.commits { --row: calc(20.4 * var(--u) + 4px); max-height: calc(var(--rows) * var(--row) + 10px); margin: 0; padding: 4px 0; overflow-y: auto; border: 1px solid var(--plt-line01); border-radius: 8px; list-style: none; scrollbar-width: thin; }
+.commit-list { position: relative; margin-bottom: 18px; }
+.commit-list .edge { position: absolute; right: 8px; bottom: -3px; left: 8px; height: 6px; border-radius: 3px; cursor: row-resize; touch-action: none; }
+.commit-list .edge:is(:hover, :focus-visible, .held) { background: var(--plt-deco01); outline: 0; }
 .commits li { height: var(--row); }
 .commits li.by { padding: 2px 12px; }
 .commit { display: flex; gap: 10px; width: 100%; padding: 2px 12px; border: 0; border-radius: 0; background: none; font-size: var(--plt-text14); text-align: left; }
