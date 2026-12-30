@@ -2,6 +2,7 @@
 import type { ThemedToken } from "shiki/core";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import type { Comment, DiffFile, FileSizes, Hunk, Line, NewComment, Side, ReplyChange } from "./api";
+import { isSvg } from "./binary";
 import BinaryChange from "./BinaryChange.vue";
 import CodeText from "./CodeText";
 import CommentThread from "./CommentThread.vue";
@@ -46,6 +47,8 @@ const firstChange = computed(() => {
   const i = lines.findIndex((l) => l.kind !== "ctx");
   return lines.slice(Math.max(i, 0)).find((l) => l.new)?.new ?? lines.findLast((l) => l.new)?.new ?? 1;
 });
+
+const drawn = computed(() => (isSvg(props.file.path) || isSvg(props.file.oldPath ?? "")) && (!!props.file.hunks.length || !!props.file.tooLarge));
 
 const LARGE = 1500;
 const size = computed(() => props.file.hunks.reduce((n, h) => n + h.lines.length, 0));
@@ -390,9 +393,9 @@ const after = (l: Line) => [
     <Transition :css="false" @enter="slide.enter" @leave="slide.leave">
       <div v-if="open">
         <p v-if="file.note" class="note">{{ file.note }}</p>
-        <BinaryChange v-if="file.binary" :file="file" :sizes="sizes" :image-url="imageUrl" />
-        <p v-else-if="file.tooLarge" class="note">This file is too large to show here. Choose View file to see it.</p>
-        <p v-else-if="!file.hunks.length && !file.note" class="note">No content changes</p>
+        <BinaryChange v-if="file.binary || drawn" :file="file" :sizes="sizes" :image-url="imageUrl" />
+        <p v-if="file.tooLarge && !file.binary" class="note">This file is too large to show here. Choose View file to see it.</p>
+        <p v-else-if="!file.binary && !file.hunks.length && !file.note" class="note">No content changes</p>
         <div v-else-if="file.hunks.length" class="scroll">
           <table :class="[{ dragging, split: sides }, sides && textSide]" :style="{ '--digits': Math.max(digits, 3) }" @pointerdown="pickSide">
             <colgroup v-if="sides"><col class="n" /><col /><col class="n" /><col /></colgroup>

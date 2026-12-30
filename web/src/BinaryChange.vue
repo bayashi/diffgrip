@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from "vue";
 import type { DiffFile, FileSizes, Side } from "./api";
-import { hasImage, MAX_IMAGE, sizesText } from "./binary";
+import { hasImage, isSvg, MAX_IMAGE, sizesText } from "./binary";
 
 const props = defineProps<{
   file: DiffFile;
@@ -46,24 +46,33 @@ const images = computed(() => {
   const s = sizes.value;
   if (!s) return [];
   return (["old", "new"] as const)
-    .filter((side) => s[side] !== undefined && hasImage(side === "old" ? (props.file.oldPath ?? props.file.path) : props.file.path))
-    .map((side) => ({ side, bytes: s[side]!, name: side === "old" ? "Before" : "After" }));
+    .map((side) => ({ side, bytes: s[side], name: side === "old" ? "Before" : "After", path: side === "old" ? (props.file.oldPath ?? props.file.path) : props.file.path }))
+    .filter((i) => i.bytes !== undefined && hasImage(i.path))
+    .map((i) => ({ ...i, bytes: i.bytes!, svg: isSvg(i.path) }));
 });
-function loaded(side: Side, e: Event) {
-  const { naturalWidth: w, naturalHeight: h } = e.target as HTMLImageElement;
+function loaded(side: Side, svg: boolean, e: Event) {
+  const img = e.target as HTMLImageElement;
+  const { naturalWidth: w, naturalHeight: h } = img;
   pixels[side] = `${w} × ${h}`;
+  // An SVG without width and height would fill the pane, and an icon can be too
+  // small to compare. 480 is the most that the style allows for any image.
+  if (svg && w && h) img.style.width = `${(w / h) * Math.min(480, Math.max(200, h))}px`;
 }
 </script>
 
 <template>
   <div ref="root">
-    <p class="note">Binary file<template v-if="sizes && sizesText(sizes)">, {{ sizesText(sizes) }}</template></p>
-    <div v-if="images.length" class="images">
+    <p v-if="file.binary" class="note">Binary file<template v-if="sizes && sizesText(sizes)">, {{ sizesText(sizes) }}</template></p>
+    <div v-if="images.length" class="images" :class="{ first: !file.binary }">
       <figure v-for="i in images" :key="i.side">
-        <figcaption><strong>{{ i.name }}</strong> <span v-if="pixels[i.side]">{{ pixels[i.side] }}</span></figcaption>
+        <figcaption>
+          <strong>{{ i.name }}</strong>
+          <!-- Browsers make up pixels for an SVG that has no width and height. -->
+          <span v-if="pixels[i.side] && !i.svg">{{ pixels[i.side] }}</span>
+        </figcaption>
         <p v-if="i.bytes > MAX_IMAGE">This image is larger than 20 MB.</p>
         <p v-else-if="broken[i.side]">Could not show this image.</p>
-        <img v-else :key="file.hash" :src="imageUrl(i.side)" :alt="`${file.path}, ${i.name.toLowerCase()}`" @load="loaded(i.side, $event)" @error="broken[i.side] = true" />
+        <img v-else :key="file.hash" :src="imageUrl(i.side)" :alt="`${file.path}, ${i.name.toLowerCase()}`" @load="loaded(i.side, i.svg, $event)" @error="broken[i.side] = true" />
       </figure>
     </div>
   </div>
