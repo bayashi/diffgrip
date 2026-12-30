@@ -9,7 +9,7 @@ async function sessionOf(app: App, name: string, root: string) {
   const [repo] = await app.call<{ id: string }[]>("GET", `sessions/${id}/repos`);
   const comment = (body: string, code: string) =>
     app.call("POST", `repos/${repo!.id}/comments?scope=uncommitted`, { path: "cart.txt", side: "new", startLine: 1, code: [code], body });
-  return { id, comment };
+  return { id, repo: repo!.id, comment };
 }
 
 test("prune asks first, and removes only what it lists", async ({ app, page }) => {
@@ -45,4 +45,31 @@ test("prune asks first, and removes only what it lists", async ({ app, page }) =
   await page.goto(`${app.url}#${kept.id}`);
   await expect(page.getByRole("button", { name: "Comments (1)" })).toBeEnabled();
   await expect(page.getByText("On an open branch")).toBeVisible();
+});
+
+test("prune finds deleted branches, and repositories that left their session", async ({ app, page }) => {
+  const root = await app.repository("shop", { "cart.txt": "apple\n" }, {});
+  const other = await app.repository("blog", { "cart.txt": "red\n" }, { "cart.txt": "blue\n" });
+  const shop = await sessionOf(app, "Shop", root);
+  await app.git(root, "switch", "--quiet", "--create", "tried");
+  await writeFile(join(root, "cart.txt"), "banana\n");
+  await shop.comment("On a deleted branch", "banana");
+  await app.git(root, "commit", "--quiet", "--all", "--message=Try");
+  await app.git(root, "switch", "--quiet", "main");
+  await app.git(root, "branch", "--quiet", "--delete", "--force", "tried");
+  await writeFile(join(root, "cart.txt"), "melon\n");
+  await shop.comment("On the default branch", "melon");
+  const blog = await sessionOf(app, "Blog", other);
+  await blog.comment("In a repository that left", "blue");
+  await app.call("DELETE", `repos/${blog.repo}`);
+
+  const { stdout } = await app.answer("y\n", "prune");
+  expect(stdout).toMatch(/gone +tried +1 comment \(1 open\)/);
+  expect(stdout).toContain(`Repositories that are no longer in their session\n  ${other} in Blog  1 comment (1 open)\n`);
+  expect(stdout).toContain("Removed 2 comments.");
+  expect((await app.run("prune")).stdout).toMatch(/^No comments from /);
+
+  await page.goto(`${app.url}#${shop.id}`);
+  await expect(page.getByRole("button", { name: "Comments (1)" })).toBeEnabled();
+  await expect(page.getByText("On the default branch")).toBeVisible();
 });
