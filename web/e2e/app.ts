@@ -54,6 +54,11 @@ export class App {
     return root;
   }
 
+  /** Runs a command that ends by itself. */
+  async run(...args: string[]) {
+    return exec(binary, args, { cwd: this.home, env: this.env, timeout: 10_000 });
+  }
+
   async start(args = ["--no-open", "--port", "0", "--port-mcp", "0"], cwd = this.home) {
     const child = spawn(binary, args, { cwd, env: this.env, stdio: ["ignore", "pipe", "pipe"] });
     this.process = child;

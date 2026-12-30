@@ -14,3 +14,23 @@ test("a start with a repository opens its diff in a new session", async ({ stopp
   await expect(page.getByRole("region", { name: "src/cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
   await expect(page.getByRole("region", { name: "new.txt" }).getByRole("row", { name: "cherry" })).toBeVisible();
 });
+
+test("a repository given while diffgrip runs goes to the running app", async ({ app, page }) => {
+  await page.goto(app.url);
+  const tabs = page.getByRole("navigation", { name: "Sessions" }).locator(".tab");
+  await expect(tabs).toHaveCount(1);
+  const shop = await app.repository("shop", { "cart.txt": "apple\n" }, { "cart.txt": "banana\n" });
+  const blog = await app.repository("blog", { "post.txt": "red\n" }, { "post.txt": "blue\n" });
+
+  const quiet = await app.run("--no-open", "--name", "From an agent", shop);
+  expect(quiet.stdout).toMatch(new RegExp(`^${app.url}#s[0-9a-f]{8}\n$`)); // only the address, for scripts
+  await expect(tabs).toHaveCount(2); // without a reload
+  expect(await app.opened()).toEqual([]);
+
+  const loud = await app.run("--name", "From a person", blog);
+  await expect(tabs).toHaveCount(3);
+  await expect.poll(() => app.opened()).toEqual([loud.stdout.trim().split("\n").at(-1)]);
+
+  await tabs.getByText("From an agent", { exact: true }).click();
+  await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
+});
