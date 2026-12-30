@@ -1,4 +1,4 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -142,5 +142,12 @@ export const test = base.extend<{ stopped: App; app: App }>({
     expect(problems).toEqual([]);
   },
 });
+
+/** Does something that changes a setting, and waits until it is saved. The page also saves other settings by itself. */
+export async function saving(page: Page, setting: string, change: () => Promise<unknown>) {
+  const answer = page.waitForResponse((r) => r.url().endsWith("/api/settings") && r.request().method() === "PUT" && setting in r.request().postDataJSON());
+  await change();
+  expect((await answer).ok()).toBe(true);
+}
 
 export { expect };

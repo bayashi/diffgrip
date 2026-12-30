@@ -1,4 +1,4 @@
-import { expect, test } from "./app";
+import { expect, saving, test } from "./app";
 
 test("the first start opens an empty session", async ({ app, page }) => {
   await page.goto(app.url);
@@ -14,17 +14,23 @@ test("the first start opens an empty session", async ({ app, page }) => {
   await expect(page.getByRole("heading", { name: `No repositories in ${name}` })).toBeVisible();
 });
 
-test("another start opens the same session", async ({ app, page }) => {
+test("another start opens the last session", async ({ app, page }) => {
   await page.goto(app.url);
   const tabs = page.getByRole("navigation", { name: "Sessions" }).locator(".tab");
   await expect(tabs).toHaveCount(1);
-  const name = await tabs.innerText();
+  // The second one, because the first tab opens when the last session is not known.
+  await page.getByRole("button", { name: "Session menu" }).click();
+  await saving(page, "session", () => page.getByRole("button", { name: "+Session" }).click());
+  await expect(tabs).toHaveCount(2);
+  const names = await tabs.allInnerTexts();
+  await expect(page).toHaveTitle(names[1]!);
 
   await page.goto("about:blank"); // an open page reports that it lost the app
   await app.stop();
   await app.start();
   await page.goto(app.url);
-  await expect(tabs).toHaveText([name]);
+  await expect(tabs).toHaveText(names);
+  await expect(page).toHaveTitle(names[1]!);
 });
 
 test("the settings start with their defaults", async ({ app, page }) => {
@@ -62,17 +68,12 @@ test("changed settings are kept after another start", async ({ app, page }) => {
     await page.getByRole("button", { name: "Settings" }).click();
     for (const name of ["Behavior", "Color Theme"]) await settings.getByRole("button", { name, exact: true }).click();
   };
-  const saved = async (change: () => Promise<unknown>) => {
-    const answer = page.waitForResponse((r) => r.url().endsWith("/api/settings") && r.request().method() !== "GET");
-    await change();
-    expect((await answer).ok()).toBe(true);
-  };
   const width = page.getByRole("separator", { name: "Sidebar width" });
   await expect(width).toHaveAttribute("aria-valuenow", "350");
-  await saved(() => width.press("ArrowRight"));
+  await saving(page, "sidebarWidth", () => width.press("ArrowRight"));
   await open();
-  await saved(() => settings.getByRole("combobox", { name: "Tab Action Location" }).selectOption("Right"));
-  await saved(() => settings.getByRole("combobox", { name: "Color Theme" }).selectOption("Dark"));
+  await saving(page, "tabAction", () => settings.getByRole("combobox", { name: "Tab Action Location" }).selectOption("Right"));
+  await saving(page, "theme", () => settings.getByRole("combobox", { name: "Color Theme" }).selectOption("Dark"));
 
   await page.goto("about:blank");
   await app.stop();
