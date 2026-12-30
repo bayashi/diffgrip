@@ -7,11 +7,18 @@ import SettingsSection from "./SettingsSection.vue";
 import { sizes } from "./text";
 import { themes, type Theme } from "./theme";
 
-defineProps<{ settings: Settings; /** The pane is wide enough for two sides. */ roomy: boolean }>();
+const props = defineProps<{ settings: Settings; /** The pane is wide enough for two sides. */ roomy: boolean }>();
 const emit = defineEmits<{ change: [change: Partial<Settings>]; editor: [command: string, args: string[]]; close: [] }>();
 
 const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value!.showModal());
+
+function setRows(event: Event) {
+  const box = event.target as HTMLInputElement;
+  const rows = box.value ? Math.min(Math.max(Math.round(Number(box.value)), 1), 100) : props.settings.commitRows;
+  box.value = String(rows);
+  if (rows !== props.settings.commitRows) emit("change", { commitRows: rows });
+}
 
 const explaining = ref(false);
 
@@ -57,6 +64,10 @@ async function turn() {
         <label class="check">
           <input type="checkbox" :checked="settings.allFiles" @change="emit('change', { allFiles: ($event.target as HTMLInputElement).checked })" />
           Show all files by default
+        </label>
+        <label class="number">
+          Commits shown without scrolling
+          <input type="number" min="1" max="100" :value="settings.commitRows" @change="setRows" />
         </label>
         <label class="check">
           <input type="checkbox" :checked="settings.fetchOnReload" aria-describedby="fetch-note" @change="emit('change', { fetchOnReload: ($event.target as HTMLInputElement).checked })" />

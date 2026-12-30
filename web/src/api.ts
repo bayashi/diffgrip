@@ -151,6 +151,8 @@ export interface Settings {
   markUnseen: boolean;
   showSpaces: boolean;
   fetchOnReload: boolean;
+  /** How many commits the list shows without scrolling, 1 to 100. */
+  commitRows: number;
   /** What the tree shows in repositories where the person did not choose. */
   allFiles: boolean;
   /** Binary files have Open in Editor too. */
