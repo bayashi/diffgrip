@@ -19,7 +19,7 @@ Türkçe |
 
 Birden fazla depodaki diff'leri tek bir yerde görüntüleyin
 
-## Öne çıkan özellikler
+## Özellikler
 
 * Hafif, yerel, tarayıcı tabanlı arayüz
 * Her görev için bir sekme; birden fazla görevde paralel çalışabilirsiniz
@@ -27,7 +27,7 @@ Birden fazla depodaki diff'leri tek bir yerde görüntüleyin
 
 ## diffgrip kurulumu
 
-Arşivi indirin ve **diffgrip** ikili dosyasını `PATH` üzerindeki bir dizine koyun, yeter.
+Arşivi indirip **diffgrip** ikili dosyasını `PATH` üzerindeki bir dizine koymanız yeterlidir.
 
 ### Linux (x86-64)
 
@@ -60,12 +60,12 @@ diffgrip
 
 Orada istediğiniz depoları ekleyin. **diffgrip**'i durdurmak için terminalde `Ctrl+C` tuşlarına basın.
 
-| Seçenek        |                                                                               |
-|----------------|-------------------------------------------------------------------------------|
-| `--port N`     | Sayfa için başka bir port kullanır. Varsayılan 4999 veya sonraki boş porttur. |
-| `--port-mcp N` | MCP sunucusu için başka bir port kullanır. Varsayılan 9949'dur.               |
-| `--no-open`    | Tarayıcıyı açmaz.                                                             |
-| `--version`    | Sürümü gösterir.                                                              |
+| Seçenek        |                                                                                               |
+|----------------|-----------------------------------------------------------------------------------------------|
+| `--port N`     | Sayfa için başka bir port kullanır. Varsayılan 4999'dur; doluysa sonraki boş port kullanılır. |
+| `--port-mcp N` | MCP sunucusu için başka bir port kullanır. Varsayılan 9949'dur.                               |
+| `--no-open`    | Tarayıcıyı açmaz.                                                                             |
+| `--version`    | Sürümü gösterir.                                                                              |
 
 Tüm komutlar ve seçenekler için `diffgrip help` komutunu çalıştırın.
 
@@ -75,7 +75,7 @@ Tüm komutlar ve seçenekler için `diffgrip help` komutunu çalıştırın.
 # Geçerli dizini depo olarak ekle ve başlat
 diffgrip .
 
-# İki depo ve oturum için bir ad
+# İki depo ekle ve oturuma ad ver
 diffgrip --name "Login fix" ./api-repo ./web-repo
 ```
 
@@ -104,12 +104,12 @@ Ajan tüm değişikliklerini tek bir diffgrip oturumunda toplar ve size bağlant
 
 Ajan **diffgrip** içindeki yorumlarınızı okur ve kodu buna göre günceller.
 
-| MCP aracı          |                                                                                                     |
-|--------------------|-----------------------------------------------------------------------------------------------------|
-| `list_sessions`    | Oturumları ve depolarını, çözülmemiş yorum sayısıyla birlikte listeler.                             |
-| `create_session`   | Ajanın değiştirdiği depolarla bir oturum ekler ve sizin için bağlantısını alır. Ad isteğe bağlıdır. |
-| `list_comments`    | Bir oturumdaki veya oturumun depolarından birindeki çözülmemiş yorumları okur.                      |
-| `resolve_comments` | Yorumları çözüldü olarak işaretler. Açık sayfa hemen güncellenir.                                   |
+| MCP aracı          |                                                                                                            |
+|--------------------|------------------------------------------------------------------------------------------------------------|
+| `list_sessions`    | Oturumları ve depolarını, çözülmemiş yorum sayısıyla birlikte listeler.                                    |
+| `create_session`   | Ajanın değiştirdiği depolarla bir oturum ekler ve size iletilecek bağlantıyı döndürür. Ad isteğe bağlıdır. |
+| `list_comments`    | Bir oturumdaki veya oturumun depolarından birindeki çözülmemiş yorumları okur.                             |
+| `resolve_comments` | Yorumları çözüldü olarak işaretler. Açık sayfa hemen güncellenir.                                          |
 
 Ajan, yorumlarınızı veya oturumlarınızı asla düzenlemez ya da silmez.
 
@@ -119,7 +119,7 @@ Ajan, yorumlarınızı veya oturumlarınızı asla düzenlemez ya da silmez.
 diffgrip prune
 ```
 
-Tamamlanmış dalların ve kaldırılmış oturumların yorumlarını, çözülmemiş olanlar dahil siler.
+Tamamlanmış branch'lerin ve kaldırılmış oturumların yorumlarını, çözülmemiş olanlar dahil siler.
 
 ----------
 
@@ -138,7 +138,7 @@ make build
 | `dev`       | Uygulamayı http://127.0.0.1:4999 adresinde hot reload ile başlatır. Go kodunu değiştirdiğinizde sunucuyu da yeniden başlatır. API 9994 portunu kullanır. |
 | `run`       | `make dev` ile aynıdır, ayrıca sayfayı açar.                                                                                                             |
 | `mock`      | Yalnızca arayüzü örnek verilerle http://127.0.0.1:5174 adresinde başlatır.                                                                               |
-| `test`      | Go denetimlerini ve testlerini çalıştırır.                                                                                                               |
+| `test`      | Go kontrollerini ve testlerini çalıştırır.                                                                                                               |
 | `build`     | İkili dosyayı derler.                                                                                                                                    |
 
 ----------
