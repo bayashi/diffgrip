@@ -35,6 +35,7 @@ test("another start opens the last session", async ({ app, page }) => {
 
 test("the settings start with their defaults", async ({ app, page }) => {
   await page.goto(app.url);
+  await expect(page.getByRole("separator", { name: "Sidebar width" })).toHaveAttribute("aria-valuenow", "350");
   await page.getByRole("button", { name: "Settings" }).click();
   const settings = page.getByRole("dialog", { name: "Settings" });
 
@@ -57,6 +58,8 @@ test("the settings start with their defaults", async ({ app, page }) => {
     ['Show "Open in Editor" for binaries', false],
   ] as const)
     await expect(settings.getByRole("checkbox", { name }), name).toBeChecked({ checked: on });
+  await expect(settings.getByRole("spinbutton", { name: "Commits shown without scrolling" })).toHaveValue("5");
+  await expect(settings.getByRole("combobox", { name: "Tab Action Location" })).toHaveValue("left");
   await expect(settings.getByRole("combobox", { name: "Color Theme" })).toHaveValue("system");
   await expect(settings.getByRole("slider", { name: "Font Size" })).toHaveValue("14");
 });
