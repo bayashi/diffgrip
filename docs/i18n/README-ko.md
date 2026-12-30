@@ -17,6 +17,8 @@
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+여러 저장소의 diff를 한곳에 모아 보기
+
 ## 특장점
 
 * 로컬 브라우저에서 가볍게 동작하는 UI

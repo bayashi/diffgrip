@@ -17,6 +17,8 @@ English |
 <img src="assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+View diffs across multiple repositories in one place
+
 ## Features
 
 * Lightweight, local, browser-based UI

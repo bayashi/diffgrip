@@ -17,6 +17,8 @@ Deutsch |
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+Diffs aus mehreren Repositorys an einem Ort ansehen
+
 ## Stärken
 
 * Schlanke, lokale Oberfläche im Browser

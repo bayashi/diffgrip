@@ -17,6 +17,8 @@ Español |
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+Consulta los diffs de varios repositorios en un solo lugar
+
 ## Puntos fuertes
 
 * Interfaz ligera y local en el navegador

@@ -17,6 +17,8 @@ Türkçe |
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+Birden fazla depodaki diff'leri tek bir yerde görüntüleyin
+
 ## Öne çıkan özellikler
 
 * Hafif, yerel, tarayıcı tabanlı arayüz

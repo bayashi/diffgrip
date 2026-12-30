@@ -17,6 +17,8 @@
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
+集中查看多个仓库的差异
+
 ## 亮点
 
 * 在本地浏览器中轻快运行
