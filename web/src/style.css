@@ -193,6 +193,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .confirm:focus { outline: 0; }
 .confirm::backdrop { background: var(--plt-shade03); }
 .confirm h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: var(--plt-text02); font-weight: 650; }
+.confirm:has(.close) h2 { padding-right: 32px; }
 .confirm h2 svg { flex: none; opacity: 0.72; }
 .confirm h2 span { min-width: 0; overflow-wrap: anywhere; }
 .confirm p { margin: 0 0 6px; letter-spacing: 0.03em; }
@@ -237,8 +238,9 @@ button:disabled { opacity: 0.5; cursor: default; }
 .settings a { color: var(--plt-ink03); }
 .settings .swap { display: block; margin: 16px auto 0; padding: 0; border: 0; background: none; font-size: var(--plt-text15); color: var(--plt-ink02); }
 .settings .swap:hover { color: var(--plt-ink01); }
-.settings .close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; background: none; color: var(--plt-ink02); }
-.settings .close:hover { background: var(--plt-state02); color: var(--plt-ink01); }
+.confirm .close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; background: none; color: var(--plt-ink02); }
+.confirm .close:hover { background: var(--plt-state02); color: var(--plt-ink01); }
+.settings .close { top: 14px; right: 14px; }
 /* The numbers stand above the places of the thumb, which stops half its width before the ends. */
 .samples { position: relative; height: 30px; margin: 0 24px; }
 .samples span { position: absolute; bottom: 0; transform: translateX(-50%); line-height: 1.4; color: var(--plt-ink02); cursor: pointer; }
