@@ -19,15 +19,15 @@ Bahasa Indonesia |
 
 Lihat diff dari banyak repositori di satu tempat
 
-## Keunggulan
+## Fitur
 
 * UI ringan dan lokal di browser
 * Satu tab per tugas, sehingga Anda bisa mengerjakan beberapa tugas secara paralel
 * Agen AI membuat sesi untuk setiap tugas melalui MCP
 
-## Instal diffgrip
+## Instalasi
 
-Unduh arsipnya dan cukup letakkan biner **diffgrip** di `PATH` Anda.
+Unduh arsipnya dan cukup letakkan binary **diffgrip** di salah satu direktori dalam `PATH` Anda.
 
 ### Linux (x86-64)
 
@@ -50,9 +50,9 @@ curl.exe -fL -o "$env:TEMP\diffgrip.zip" https://github.com/bayashi/diffgrip/rel
 tar.exe -xf "$env:TEMP\diffgrip.zip" -C "$env:LOCALAPPDATA\Microsoft\WindowsApps" diffgrip.exe
 ```
 
-## Mulai
+## Menjalankan diffgrip
 
-Jalankan **diffgrip**, dan **diffgrip** akan terbuka di browser Anda.
+Jalankan **diffgrip**, lalu aplikasinya akan terbuka di browser Anda.
 
 ```sh
 diffgrip
@@ -69,7 +69,7 @@ Tambahkan repositori apa pun di sana. Tekan `Ctrl+C` di terminal untuk menghenti
 
 Jalankan `diffgrip help` untuk melihat semua perintah dan opsi.
 
-## Membuat sesi dari baris perintah
+## Membuat sesi dari command line
 
 ```sh
 # Tambahkan direktori saat ini sebagai repositori dan mulai
@@ -104,12 +104,12 @@ Agen mengumpulkan semua perubahannya ke dalam satu sesi diffgrip dan memberi And
 
 Agen membaca komentar Anda di **diffgrip** dan memperbarui kode untuk menindaklanjutinya.
 
-| Alat MCP           |                                                                                                                    |
-|--------------------|--------------------------------------------------------------------------------------------------------------------|
-| `list_sessions`    | Menampilkan daftar sesi dan repositorinya, beserta jumlah komentar yang belum diselesaikan.                        |
-| `create_session`   | Menambahkan sesi dengan repositori yang diubah agen, dan mendapatkan tautannya untuk Anda. Nama bersifat opsional. |
-| `list_comments`    | Membaca komentar yang belum diselesaikan di satu sesi, atau di salah satu repositorinya.                           |
-| `resolve_comments` | Menandai komentar sebagai sudah diselesaikan. Halaman yang terbuka langsung diperbarui.                            |
+| Alat MCP           |                                                                                                                      |
+|--------------------|----------------------------------------------------------------------------------------------------------------------|
+| `list_sessions`    | Menampilkan daftar sesi dan repositorinya, beserta jumlah komentar yang belum diselesaikan.                          |
+| `create_session`   | Menambahkan sesi dengan repositori yang diubah agen, dan mengembalikan tautannya untuk Anda. Nama bersifat opsional. |
+| `list_comments`    | Membaca komentar yang belum diselesaikan di satu sesi, atau di salah satu repositorinya.                             |
+| `resolve_comments` | Menandai komentar sebagai sudah diselesaikan. Halaman yang terbuka langsung diperbarui.                              |
 
 Agen tidak pernah mengedit atau menghapus komentar maupun sesi Anda.
 
@@ -123,7 +123,7 @@ Menghapus komentar dari branch yang sudah selesai dan sesi yang sudah dihapus, t
 
 ----------
 
-## Membangun diffgrip
+## Build diffgrip
 
 Anda memerlukan Git, Go 1.27 atau lebih baru, Node.js 22.12 atau lebih baru, dan Make.
 
@@ -139,7 +139,7 @@ make build
 | `run`         | Sama seperti `make dev`, dan membuka halamannya.                                                                                                  |
 | `mock`        | Hanya menjalankan UI dengan data contoh di http://127.0.0.1:5174.                                                                                 |
 | `test`        | Menjalankan pemeriksaan dan pengujian Go.                                                                                                         |
-| `build`       | Membangun biner.                                                                                                                                  |
+| `build`       | Melakukan build binary.                                                                                                                           |
 
 ----------
 
