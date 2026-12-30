@@ -24,7 +24,7 @@ import SettingsDialog from "./SettingsDialog.vue";
 import { applySize } from "./text";
 import { applyTheme } from "./theme";
 import RepoList from "./RepoList.vue";
-import { marking, SeenText } from "./seen";
+import { marking, SeenText, spacing } from "./seen";
 
 const sessions = ref<Session[]>();
 const session = ref(""); // its ID
@@ -468,7 +468,7 @@ async function openFile(id: string, path: string) {
   fileViews.get(path)?.reveal();
 }
 
-const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, allFiles: false, editBinary: false });
+const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false });
 const pane = ref<HTMLElement>();
 const paneWidth = ref(0);
 const roomy = computed(() => paneWidth.value >= 800);
@@ -487,6 +487,7 @@ const settingsOpen = ref(false);
 watch(() => settings.value.theme, applyTheme);
 watch(() => settings.value.fontSize, applySize);
 watch(() => settings.value.markUnseen, (on) => (marking.value = on));
+watch(() => settings.value.showSpaces, (on) => (spacing.value = on));
 const changeSettings = async (change: Partial<Settings>) => {
   settings.value = { ...settings.value, ...change };
   const ok = await attempt(() => api.setSettings(change));

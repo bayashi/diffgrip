@@ -59,12 +59,16 @@ async function turn() {
       </SettingsSection>
       <SettingsSection title="Behavior">
         <label class="check">
-          <input type="checkbox" :checked="settings.editBinary" @change="emit('change', { editBinary: ($event.target as HTMLInputElement).checked })" />
-          Show "Open in Editor" for binaries
+          <input type="checkbox" :checked="settings.showSpaces" @change="emit('change', { showSpaces: ($event.target as HTMLInputElement).checked })" />
+          Show spaces and tabs
         </label>
         <label class="check">
           <input type="checkbox" :checked="settings.markUnseen" @change="emit('change', { markUnseen: ($event.target as HTMLInputElement).checked })" />
           Mark invisible characters
+        </label>
+        <label class="check">
+          <input type="checkbox" :checked="settings.editBinary" @change="emit('change', { editBinary: ($event.target as HTMLInputElement).checked })" />
+          Show "Open in Editor" for binaries
         </label>
       </SettingsSection>
       <EditorSetting @save="(command, args) => emit('editor', command, args)" />

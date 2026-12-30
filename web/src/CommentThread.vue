@@ -54,7 +54,7 @@ watch(() => props.comment.body, (body) => body === draft.value?.trim() && setEdi
         {{ comment.resolvedBy === "ai" ? "Resolved by AI" : "Resolved" }}
       </label>
     </header>
-    <pre v-if="showCode && comment.code.some((l) => l.trim())" class="quote"><SeenText :text="comment.code.join('\n')" /></pre>
+    <pre v-if="showCode && comment.code.some((l) => l.trim())" class="quote"><SeenText code :text="comment.code.join('\n')" /></pre>
     <span v-if="draft !== undefined" class="field">
       <textarea
         :value="draft" rows="3" aria-label="Edit comment"

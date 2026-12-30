@@ -10,29 +10,48 @@ const MANY = 3;
 
 /** The setting "Mark invisible characters". */
 export const marking = ref(true);
+/** The setting "Show spaces and tabs". It is for code only, not for names. */
+export const spacing = ref(false);
 
-function nameOf(run: string): string {
+function nameOf(run: string, what: string): string {
   const all = [...run];
-  if (all.length > MANY) return `${all.length.toLocaleString("en-US")} invisible characters`;
+  if (all.length > MANY) return `${all.length.toLocaleString("en-US")} ${what}`;
   return all.map((c) => `U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`).join(" ");
 }
 
 /** Text for a tooltip, which cannot have elements. */
-export const seenText = (text: string) => (marking.value ? text.replace(UNSEEN, (run) => `[${nameOf(run)}]`) : text);
+export const seenText = (text: string) => (marking.value ? text.replace(UNSEEN, (run) => `[${nameOf(run, "invisible characters")}]`) : text);
 
-/** Each run becomes a red box with its name in a tooltip. The characters stay in the box, so copied text is as in the file. */
-export function seen(text: string): string | (string | VNode)[] {
-  if (!marking.value || text.search(UNSEEN) < 0) return text;
+// The last part is spaces that look like a usual one or are wider, such as U+00A0 and U+3000.
+const SPACES = /( +)|(\t)|([\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]+)/gu;
+
+function spaced(text: string): (string | VNode)[] {
   const parts: (string | VNode)[] = [];
   let at = 0;
-  for (const m of text.matchAll(UNSEEN)) {
+  for (const m of text.matchAll(SPACES)) {
     if (m.index > at) parts.push(text.slice(at, m.index));
-    parts.push(h("span", { class: "unseen-char", title: nameOf(m[0]) }, m[0]));
-    at = m.index + m[0].length;
+    const [run, usual, tab] = m;
+    parts.push(usual || tab ? h("span", { class: tab ? "shown-tab" : "shown-space" }, run) : h("span", { class: "odd-space", title: nameOf(run, "spaces") }, run));
+    at = m.index + run.length;
   }
   if (at < text.length) parts.push(text.slice(at));
   return parts;
 }
 
-export const SeenText: FunctionalComponent<{ text: string }> = ({ text }) => seen(text);
-SeenText.props = ["text"];
+/** Each run becomes a red box with its name in a tooltip. The characters stay in the box, so copied text is as in the file. */
+export function seen(text: string, code = false): string | (string | VNode)[] {
+  const plain = (s: string) => (code && spacing.value ? spaced(s) : [s]);
+  if (!marking.value || text.search(UNSEEN) < 0) return code && spacing.value ? spaced(text) : text;
+  const parts: (string | VNode)[] = [];
+  let at = 0;
+  for (const m of text.matchAll(UNSEEN)) {
+    if (m.index > at) parts.push(...plain(text.slice(at, m.index)));
+    parts.push(h("span", { class: "unseen-char", title: nameOf(m[0], "invisible characters") }, m[0]));
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) parts.push(...plain(text.slice(at)));
+  return parts;
+}
+
+export const SeenText: FunctionalComponent<{ text: string; /** Not a name. */ code?: boolean }> = ({ text, code }) => seen(text, code);
+SeenText.props = { text: { type: String, required: true }, code: Boolean };
