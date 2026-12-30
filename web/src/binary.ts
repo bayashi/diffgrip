@@ -3,7 +3,9 @@ import type { FileSizes } from "./api";
 /** Bytes. The server has the same limit. */
 export const MAX_IMAGE = 20 * 1024 * 1024;
 
-export const hasImage = (path: string) => /\.(png|jpe?g|gif|webp|avif|bmp|ico)$/i.test(path);
+export const hasImage = (path: string) => /\.(png|jpe?g|gif|webp|avif|bmp|ico|svg)$/i.test(path);
+
+export const isSvg = (path: string) => /\.svg$/i.test(path);
 
 const exact = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "byte" : "bytes"}`;
 
