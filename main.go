@@ -1,3 +1,7 @@
+// Diffgrip shows diffs across multiple Git repositories in one place, in a local, browser-based UI.
+//
+// Install it from a release: https://github.com/bayashi/diffgrip/releases.
+// A binary made with "go install" has no UI, because the built web files are not in the repository.
 package main
 
 import (
