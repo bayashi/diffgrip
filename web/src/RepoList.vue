@@ -209,6 +209,8 @@ watch(() => props.fresh, (ids) => {
 }, { flush: "post" });
 
 const menu = ref("");
+const agreed = ref(false); // to remove the repository whose menu is open
+watch(menu, () => (agreed.value = false));
 
 // Drag a repository to reorder. The row stays where it is, because it can be
 // long when its tree is open; its name follows the pointer.
@@ -339,7 +341,10 @@ const openText = (n: number) => `${n} open ${n === 1 ? "comment" : "comments"}`;
           <hr />
           <CopyButton icon label="Path" title="Copy the full path" :text="() => r.path" />
           <hr />
-          <button @click="menu = ''; emit('remove', r.id)">Remove from session</button>
+          <div class="agree" role="group" aria-label="Remove from session">
+            <label><input v-model="agreed" type="checkbox" /> I agree to</label>
+            <button class="fill-red" :disabled="!agreed" title="Remove from session" @click="menu = ''; emit('remove', r.id)">Remove</button>
+          </div>
         </div>
       </div>
       <template v-if="expanded.has(r.id)">
