@@ -280,6 +280,7 @@ const server = {
   /** The path is "" after Cancel. */
   pickFolder: () => call<{ path: string }>("POST", "/pick-folder"),
   locate: (name: string, fingerprint: string) => call<{ paths: string[] }>("POST", "/locate", { name, fingerprint }),
+  version: () => call<string>("GET", "/version"),
   settings: () => call<Settings>("GET", "/settings"),
   setSettings: (s: Partial<Settings>) => call<unknown>("PUT", "/settings", s),
   editor: () => call<Editor>("GET", "/editor"),

@@ -47,6 +47,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/folders", s.listFolder)
 	mux.HandleFunc("POST /api/locate", s.locate)
 	mux.HandleFunc("POST /api/pick-folder", s.pickFolder)
+	mux.HandleFunc("GET /api/version", func(w http.ResponseWriter, _ *http.Request) { reply(w, http.StatusOK, s.Version) })
 	mux.HandleFunc("GET /api/settings", s.settings)
 	mux.HandleFunc("PUT /api/settings", s.setSettings)
 	mux.HandleFunc("GET /api/editor", s.editor)

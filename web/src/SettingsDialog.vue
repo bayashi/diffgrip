@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, ref } from "vue";
-import type { Settings } from "./api";
+import { api, type Settings } from "./api";
 import EditorSetting from "./EditorSetting.vue";
 import GearIcon from "./GearIcon.vue";
 import SettingsSection from "./SettingsSection.vue";
@@ -14,9 +14,11 @@ const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value!.showModal());
 
 const about = ref(false);
+const version = ref("");
 const swap = ref<HTMLButtonElement>();
 async function turn() {
   about.value = !about.value;
+  if (about.value) api.version().then((v) => (version.value = v), () => (version.value = "unknown"));
   await nextTick();
   swap.value?.focus();
 }
@@ -27,6 +29,7 @@ async function turn() {
     <h2 id="settings-title"><template v-if="about"><img src="/favicon.svg" alt="" /><span>About diffgrip</span></template><template v-else><GearIcon /><span>Settings</span></template></h2>
     <section v-if="about">
       <dl class="about">
+        <dt>Version</dt><dd>{{ version }}</dd>
         <dt>Repo</dt><dd><a href="https://github.com/bayashi/diffgrip" target="_blank" rel="noreferrer">github.com/bayashi/diffgrip</a></dd>
         <dt>Author</dt><dd><a href="https://github.com/bayashi" target="_blank" rel="noreferrer">Dai Okabayashi</a></dd>
         <dt>License</dt><dd><a href="https://github.com/bayashi/diffgrip/blob/main/LICENSE" target="_blank" rel="noreferrer">The Artistic License 2.0</a></dd>
