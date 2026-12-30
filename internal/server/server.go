@@ -77,7 +77,11 @@ func (s *Server) Handler() http.Handler {
 }
 
 // guard keeps other websites away from the API. The Host check stops DNS
-// rebinding, and the Origin check stops cross-site writes.
+// rebinding, and the Origin check stops cross-site writes. Browsers send no
+// Origin when a page loads an image or opens a link, so Sec-Fetch-Site is
+// checked too. Even a read that the other site cannot see does harm: on Windows,
+// listing \\host\share connects to that host and can send it a hash of the
+// person's password.
 func guard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		host := r.Host
@@ -91,6 +95,16 @@ func guard(next http.Handler) http.Handler {
 		if o := r.Header.Get("Origin"); o != "" && o != "http://"+r.Host {
 			fail(w, http.StatusForbidden, "cross-origin requests are not allowed")
 			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			// "none" is an address that the person typed. Programs that are not
+			// browsers, and old browsers, do not send the header.
+			switch r.Header.Get("Sec-Fetch-Site") {
+			case "", "none", "same-origin":
+			default:
+				fail(w, http.StatusForbidden, "requests from other sites are not allowed")
+				return
+			}
 		}
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			// Browsers cannot send this type across origins without asking.
