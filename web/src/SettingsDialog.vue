@@ -13,6 +13,8 @@ const emit = defineEmits<{ change: [change: Partial<Settings>]; editor: [command
 const dialog = ref<HTMLDialogElement>();
 onMounted(() => dialog.value!.showModal());
 
+const explaining = ref(false);
+
 const about = ref(false);
 const version = ref("");
 const swap = ref<HTMLButtonElement>();
@@ -60,7 +62,11 @@ async function turn() {
           <input type="checkbox" :checked="settings.fetchOnReload" aria-describedby="fetch-note" @change="emit('change', { fetchOnReload: ($event.target as HTMLInputElement).checked })" />
           <span>Run <code>git fetch</code> with the reload button</span>
         </label>
-        <p id="fetch-note" class="note">Use only with repositories you cloned yourself or trust.</p>
+        <p class="note">
+          <span id="fetch-note">Use only with repositories you cloned yourself or trust.</span>
+          <button class="help" aria-label="Why only these repositories" :aria-expanded="explaining" aria-controls="fetch-help" @click="explaining = !explaining">?</button>
+        </p>
+        <p v-show="explaining" id="fetch-help" class="why"><code>git fetch</code> can run commands that a repository's own Git configuration sets. Do not turn this on unless you cloned your repositories yourself or trust what is in them.</p>
       </SettingsSection>
       <SettingsSection title="Behavior">
         <label class="check">

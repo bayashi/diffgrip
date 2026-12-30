@@ -195,6 +195,9 @@ button:disabled { opacity: 0.5; cursor: default; }
 .settings .scopes { width: fit-content; margin-bottom: 12px; }
 .settings .narrow { margin: -4px 0 12px; font-size: var(--plt-text15); letter-spacing: 0; color: var(--plt-ink02); }
 .settings .note { margin: 0 0 4px 24px; padding: 0; font-size: var(--plt-text15); font-weight: 400; letter-spacing: 0; color: var(--plt-ink02); }
+.settings .note .help { margin-left: 4px; vertical-align: middle; }
+.settings .why { margin: 6px 0 4px 24px; padding: 8px 10px; border-radius: 6px; background: var(--plt-bg02); font-size: var(--plt-text15); font-weight: 400; letter-spacing: 0; color: var(--plt-ink02); }
+.settings .why code { padding: 0; background: none; font-size: inherit; }
 .settings code { padding: 1px 5px; border-radius: 5px; background: var(--plt-bg02); font: var(--plt-text16) var(--mono); }
 .settings section .check { display: flex; margin: 0; font-weight: 400; }
 .settings section:has(.fold) { padding: 0; }
