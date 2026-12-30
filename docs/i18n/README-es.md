@@ -19,7 +19,7 @@ Español |
 
 Consulta los diffs de varios repositorios en un solo lugar
 
-## Puntos fuertes
+## Características
 
 * Interfaz ligera y local en el navegador
 * Una pestaña por tarea, para trabajar en varias en paralelo
@@ -27,7 +27,7 @@ Consulta los diffs de varios repositorios en un solo lugar
 
 ## Instalar diffgrip
 
-Descarga el archivo comprimido y simplemente coloca el binario de **diffgrip** en tu `PATH`.
+Descarga el archivo comprimido y simplemente coloca el binario de **diffgrip** en un directorio de tu `PATH`.
 
 ### Linux (x86-64)
 
@@ -102,14 +102,14 @@ El agente reúne todos sus cambios en una sesión de diffgrip y te da el enlace.
 
 > "Atiende mis comentarios en diffgrip."
 
-El agente lee tus comentarios en **diffgrip** y actualiza el código para atenderlos.
+El agente lee tus comentarios en **diffgrip** y modifica el código en consecuencia.
 
-| Herramienta MCP    |                                                                                                                |
-|--------------------|----------------------------------------------------------------------------------------------------------------|
-| `list_sessions`    | Lista las sesiones y sus repositorios, con el número de comentarios sin resolver.                              |
-| `create_session`   | Añade una sesión con los repositorios que cambió el agente y obtiene un enlace para ti. El nombre es opcional. |
-| `list_comments`    | Lee los comentarios sin resolver de una sesión o de uno de sus repositorios.                                   |
-| `resolve_comments` | Marca comentarios como resueltos. La página abierta se actualiza al instante.                                  |
+| Herramienta MCP    |                                                                                                                 |
+|--------------------|-----------------------------------------------------------------------------------------------------------------|
+| `list_sessions`    | Lista las sesiones y sus repositorios, con el número de comentarios no resueltos.                               |
+| `create_session`   | Añade una sesión con los repositorios que cambió el agente y devuelve un enlace para ti. El nombre es opcional. |
+| `list_comments`    | Lee los comentarios no resueltos de una sesión o de uno de sus repositorios.                                    |
+| `resolve_comments` | Marca comentarios como resueltos. La página abierta se actualiza al instante.                                   |
 
 El agente nunca edita ni elimina tus comentarios ni tus sesiones.
 
@@ -119,13 +119,13 @@ El agente nunca edita ni elimina tus comentarios ni tus sesiones.
 diffgrip prune
 ```
 
-Elimina los comentarios de ramas terminadas y de sesiones quitadas, incluso los no resueltos.
+Elimina los comentarios de ramas terminadas y de sesiones eliminadas, incluso los no resueltos.
 
 ----------
 
 ## Compilar diffgrip
 
-Necesitas Git, Go 1.27 o posterior, Node.js 22.12 o posterior y Make.
+Necesitas Git, Go 1.27 o superior, Node.js 22.12 o superior y Make.
 
 ```sh
 git clone https://github.com/bayashi/diffgrip.git
@@ -133,13 +133,13 @@ cd diffgrip
 make build
 ```
 
-| Comando make |                                                                                                                                                          |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dev`        | Inicia la aplicación en http://127.0.0.1:4999 con recarga en caliente. También reinicia el servidor cuando cambias código Go. La API usa el puerto 9994. |
-| `run`        | Igual que `make dev`, y además abre la página.                                                                                                           |
-| `mock`       | Inicia solo la interfaz con datos de ejemplo en http://127.0.0.1:5174.                                                                                   |
-| `test`       | Ejecuta las comprobaciones y pruebas de Go.                                                                                                              |
-| `build`      | Compila el binario.                                                                                                                                      |
+| Comando make |                                                                                                                                                             |
+|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `dev`        | Inicia la aplicación en http://127.0.0.1:4999 con recarga en caliente. También reinicia el servidor cuando cambias el código Go. La API usa el puerto 9994. |
+| `run`        | Igual que `make dev`, y además abre la página.                                                                                                              |
+| `mock`       | Inicia solo la interfaz con datos de ejemplo en http://127.0.0.1:5174.                                                                                      |
+| `test`       | Ejecuta las comprobaciones y pruebas de Go.                                                                                                                 |
+| `build`      | Compila el binario.                                                                                                                                         |
 
 ----------
 
