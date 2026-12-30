@@ -47,6 +47,7 @@
   --plt-ink06: #2bdc66;
   --plt-ink07: color-mix(in srgb, #9aa4b2 65%, transparent);
   --plt-ink08: color-mix(in srgb, #9aa4b2 32%, transparent);
+  --plt-ink09: #b48aff;
 
   /* File marks */
   --plt-mark01: #2bdc66;

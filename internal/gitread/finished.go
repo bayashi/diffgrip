@@ -53,6 +53,17 @@ func Finished(ctx context.Context, dir string, names []string) (map[string]strin
 	return done, ctx.Err()
 }
 
+// Merged tells whether into has the changes of from. It is false when that is
+// not sure, as with merged.
+func Merged(ctx context.Context, dir string, p Pair) (bool, error) {
+	into, from, err := sides(ctx, dir, p)
+	if err != nil {
+		return false, err
+	}
+	done := merged(ctx, dir, from.commit, into.commit)
+	return done, ctx.Err()
+}
+
 // merged is false when it cannot tell. That includes a branch without commits
 // of its own, because it looks the same as one that was just created.
 func merged(ctx context.Context, dir, ref, target string) bool {

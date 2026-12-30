@@ -48,6 +48,7 @@
   --plt-ink06: #00852c; /* Success and choice: check marks, the other branch, number of viewed files */
   --plt-ink07: color-mix(in srgb, #5b6470 72%, transparent); /* Files that Git ignores */
   --plt-ink08: color-mix(in srgb, #5b6470 35%, transparent); /* Signs for spaces and tabs in code */
+  --plt-ink09: #7a3fe0; /* A merged branch */
 
   /* File marks */
   --plt-mark01: #00852c; /* M: modified */

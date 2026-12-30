@@ -347,6 +347,7 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .branch { display: inline-flex; gap: 6px; align-items: center; max-width: 340px; height: var(--button); padding: 0 8px; font: var(--plt-text16)/1.6 var(--mono); }
 .branch, .ref { border: 1px solid color-mix(in srgb, currentColor, transparent 45%); border-radius: 6px; background: color-mix(in srgb, currentColor, transparent 85%); color: var(--plt-ink03); }
 .branch:not(.here) { color: var(--plt-ink06); }
+.branch.merged { color: var(--plt-ink09); }
 .branch:hover { border-color: currentColor; }
 .ref { padding: 0 5px; font-family: var(--mono); font-size: var(--plt-text17); font-weight: 400; overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .branch > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -319,6 +319,8 @@ const server = {
   /** Where the browser gets an image. A new version makes it read the image again. */
   rawUrl: (repo: string, scope: Scope, path: string, pair: Pair = {}, version?: string) => `/api/repos/${repo}/raw?${query({ scope, path, version, ...pair })}`,
   branchState: (repo: string, pair: Pair = {}) => call<BranchState>("GET", `/repos/${repo}/branch-state?${query({ ...pair })}`),
+  /** false when it is not sure. */
+  merged: (repo: string, pair: Pair = {}) => call<boolean>("GET", `/repos/${repo}/merged?${query({ ...pair })}`),
   branches: (repo: string) => call<string[]>("GET", `/repos/${repo}/branches`),
   commentText: (repo: string, comment: string) => call<{ text: string }>("GET", `/repos/${repo}/comments-text?comment=${comment}`),
   sessionComments: (session: string) => call<{ counts: Record<string, number>; resolved: number; text: string }>("GET", `/sessions/${session}/comments-text`),

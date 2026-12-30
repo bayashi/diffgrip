@@ -236,6 +236,7 @@ export const mock: Api = {
     return [...changed, ...(all ? unchanged.map((path) => ({ path })) : []), ...(ignored ? [".env", "node_modules/"].map((path) => ({ path, ignored: true })) : [])];
   },
   branches: async (id) => [...new Set([data(id).status.branch, "develop", "fix/tax-rounding", "main", "origin/main", "origin/develop"])],
+  merged: async () => false,
   branchState: async (id, pair = {}) => {
     const { branch, error } = data(id).status;
     if (error) throw new Error(error);
