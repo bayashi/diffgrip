@@ -256,8 +256,10 @@ export const mock: Api = {
       files,
       comments: comments.map((c) => ({ ...c, line: place(c, files) })),
       ignoreSpace: false,
+      state: "",
     });
   },
+  diffState: async () => "",
   diffFile: async (id, scope, { path }) => copy(filesOf(id, scope).find((f) => f.path === path)!),
   wholeFile: async (id, scope, { path }) => copy(whole(filesOf(id, scope).find((f) => f.path === path)!)),
   rawText: async (_id, _scope, path) => `# ${path}\n\nA **rendered** Markdown file.\n`,

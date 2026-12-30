@@ -92,6 +92,8 @@ export interface Diff {
   files: DiffFile[];
   comments: Comment[];
   ignoreSpace: boolean;
+  /** Differs from diffState when the diff may have changed since. */
+  state: string;
 }
 
 /** A missing name means the default. */
@@ -294,6 +296,7 @@ const server = {
   /** Those of folders end with "/". */
   ignoredFolder: (repo: string, path: string) => call<string[]>("GET", `/repos/${repo}/ignored-folder?${query({ path })}`),
   diff: (repo: string, scope: Scope, pair: Pair = {}) => call<Diff>("GET", `/repos/${repo}/diff?${query({ scope, ...pair })}`),
+  diffState: (repo: string, scope: Scope, pair: Pair = {}) => call<string>("GET", `/repos/${repo}/diff-state?${query({ scope, ...pair })}`),
   diffFile: (repo: string, scope: Scope, f: Pick<DiffFile, "path" | "oldPath">, pair: Pair = {}) =>
     call<DiffFile>("GET", `/repos/${repo}/diff-file?${query({ scope, path: f.path, oldPath: f.oldPath, ...pair })}`),
   wholeFile: (repo: string, scope: Scope, f: Pick<DiffFile, "path" | "oldPath">, pair: Pair = {}) =>
