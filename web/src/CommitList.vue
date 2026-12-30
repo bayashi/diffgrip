@@ -2,7 +2,7 @@
 import type { BranchState } from "./api";
 import ChangeCounts from "./ChangeCounts.vue";
 
-defineProps<{ state: BranchState; commit: string }>();
+defineProps<{ state: BranchState; /** Without scrolling. */ rows: number; commit: string }>();
 const emit = defineEmits<{ commit: [id: string] }>();
 
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
@@ -15,7 +15,7 @@ function ago(date: string) {
 </script>
 
 <template>
-  <ol class="commits" aria-label="Commits, newest first" tabindex="0">
+  <ol class="commits" :style="{ '--rows': rows }" aria-label="Commits, newest first" tabindex="0">
     <li v-for="c in state.commits" :key="c.id">
       <button class="commit" :aria-pressed="c.id === commit" @click="emit('commit', c.id)">
         <code>{{ c.id.slice(0, 7) }}</code>

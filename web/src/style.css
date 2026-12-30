@@ -206,6 +206,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .settings .fold .mark { display: inline-block; width: calc(18 * var(--u)); color: var(--plt-ink02); }
 .settings .inside { padding: 4px 16px 16px; }
 .settings input[type="text"] { width: 100%; min-width: 0; padding: 4px 8px; border: 1px solid var(--plt-line01); border-radius: 6px; background: var(--plt-bg06); font: var(--plt-text15)/1.5 var(--mono); }
+.settings .number { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-weight: 400; }
+.settings input[type="number"] { width: calc(56 * var(--u)); padding: 2px 6px; border: 1px solid var(--plt-line01); border-radius: 6px; background: var(--plt-bg06); }
 .settings ul { margin: 0; padding: 0; list-style: none; }
 .settings .trouble { margin: 6px 0 0; font-size: var(--plt-text15); letter-spacing: 0; color: var(--plt-ink05); }
 .settings .args li { display: flex; gap: 6px; margin-bottom: 6px; }
@@ -367,7 +369,8 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .sort { display: flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 2px 8px 6px; color: var(--plt-ink02); font-size: var(--plt-text15); }
 .menu.branches .sort button { width: auto; padding: 1px 8px; border-radius: 6px; color: var(--plt-ink02); font: inherit; }
 .menu.branches .sort [aria-pressed="true"] { background: var(--plt-state05); color: var(--plt-ink01); }
-.commits { max-height: calc(132 * var(--u)); margin: 0 0 18px; padding: 4px 0; overflow-y: auto; border: 1px solid var(--plt-line01); border-radius: 8px; list-style: none; scrollbar-width: thin; }
+.commits { --row: calc(20.4 * var(--u) + 4px); max-height: calc(var(--rows) * var(--row) + 10px); margin: 0 0 18px; padding: 4px 0; overflow-y: auto; border: 1px solid var(--plt-line01); border-radius: 8px; list-style: none; scrollbar-width: thin; }
+.commits li { height: var(--row); }
 .commits li.by { padding: 2px 12px; }
 .commit { display: flex; gap: 10px; width: 100%; padding: 2px 12px; border: 0; border-radius: 0; background: none; font-size: var(--plt-text14); text-align: left; }
 .commit:hover { background: var(--plt-state03); }

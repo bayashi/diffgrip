@@ -507,7 +507,7 @@ async function openFile(id: string, path: string) {
   fileViews.get(path)?.reveal();
 }
 
-const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, fetchOnReload: false });
+const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, commitRows: 5, fetchOnReload: false });
 const pane = ref<HTMLElement>();
 const paneWidth = ref(0);
 const roomy = computed(() => paneWidth.value >= 800);
@@ -680,7 +680,7 @@ onBeforeUnmount(() => {
         <p>Drop a repository folder on this page, or choose +Add Repo on the left.</p>
       </div>
       <template v-if="repo">
-        <CommitList v-if="branchState?.count && commitsOpen" :state="branchState" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
+        <CommitList v-if="branchState?.count && commitsOpen" :state="branchState" :rows="settings.commitRows" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
         <p v-if="!diff && loading" class="empty">Loading…</p>
         <p v-if="diff && !diff.files.length" class="empty">{{ scope === "uncommitted" ? "No uncommitted changes." : "No changes here." }}</p>
         <p v-if="waiting.length" class="waiting">
