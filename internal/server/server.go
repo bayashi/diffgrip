@@ -58,6 +58,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/repos/{repo}/ignored-folder", s.withRepo(s.ignoredFolder))
 	mux.HandleFunc("GET /api/repos/{repo}/branches", s.withRepo(s.branches))
 	mux.HandleFunc("GET /api/repos/{repo}/branch-state", s.withRepo(s.branchState))
+	mux.HandleFunc("POST /api/repos/{repo}/fetch", s.withRepo(s.fetch))
 	mux.HandleFunc("GET /api/repos/{repo}/merged", s.withRepo(s.merged))
 	mux.HandleFunc("GET /api/repos/{repo}/diff", s.withRepo(s.diff))
 	mux.HandleFunc("GET /api/repos/{repo}/diff-state", s.withRepo(s.diffState))
@@ -233,6 +234,23 @@ func (s *Server) branchState(w http.ResponseWriter, r *http.Request, at place) {
 		return
 	}
 	reply(w, http.StatusOK, state)
+}
+
+func (s *Server) fetch(w http.ResponseWriter, r *http.Request, at place) {
+	ui, err := s.Store.UI()
+	if err != nil {
+		storeError(w, err)
+		return
+	}
+	if !ui.FetchOnReload {
+		fail(w, http.StatusForbidden, "git fetch is turned off in Settings")
+		return
+	}
+	if err := gitread.Fetch(r.Context(), at.root); err != nil {
+		fail(w, http.StatusUnprocessableEntity, err.Error())
+		return
+	}
+	reply(w, http.StatusOK, struct{}{})
 }
 
 // It is not part of branchState, because it can take longer in a large repository.

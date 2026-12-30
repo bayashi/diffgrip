@@ -56,6 +56,11 @@ async function turn() {
           <input type="checkbox" :checked="settings.allFiles" @change="emit('change', { allFiles: ($event.target as HTMLInputElement).checked })" />
           Show all files by default
         </label>
+        <label class="check">
+          <input type="checkbox" :checked="settings.fetchOnReload" aria-describedby="fetch-note" @change="emit('change', { fetchOnReload: ($event.target as HTMLInputElement).checked })" />
+          <span>Run <code>git fetch</code> with the reload button</span>
+        </label>
+        <p id="fetch-note" class="note">Use only with repositories you cloned yourself or trust.</p>
       </SettingsSection>
       <SettingsSection title="Behavior">
         <label class="check">

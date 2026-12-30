@@ -44,6 +44,7 @@ test("the settings start with their defaults", async ({ app, page }) => {
     ["Ignore whitespace changes", false],
     ["Sticky headers", true],
     ["Show all files by default", false],
+    ["Run git fetch with the reload button", false],
     ["Show spaces and tabs", false],
     ["Mark invisible characters", true],
     ['Show "Open in Editor" for binaries', false],

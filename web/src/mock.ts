@@ -113,7 +113,7 @@ const sessions: Session[] = ([
     (name) => ({ name, repos: [`${name.toLowerCase().replaceAll(" ", "-")}-main`] }),
   ),
 ] as Omit<Session, "id">[]).map((p) => ({ id: p.name.replace(/\W+/g, "_"), ...p }));
-let settings: Settings = { sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false };
+let settings: Settings = { sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, fetchOnReload: false };
 /** By repository ID. */
 const views = new Map<string, Pick<Repo, "allFiles" | "ignored" | "scope"> & { folders: Record<string, boolean> }>();
 const viewOf = (id: string) => views.get(id) ?? { allFiles: settings.allFiles, ignored: false, scope: "uncommitted" as BaseScope, folders: {} };
@@ -236,6 +236,7 @@ export const mock: Api = {
     return [...changed, ...(all ? unchanged.map((path) => ({ path })) : []), ...(ignored ? [".env", "node_modules/"].map((path) => ({ path, ignored: true })) : [])];
   },
   branches: async (id) => [...new Set([data(id).status.branch, "develop", "fix/tax-rounding", "main", "origin/main", "origin/develop"])],
+  fetch: async () => {},
   merged: async () => false,
   branchState: async (id, pair = {}) => {
     const { branch, error } = data(id).status;

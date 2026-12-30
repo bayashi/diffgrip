@@ -399,6 +399,8 @@ type UI struct {
 	ShowSpaces   bool   `json:"showSpaces"`
 	AllFiles     bool   `json:"allFiles"`   // for repositories where the person did not choose
 	EditBinary   bool   `json:"editBinary"` // Open in Editor for binary files
+	// FetchOnReload lets the reload button run "git fetch".
+	FetchOnReload bool `json:"fetchOnReload"`
 }
 
 const minSidebar, maxSidebar = 200, 800
@@ -449,6 +451,7 @@ func (s *Store) EditUI(edit func(*UI) error) error {
 		m["showSpaces"] = ui.ShowSpaces
 		m["allFiles"] = ui.AllFiles
 		m["editBinary"] = ui.EditBinary
+		m["fetchOnReload"] = ui.FetchOnReload
 		if ui.DiffView == "unified" || ui.DiffView == "split" {
 			m["diffView"] = ui.DiffView
 		}
