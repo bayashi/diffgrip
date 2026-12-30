@@ -277,6 +277,7 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .lines.covered { visibility: hidden; }
 .rendered { position: absolute; inset: 0; overflow: auto; padding: 24px 32px 48px; }
 .rendered:focus-visible { outline: none; }
+.rendered.picture { container-type: size; }
 .markdown { max-width: calc(860 * var(--u)); margin: 0 auto; font-size: var(--plt-text20); line-height: 1.65; overflow-wrap: anywhere; }
 .markdown > :first-child { margin-top: 0; }
 .markdown :is(p, ul, ol, dl, blockquote, pre, details, .wide) { margin: 0 0 14px; }
@@ -388,7 +389,8 @@ p.empty { margin: 0; padding: 0; } /* starts where the first file would */
 .images figcaption { display: flex; flex-wrap: wrap; gap: 0 10px; margin-bottom: 6px; font-size: var(--plt-text15); color: var(--plt-ink02); }
 .images p { margin: 0; color: var(--plt-ink02); }
 /* The squares show where an image is transparent. */
-.images img { display: block; max-width: 100%; max-height: 480px; border: 1px solid var(--plt-line01); background: repeating-conic-gradient(var(--plt-img01) 0 25%, var(--plt-img02) 0 50%) 0 0 / 16px 16px; }
+.images img { max-height: 480px; }
+.images img, .picture img { display: block; max-width: 100%; border: 1px solid var(--plt-line01); background: repeating-conic-gradient(var(--plt-img01) 0 25%, var(--plt-img02) 0 50%) 0 0 / 16px 16px; }
 
 .scroll { container-type: inline-size; overflow-x: auto; border-radius: 0 0 8px 8px; }
 table { width: 100%; border-collapse: collapse; font: var(--plt-text07)/var(--row) var(--mono); }
