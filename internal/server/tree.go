@@ -86,7 +86,7 @@ type treeFile struct {
 
 func (s *Server) files(w http.ResponseWriter, r *http.Request, at place) {
 	scope := r.URL.Query().Get("scope")
-	d, err := gitread.Changed(r.Context(), at.root, gitread.Scope(scope), pair(r))
+	d, err := gitread.Changed(r.Context(), at.root, gitread.Scope(scope), at.pair(r))
 	if err != nil {
 		diffError(w, err)
 		return
@@ -102,7 +102,7 @@ func (s *Server) files(w http.ResponseWriter, r *http.Request, at place) {
 		out = append(out, treeFile{Path: f.Path, Status: f.Status, Viewed: viewed[scope+":"+f.Path] == f.Hash})
 	}
 	if r.URL.Query().Get("all") == "1" {
-		all, err := gitread.ListFiles(r.Context(), at.root, gitread.Scope(scope), pair(r))
+		all, err := gitread.ListFiles(r.Context(), at.root, gitread.Scope(scope), at.pair(r))
 		if err != nil {
 			diffError(w, err)
 			return

@@ -32,7 +32,7 @@ func (s *Server) sizes(w http.ResponseWriter, r *http.Request, at place) {
 	if !inside(w, name) || old != "" && !inside(w, old) {
 		return
 	}
-	before, after, err := gitread.Sizes(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), name, old)
+	before, after, err := gitread.Sizes(r.Context(), at.root, gitread.Scope(q.Get("scope")), at.pair(r), name, old)
 	if err != nil {
 		diffError(w, err)
 		return
@@ -62,7 +62,7 @@ func (s *Server) raw(w http.ResponseWriter, r *http.Request, at place) {
 		storeError(w, err)
 		return
 	}
-	data, err := gitread.ReadRaw(r.Context(), at.root, gitread.Scope(q.Get("scope")), pair(r), name, q.Get("side") == "old", views[at.root].Ignored, limit)
+	data, err := gitread.ReadRaw(r.Context(), at.root, gitread.Scope(q.Get("scope")), at.pair(r), name, q.Get("side") == "old", views[at.root].Ignored, limit)
 	switch {
 	case errors.Is(err, gitread.ErrNoFile):
 		fail(w, http.StatusNotFound, err.Error())
