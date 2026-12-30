@@ -47,6 +47,7 @@ const scopeOf = (id: string): BaseScope => repos.value.find((r) => r.id === id)?
 const commit = computed(() => (scope.value.startsWith("commit:") ? scope.value.slice(7) : ""));
 const listed = computed(() => branchState.value?.commits.find((c) => c.id === commit.value));
 const noBranches = ref({ message: "", uncommitted: false });
+const uncommittedIn = ref(""); // the repository that had uncommitted changes when its branch had none
 const loading = ref(false);
 const showResolved = ref(false);
 const lastRepo = new Map<string, string>(); // session → repository to return to
@@ -91,6 +92,7 @@ function remember() {
 
 const lazy = useLazyFiles(() => diff.value, (f) => api.diffFile(repoId.value, scope.value, f, pairs.value[repoId.value]));
 let diffRequest = 0;
+const hasUncommitted = async (id: string) => Object.values((await api.status(id).catch(() => undefined))?.changes ?? {}).some((n) => n > 0);
 async function loadDiff() {
   const id = ++diffRequest;
   if (!repoId.value) {
@@ -118,12 +120,16 @@ async function loadDiff() {
     diff.value = d;
     lazy.refresh();
     error.value = "";
+    if (scope.value === "branch" && !d.files.length) {
+      const of = repoId.value;
+      void hasUncommitted(of).then((yes) => id === diffRequest && (uncommittedIn.value = yes ? of : ""));
+    }
   } catch (e) {
     if (id !== diffRequest) return;
     if (e instanceof ApiError && e.status === 409) {
-      const s = await api.status(repoId.value).catch(() => undefined);
+      const uncommitted = await hasUncommitted(repoId.value);
       if (id !== diffRequest) return;
-      noBranches.value = { message: e.message, uncommitted: Object.values(s?.changes ?? {}).some((n) => n > 0) };
+      noBranches.value = { message: e.message, uncommitted };
     }
     diff.value = undefined;
     fail(e);
@@ -685,6 +691,7 @@ onBeforeUnmount(() => {
         <p v-if="diff && !diff.files.length" class="empty">
           {{ scope === "uncommitted" ? "No uncommitted changes." : "No changes here." }}
           <button v-if="scope === 'uncommitted' && branchState?.count" class="switch" @click="chooseScope('branch')">Show branch changes</button>
+          <button v-else-if="scope === 'branch' && uncommittedIn === repoId" class="switch" @click="chooseScope('uncommitted')">Show uncommitted changes</button>
         </p>
         <p v-if="waiting.length" class="waiting">
           You have unsaved comments in
