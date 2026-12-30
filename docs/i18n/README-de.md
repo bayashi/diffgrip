@@ -17,9 +17,9 @@ Deutsch |
 <img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-Diffs aus mehreren Repositorys an einem Ort ansehen
+Diffs aus mehreren Repositories an einem Ort ansehen
 
-## Stärken
+## Funktionen
 
 * Schlanke, lokale Oberfläche im Browser
 * Ein Tab pro Aufgabe, damit du an mehreren parallel arbeiten kannst
@@ -27,7 +27,7 @@ Diffs aus mehreren Repositorys an einem Ort ansehen
 
 ## diffgrip installieren
 
-Lade das Archiv herunter und lege die **diffgrip**-Binärdatei einfach in deinen `PATH`.
+Lade das Archiv herunter und lege die **diffgrip**-Binärdatei einfach in ein Verzeichnis in deinem `PATH`.
 
 ### Linux (x86-64)
 
@@ -52,39 +52,39 @@ tar.exe -xf "$env:TEMP\diffgrip.zip" -C "$env:LOCALAPPDATA\Microsoft\WindowsApps
 
 ## Starten
 
-Führe **diffgrip** aus, und es öffnet sich in deinem Browser.
+Starte **diffgrip**, und es öffnet sich in deinem Browser.
 
 ```sh
 diffgrip
 ```
 
-Füge dort beliebige Repositorys hinzu. Drücke `Ctrl+C` im Terminal, um **diffgrip** zu beenden.
+Füge dort beliebige Repositories hinzu. Drücke `Ctrl+C` im Terminal, um **diffgrip** zu beenden.
 
-| Option         |                                                                                 |
-|----------------|---------------------------------------------------------------------------------|
-| `--port N`     | Anderen Port für die Seite verwenden. Standard ist 4999 oder der nächste freie. |
-| `--port-mcp N` | Anderen Port für den MCP-Server verwenden. Standard ist 9949.                   |
-| `--no-open`    | Den Browser nicht öffnen.                                                       |
-| `--version`    | Die Version anzeigen.                                                           |
+| Option         |                                                                                  |
+|----------------|----------------------------------------------------------------------------------|
+| `--port N`     | Anderen Port für die Seite verwenden. Standardmäßig 4999 oder der nächste freie. |
+| `--port-mcp N` | Anderen Port für den MCP-Server verwenden. Standardmäßig 9949.                   |
+| `--no-open`    | Den Browser nicht öffnen.                                                        |
+| `--version`    | Die Version anzeigen.                                                            |
 
 Mit `diffgrip help` siehst du alle Befehle und Optionen.
 
-## Eine Sitzung über die Kommandozeile erstellen
+## Sitzung über die Kommandozeile erstellen
 
 ```sh
 # Das aktuelle Verzeichnis als Repository hinzufügen und starten
 diffgrip .
 
-# Zwei Repositorys, mit einem Namen für die Sitzung
+# Zwei Repositories, mit einem Namen für die Sitzung
 diffgrip --name "Login fix" ./api-repo ./web-repo
 ```
 
 | Option        |                                                       |
 |---------------|-------------------------------------------------------|
-| `--name NAME` | Name der Sitzung. Standard ist ihre ID.               |
+| `--name NAME` | Name der Sitzung. Standardmäßig ihre ID.              |
 | `--no-open`   | Die Sitzung nur hinzufügen. Den Browser nicht öffnen. |
 
-## Einen KI-Agenten verbinden
+## KI-Agenten anbinden
 
 MCP-Server unter `http://127.0.0.1:9949/mcp`
 
@@ -100,16 +100,16 @@ Dann sag deinem Agenten:
 
 Der Agent fasst alle seine Änderungen in einer diffgrip-Sitzung zusammen und gibt dir den Link.
 
-> „Geh auf meine Kommentare in diffgrip ein.“
+> „Arbeite meine Kommentare in diffgrip ab.“
 
 Der Agent liest deine Kommentare in **diffgrip** und passt den Code entsprechend an.
 
-| MCP-Tool           |                                                                                                                                  |
-|--------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `list_sessions`    | Listet die Sitzungen und ihre Repositorys mit der Anzahl ungelöster Kommentare auf.                                              |
-| `create_session`   | Fügt eine Sitzung mit den Repositorys hinzu, die der Agent geändert hat, und liefert einen Link für dich. Der Name ist optional. |
-| `list_comments`    | Liest die ungelösten Kommentare einer Sitzung oder eines ihrer Repositorys.                                                      |
-| `resolve_comments` | Markiert Kommentare als gelöst. Die geöffnete Seite wird sofort aktualisiert.                                                    |
+| MCP-Tool           |                                                                                                                                   |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `list_sessions`    | Listet die Sitzungen und ihre Repositories mit der Anzahl offener Kommentare auf.                                                 |
+| `create_session`   | Fügt eine Sitzung mit den Repositories hinzu, die der Agent geändert hat, und liefert einen Link für dich. Der Name ist optional. |
+| `list_comments`    | Liest die offenen Kommentare einer Sitzung oder eines ihrer Repositories.                                                         |
+| `resolve_comments` | Markiert Kommentare als erledigt. Die geöffnete Seite wird sofort aktualisiert.                                                   |
 
 Der Agent bearbeitet oder löscht deine Kommentare und Sitzungen nie.
 
@@ -119,7 +119,7 @@ Der Agent bearbeitet oder löscht deine Kommentare und Sitzungen nie.
 diffgrip prune
 ```
 
-Löscht Kommentare von abgeschlossenen Branches und entfernten Sitzungen, auch ungelöste Kommentare.
+Löscht Kommentare von abgeschlossenen Branches und entfernten Sitzungen, auch offene Kommentare.
 
 ----------
 
@@ -133,13 +133,13 @@ cd diffgrip
 make build
 ```
 
-| make-Befehl |                                                                                                                                                |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dev`       | Startet die App unter http://127.0.0.1:4999 mit Hot Reload. Startet auch den Server neu, wenn du Go-Code änderst. Die API verwendet Port 9994. |
-| `run`       | Wie `make dev`, öffnet aber auch die Seite.                                                                                                    |
-| `mock`      | Startet nur die Oberfläche mit Beispieldaten unter http://127.0.0.1:5174.                                                                      |
-| `test`      | Führt die Go-Prüfungen und -Tests aus.                                                                                                         |
-| `build`     | Baut die Binärdatei.                                                                                                                           |
+| make-Befehl |                                                                                                                                                 |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| `dev`       | Startet die App unter http://127.0.0.1:4999 mit Hot Reload. Bei Änderungen am Go-Code startet auch der Server neu. Die API verwendet Port 9994. |
+| `run`       | Wie `make dev`, öffnet aber auch die Seite.                                                                                                     |
+| `mock`      | Startet nur die Oberfläche mit Beispieldaten unter http://127.0.0.1:5174.                                                                       |
+| `test`      | Führt die Go-Prüfungen und -Tests aus.                                                                                                          |
+| `build`     | Baut die Binärdatei.                                                                                                                            |
 
 ----------
 
