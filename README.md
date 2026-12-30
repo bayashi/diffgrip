@@ -141,6 +141,12 @@ make build
 | `test`  | Run the Go checks and tests.                                                                                                         |
 | `build` | Build the binary.                                                                                                                    |
 
+## Contributing
+
+Bug reports and ideas are welcome in [Issues](https://github.com/bayashi/diffgrip/issues).
+
+If your pull request changes how **diffgrip** behaves, please open an issue to discuss it first. For small fixes, feel free to send a pull request right away.
+
 ----------
 
 ## License
