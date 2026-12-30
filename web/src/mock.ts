@@ -245,7 +245,7 @@ export const mock: Api = {
       { id: "41d07e5", subject: "Validate coupon codes before applying them", author: "Claude", date: ago(3), changes: { modified: 1, added: 1, deleted: 1, renamed: 0 } },
       { id: "c80b19f", subject: "Start the coupon feature", author: "Alex Kim", date: ago(50), changes: { modified: 1, added: 0, deleted: 0, renamed: 1 } },
     ].slice(from.endsWith("main") ? 2 : 0);
-    return { into: pair.into ?? "origin/main", from, current: branch, count: commits.length, commits };
+    return { into: pair.into ?? "origin/main", from, current: branch, gitHub: "https://github.com/bayashi/diffgrip", count: commits.length, commits };
   },
   diff: async (id, scope): Promise<Diff> => {
     const { comments, status } = data(id);

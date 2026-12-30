@@ -22,6 +22,7 @@ var allowed = map[string]bool{
 	"ls-files":     true,
 	"ls-tree":      true,
 	"merge-base":   true,
+	"remote":       true,
 	"rev-list":     true,
 	"rev-parse":    true,
 	"status":       true,

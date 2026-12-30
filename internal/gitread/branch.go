@@ -23,7 +23,8 @@ type Commit struct {
 type BranchState struct {
 	Into    string   `json:"into"` // "" when there is no default branch
 	From    string   `json:"from"`
-	Current string   `json:"current"` // what is checked out
+	Current string   `json:"current"`          // what is checked out
+	GitHub  string   `json:"gitHub,omitempty"` // the page that compares the two there
 	Count   int      `json:"count"`
 	Commits []Commit `json:"commits"` // newest first, at most maxCommits
 }
@@ -91,6 +92,7 @@ func ReadBranchState(ctx context.Context, dir string, p Pair) (*BranchState, err
 	if s.Current, err = Branch(ctx, dir); err != nil || into.commit == "" {
 		return s, err
 	}
+	s.GitHub = gitHubURL(ctx, dir, into.name, from.name)
 	span := into.commit + ".." + from.commit
 	out, err := run(ctx, dir, "rev-list", "--count", span, "--")
 	if err != nil {

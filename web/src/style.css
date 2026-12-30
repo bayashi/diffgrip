@@ -330,6 +330,8 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .scopes [aria-pressed="true"] { background: var(--plt-tgl01); border-color: var(--plt-tgl01); color: var(--plt-tgl02); }
 .path { font-family: var(--mono); font-size: var(--plt-text08); overflow-wrap: anywhere; }
 .branch-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--plt-ink02); }
+.github { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; color: var(--plt-ink02); }
+.github:hover { background: var(--plt-state05); color: var(--plt-ink01); }
 .count-commits { height: var(--button); padding: 0; border: 0; background: none; color: var(--plt-ink01); font-weight: 600; }
 .count-commits:disabled { opacity: 1; }
 .count-commits .mark { display: inline-block; width: calc(16 * var(--u)); color: var(--plt-ink02); }

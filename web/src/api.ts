@@ -115,6 +115,8 @@ export interface BranchState {
   from: string;
   /** What is checked out. */
   current: string;
+  /** The page that compares the two on GitHub. Missing when one of them was not pushed there. */
+  gitHub?: string;
   count: number;
   /** Newest first. Long lists are cut. */
   commits: Commit[];
