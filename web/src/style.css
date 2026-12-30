@@ -121,6 +121,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .sticky .repo-head.expanded { position: sticky; top: var(--tools); z-index: 2; }
 .sticky .repo-head.expanded:has(> .menu) { z-index: 3; } /* its menu covers the headers below */
 .sticky .tree .entry { scroll-margin-top: calc(var(--tools) + 50 * var(--u)); } /* Tab does not stop under the header */
+.sticky li:has(> .repo-head > .filter) .entry { scroll-margin-top: calc(var(--tools) + 50 * var(--u) + var(--button) + 9px); }
 .repo { padding: 3px 34px 3px 2px; border: 1px solid transparent; border-radius: 6px; }
 .repo-name { display: block; width: 100%; padding: 0; border: 0; background: none; font-size: var(--plt-text04); font-weight: 600; text-align: left; }
 .repo-name .mark { display: inline-block; width: calc(18 * var(--u)); text-align: center; color: var(--plt-ink02); }
@@ -136,6 +137,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .more { display: grid; flex: none; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; color: var(--plt-ink02); }
 .more:is(:hover, [aria-expanded="true"]) { background: var(--plt-state05); }
 .repo + .more { position: absolute; top: calc(10.5 * var(--u) - 6.5px); right: 4px; } /* in the middle of the name */
+.repo-head > .find { position: absolute; top: calc(10.5 * var(--u) - 6.5px); right: 28px; }
+.expanded > .repo { padding-right: 58px; }
+.filter { display: block; width: calc(100% - 16px); height: var(--button); margin: 2px 8px 0; padding: 0 6px; border: 1px solid var(--plt-line01); border-radius: 5px; background: var(--plt-bg06); font-size: var(--plt-text11); }
+.repo-head:has(> .filter) { padding-bottom: 7px; }
 .repo ~ .menu { top: calc(10.5 * var(--u) + 19.5px); }
 .menu {
   position: absolute;

@@ -9,6 +9,7 @@ import type { LineRange } from "./lines";
 export interface FilePlace { open: boolean; all: boolean; extra: Set<number>; whole?: DiffFile }
 export interface ListPlace {
   expanded: Set<string>;
+  filters: Record<string, string>;
   trees: Record<string, TreeFile[] | string>;
   ticks: Record<string, number>;
   statuses: Record<string, RepoStatus>;

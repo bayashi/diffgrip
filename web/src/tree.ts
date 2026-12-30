@@ -18,6 +18,15 @@ export interface Dir {
   files: (TreeFile & { name: string })[];
 }
 
+/** The files that have every word of the filter in their paths. */
+export function matching(files: TreeFile[], filter: string): TreeFile[] {
+  const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
+  return files.filter((f) => {
+    const path = f.path.toLowerCase();
+    return words.every((w) => path.includes(w));
+  });
+}
+
 const empty = (name: string, path: string): Dir => ({ name, path, changes: { modified: 0, added: 0, deleted: 0, renamed: 0 }, dirs: [], files: [] });
 
 export function buildTree(files: TreeFile[]): Dir {
