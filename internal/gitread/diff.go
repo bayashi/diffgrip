@@ -284,6 +284,22 @@ func emptyTree(ctx context.Context, dir string) (string, error) {
 
 const maxUntracked = 1 << 20
 
+const sniffed = 8000 // bytes, as many as Git looks at
+
+func isBinary(data []byte) bool {
+	return bytes.IndexByte(data[:min(len(data), sniffed)], 0) >= 0
+}
+
+func startsBinary(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	head, _ := io.ReadAll(io.LimitReader(f, sniffed))
+	return isBinary(head)
+}
+
 // It does not follow symbolic links, so a link cannot expose a file outside the repository.
 func untracked(dir, path string) (File, bool) {
 	f := File{Path: path, Status: "added", Hunks: []Hunk{}}
@@ -303,7 +319,8 @@ func untracked(dir, path string) (File, bool) {
 	case !st.Mode().IsRegular():
 		return f, false // nested repositories and special files
 	case st.Size() > maxUntracked:
-		f.TooLarge = true
+		f.Binary = startsBinary(full)
+		f.TooLarge = !f.Binary
 		f.Hash = fmt.Sprintf("%x-%x", st.Size(), st.ModTime().UnixNano())
 		return f, true
 	default:
@@ -320,7 +337,7 @@ func untracked(dir, path string) (File, bool) {
 	}
 	sum := sha256.Sum256(append([]byte(path+"\x00"), data...))
 	f.Hash = hex.EncodeToString(sum[:8])
-	if bytes.IndexByte(data[:min(len(data), 8000)], 0) >= 0 {
+	if isBinary(data) {
 		f.Binary = true
 		return f, true
 	}

@@ -261,6 +261,8 @@ export const mock: Api = {
   wholeFile: async (id, scope, { path }) => copy(whole(filesOf(id, scope).find((f) => f.path === path)!)),
   rawText: async (_id, _scope, path) => `# ${path}\n\nA **rendered** Markdown file.\n`,
   rawUrl: () => "/favicon.svg",
+  sizes: async () => ({ old: 12_595, new: 15_462 }),
+  imageUrl: () => "/favicon.svg",
   lines: async (id, scope, path, _old, start, count, _pair, line) => {
     await new Promise((done) => setTimeout(done, 30)); // about what Git takes
     const f = filesOf(id, scope).find((f) => f.path === path);

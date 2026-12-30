@@ -12,6 +12,10 @@
   --plt-bg06: #ffffff; /* Text fields */
   --plt-bg07: #d9dde3; /* Band behind a repository name in the left pane */
 
+  /* Squares behind an image */
+  --plt-img01: #ffffff;
+  --plt-img02: #e8ebf0;
+
   /* Session tabs */
   --plt-tab01: #d9dde3; /* Closed tab */
   --plt-tab02: #e1e5eb; /* Closed tab, hover */

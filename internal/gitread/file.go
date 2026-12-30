@@ -1,7 +1,6 @@
 package gitread
 
 import (
-	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -40,19 +39,53 @@ var ErrNoFile = errors.New("This file is not here any more.") //nolint:staticche
 // ErrTooLarge is shown to people.
 var ErrTooLarge = errors.New("This file is too large to render.") //nolint:staticcheck
 
-// ReadRaw gives the content on the new side, for files that ReadFile can show.
-func ReadRaw(ctx context.Context, dir string, scope Scope, p Pair, path string, ignored bool, limit int) ([]byte, error) {
+// Sizes gives the bytes of a file before and after the change. nil means that
+// the file is not on that side. A renamed file needs its old path too.
+func Sizes(ctx context.Context, dir string, scope Scope, p Pair, path, oldPath string) (before, after *int64, err error) {
+	revs, err := revsOf(ctx, dir, scope, p)
+	if err != nil {
+		return nil, nil, err
+	}
+	if oldPath == "" {
+		oldPath = path
+	}
+	o, err := treeFile(ctx, dir, revs[0], oldPath)
+	if err != nil {
+		return nil, nil, err
+	}
+	n, err := newSide(ctx, dir, scope, revs, path)
+	if err != nil {
+		return nil, nil, err
+	}
+	if o.read != nil {
+		before = &o.size
+	}
+	if n.read != nil {
+		after = &n.size
+	}
+	return before, after, nil
+}
+
+func newSide(ctx context.Context, dir string, scope Scope, revs []string, path string) (source, error) {
+	if scope == Uncommitted {
+		return workFile(ctx, dir, path)
+	}
+	return treeFile(ctx, dir, revs[1], path)
+}
+
+// ReadRaw gives the content of one side, for files that ReadFile can show.
+func ReadRaw(ctx context.Context, dir string, scope Scope, p Pair, path string, old, ignored bool, limit int) ([]byte, error) {
 	revs, err := revsOf(ctx, dir, scope, p)
 	if err != nil {
 		return nil, err
 	}
 	var src source
-	if scope == Uncommitted {
-		src, err = workFile(ctx, dir, path)
+	if old {
+		src, err = treeFile(ctx, dir, revs[0], path)
 	} else {
-		src, err = treeFile(ctx, dir, revs[1], path)
+		src, err = newSide(ctx, dir, scope, revs, path)
 	}
-	if err == nil && src.read == nil && ignored && isIgnored(ctx, dir, path) {
+	if err == nil && src.read == nil && !old && ignored && isIgnored(ctx, dir, path) {
 		src, err = diskFile(dir, path)
 	}
 	if err != nil {
@@ -77,12 +110,7 @@ func ReadFile(ctx context.Context, dir string, scope Scope, p Pair, path, oldPat
 	if err != nil {
 		return nil, err
 	}
-	var src source
-	if scope == Uncommitted {
-		src, err = workFile(ctx, dir, path)
-	} else {
-		src, err = treeFile(ctx, dir, revs[1], path)
-	}
+	src, err := newSide(ctx, dir, scope, revs, path)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +184,7 @@ func ReadFile(ctx context.Context, dir string, scope Scope, p Pair, path, oldPat
 }
 
 func (w *WholeFile) fill(data []byte) {
-	if bytes.IndexByte(data[:min(len(data), 8000)], 0) >= 0 {
+	if isBinary(data) {
 		w.Binary = true
 		return
 	}

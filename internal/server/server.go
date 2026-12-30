@@ -60,6 +60,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/repos/{repo}/whole-file", s.withRepo(s.wholeFile))
 	mux.HandleFunc("GET /api/repos/{repo}/lines", s.withRepo(s.lines))
 	mux.HandleFunc("GET /api/repos/{repo}/raw", s.withRepo(s.raw))
+	mux.HandleFunc("GET /api/repos/{repo}/sizes", s.withRepo(s.sizes))
 	mux.HandleFunc("GET /api/repos/{repo}/comments-text", s.withRepo(s.commentsText))
 	mux.HandleFunc("PUT /api/repos/{repo}/viewed", s.withRepo(s.setViewed))
 	mux.HandleFunc("POST /api/repos/{repo}/comments", s.withRepo(s.addComment))
