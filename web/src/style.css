@@ -140,6 +140,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .repo-head > .find { position: absolute; top: calc(10.5 * var(--u) - 6.5px); right: 28px; }
 .expanded > .repo { padding-right: 58px; }
 .filter { display: block; width: calc(100% - 16px); height: var(--button); margin: 2px 8px 0; padding: 0 6px; border: 1px solid var(--plt-line01); border-radius: 5px; background: var(--plt-bg06); font-size: var(--plt-text11); }
+.open .filter { width: calc(100% - 14px); } /* the blue line takes 2px of the left margin */
 .repo-head:has(> .filter) { padding-bottom: 7px; }
 .repo ~ .menu { top: calc(10.5 * var(--u) + 19.5px); }
 .menu {
