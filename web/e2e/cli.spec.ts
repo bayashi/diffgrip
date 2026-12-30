@@ -1,3 +1,4 @@
+import { createServer, type AddressInfo } from "node:net";
 import { expect, test } from "./app";
 
 test("a start with a repository opens its diff in a new session", async ({ stopped: app, page }) => {
@@ -33,4 +34,22 @@ test("a repository given while diffgrip runs goes to the running app", async ({ 
 
   await tabs.getByText("From an agent", { exact: true }).click();
   await expect(page.getByRole("region", { name: "cart.txt" }).getByRole("row", { name: "banana" })).toBeVisible();
+});
+
+test("ports that are in use do not stop the start", async ({ stopped: app, page }) => {
+  const other = createServer();
+  await new Promise<void>((resolve) => other.listen(0, "127.0.0.1", resolve));
+  try {
+    const { port } = other.address() as AddressInfo;
+    await app.start(["--no-open", "--port", `${port}`, "--port-mcp", `${port}`]);
+
+    const used = Number(new URL(app.url).port);
+    expect(used).toBeGreaterThan(port);
+    expect(used).toBeLessThan(port + 10);
+    await expect.poll(() => app.output).toContain(`AI agents cannot connect: port ${port} is in use.`);
+    await page.goto(app.url);
+    await expect(page.getByRole("button", { name: "+Repo" })).toBeEnabled();
+  } finally {
+    other.close();
+  }
 });
