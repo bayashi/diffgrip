@@ -13,19 +13,11 @@
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** 是为你和你的 AI 智能体打造的多仓库 diff 查看器。
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="截图" />
-</p>
+## 亮点
 
 * 在本地浏览器中轻快运行
 * 每个任务一个标签页，可以并行推进多项工作

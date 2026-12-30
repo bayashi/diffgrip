@@ -13,19 +13,11 @@ Bahasa Indonesia |
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** adalah penampil diff multi-repo untuk Anda dan agen AI Anda.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="tangkapan layar" />
-</p>
+## Keunggulan
 
 * UI ringan dan lokal di browser
 * Satu tab per tugas, sehingga Anda bisa mengerjakan beberapa tugas secara paralel

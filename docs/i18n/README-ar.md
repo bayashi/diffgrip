@@ -15,19 +15,11 @@
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** عارض فروقات (diff) لعدة مستودعات، لك ولوكلاء الذكاء الاصطناعي لديك.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="لقطة شاشة" />
-</p>
+## المزايا
 
 * واجهة خفيفة ومحلية تعمل في المتصفح
 * تبويب لكل مهمة، لتعمل على عدة مهام بالتوازي

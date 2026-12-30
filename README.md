@@ -13,19 +13,11 @@ English |
 <a href="docs/i18n/README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** is a multi-repo diff viewer for you and your AI agents.
-
-<p align="center">
-<img src="screenshot/diffgrip-screenshot.png" alt="screenshot" />
-</p>
+## Features
 
 * Lightweight, local, browser-based UI
 * One tab per task, so you can work on several in parallel

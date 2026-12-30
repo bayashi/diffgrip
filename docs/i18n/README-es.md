@@ -13,19 +13,11 @@ Español |
 <a href="README-ko.md">한국어</a>
 </p>
 
-&nbsp;
-
 <p align="center">
-<img src="../../web/public/favicon.svg" width="64" height="64" alt="diffgrip">
+<img src="../../assets/diffgrip-ogp.png" alt="diffgrip" />
 </p>
 
-<h1 align="center">diffgrip</h1>
-
-**diffgrip** es un visor de diffs multirrepositorio para ti y tus agentes de IA.
-
-<p align="center">
-<img src="../../screenshot/diffgrip-screenshot.png" alt="captura de pantalla" />
-</p>
+## Puntos fuertes
 
 * Interfaz ligera y local en el navegador
 * Una pestaña por tarea, para trabajar en varias en paralelo
