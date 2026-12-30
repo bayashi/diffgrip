@@ -403,6 +403,8 @@ main { grid-area: 3 / 2; overflow-y: auto; scrollbar-gutter: stable; padding: 18
 .no-branches { padding: 0; }
 .no-branches p { margin: 0 0 10px; }
 p.empty { margin: 0; padding: 0; } /* starts where the first file would */
+.empty .switch { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.empty .switch:hover { color: var(--plt-ink01); }
 .error p { margin: 4px 0 0; }
 .error { padding: 10px 12px; border: 1px solid var(--plt-ink04); border-radius: 6px; color: var(--plt-ink04); }
 

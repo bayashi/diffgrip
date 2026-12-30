@@ -682,7 +682,10 @@ onBeforeUnmount(() => {
       <template v-if="repo">
         <CommitList v-if="branchState?.count && commitsOpen" :key="repoId" :state="branchState" :rows="settings.commitRows" :commit="commit" @commit="show(repoId, `commit:${$event}`)" />
         <p v-if="!diff && loading" class="empty">Loading…</p>
-        <p v-if="diff && !diff.files.length" class="empty">{{ scope === "uncommitted" ? "No uncommitted changes." : "No changes here." }}</p>
+        <p v-if="diff && !diff.files.length" class="empty">
+          {{ scope === "uncommitted" ? "No uncommitted changes." : "No changes here." }}
+          <button v-if="scope === 'uncommitted' && branchState?.count" class="switch" @click="chooseScope('branch')">Show branch changes</button>
+        </p>
         <p v-if="waiting.length" class="waiting">
           You have unsaved comments in
           <button v-for="w in waiting" :key="w" @click="w === 'uncommitted' || w === 'branch' ? chooseScope(w) : show(repoId, w)">{{ scopeName(w) }}</button>
