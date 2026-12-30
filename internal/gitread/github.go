@@ -7,18 +7,22 @@ import (
 	"strings"
 )
 
-// The ways to write a GitHub repository as a remote. What is before the host can
-// be a password, so it is never kept.
+// The ways to write a GitHub repository as a remote.
 var gitHubRemote = regexp.MustCompile(`^(?:https?://(?:[^/@]*@)?github\.com/|ssh://(?:[^/@]*@)?(?:ssh\.)?github\.com(?::\d+)?/|(?:[^/@:]*@)?github\.com:/?)([\w.-]+)/([\w.-]+?)(?:\.git)?/?$`)
 
 type gitHubRepo struct{ owner, name string }
 
-// gitHubURL is the page that compares the two branches on GitHub. It is "" when
-// one of them was not pushed there, as far as the last fetch or push knows.
-func gitHubURL(ctx context.Context, dir, into, from string) string {
+// gitHubRemotes gives the remotes that are on GitHub, by name.
+//
+// The URL of a remote can have a password in it. After a clone with an access
+// token, as in https://user:TOKEN@github.com/owner/repo.git, Git keeps that URL
+// in .git/config and "git remote -v" prints it as it is. So the output stays in
+// this function, and only the owner and the name of the repository leave it. Do
+// not return, log or put in an error the output or a URL from it.
+func gitHubRemotes(ctx context.Context, dir string) map[string]gitHubRepo {
 	out, err := run(ctx, dir, "remote", "-v")
-	if err != nil || !strings.Contains(out, "github.com") {
-		return ""
+	if err != nil {
+		return nil
 	}
 	remotes := map[string]gitHubRepo{}
 	for _, line := range strings.Split(out, "\n") {
@@ -26,6 +30,16 @@ func gitHubURL(ctx context.Context, dir, into, from string) string {
 		if m := gitHubRemote.FindStringSubmatch(strings.TrimSuffix(rest, " (push)")); m != nil {
 			remotes[name] = gitHubRepo{m[1], m[2]}
 		}
+	}
+	return remotes
+}
+
+// gitHubURL is the page that compares the two branches on GitHub. It is "" when
+// one of them was not pushed there, as far as the last fetch or push knows.
+func gitHubURL(ctx context.Context, dir, into, from string) string {
+	remotes := gitHubRemotes(ctx, dir)
+	if len(remotes) == 0 {
+		return ""
 	}
 	intoRepo, intoBranch, ok := pushed(ctx, dir, remotes, into)
 	if !ok {
