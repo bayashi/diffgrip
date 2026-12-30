@@ -57,6 +57,10 @@ func TestGuard(t *testing.T) {
 		"rebound host":   {"GET", func(r *http.Request) { r.Host = "evil.example:4977" }, 403},
 		"other origin":   {"POST", func(r *http.Request) { r.Header.Set("Origin", "http://evil.example") }, 403},
 		"other port":     {"GET", func(r *http.Request) { r.Header.Set("Origin", "http://127.0.0.1:1") }, 403},
+		"image or link":  {"GET", func(r *http.Request) { r.Header.Set("Sec-Fetch-Site", "cross-site") }, 403},
+		"other local":    {"GET", func(r *http.Request) { r.Header.Set("Sec-Fetch-Site", "same-site") }, 403},
+		"own page":       {"GET", func(r *http.Request) { r.Header.Set("Sec-Fetch-Site", "same-origin") }, 200},
+		"typed address":  {"GET", func(r *http.Request) { r.Header.Set("Sec-Fetch-Site", "none") }, 200},
 		"form-like body": {"POST", func(r *http.Request) { r.Header.Set("Content-Type", "text/plain") }, 415},
 	} {
 		if w := call(h, tc.method, "/api/sessions", "", tc.edit); w.Code != tc.want {
@@ -148,5 +152,16 @@ func TestNothingToCompare(t *testing.T) {
 		if w := call(h, "GET", repo+path, ""); w.Code != http.StatusConflict || !strings.Contains(w.Body.String(), "no commits yet") {
 			t.Errorf("%s: %d %s", path, w.Code, w.Body)
 		}
+	}
+}
+
+func TestFetchNeedsTheSetting(t *testing.T) {
+	h, repo := setup(t) // without a remote, so that a fetch does nothing
+	if w := call(h, "POST", repo+"/fetch", ""); w.Code != 403 {
+		t.Errorf("off: got %d %s", w.Code, w.Body)
+	}
+	call(h, "PUT", "/api/settings", `{"fetchOnReload":true}`)
+	if w := call(h, "POST", repo+"/fetch", ""); w.Code != 200 {
+		t.Errorf("on: got %d %s", w.Code, w.Body)
 	}
 }

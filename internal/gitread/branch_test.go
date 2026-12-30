@@ -175,3 +175,39 @@ func TestCommitScope(t *testing.T) {
 		t.Error("an unknown commit must fail")
 	}
 }
+
+func TestMerged(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	commit := func(names ...string) {
+		for _, name := range names {
+			write(t, dir, name, name+"\n")
+			git(t, dir, "add", ".")
+			git(t, dir, "commit", "-m", name)
+		}
+	}
+	git(t, dir, "init", "-b", "main")
+	commit("init")
+	for branch, files := range map[string][]string{
+		"merge": {"m1", "m2"}, "rebase": {"r1", "r2"}, "squash": {"s1"}, "squash2": {"t1", "t2"}, "open": {"o1"},
+	} {
+		git(t, dir, "switch", "-c", branch, "main")
+		commit(files...)
+	}
+	git(t, dir, "switch", "main")
+	git(t, dir, "merge", "--no-ff", "-m", "merge", "merge")
+	git(t, dir, "cherry-pick", "rebase~1", "rebase")
+	for _, branch := range []string{"squash", "squash2"} {
+		git(t, dir, "merge", "--squash", branch)
+		git(t, dir, "commit", "-m", branch)
+	}
+	git(t, dir, "branch", "fresh")
+	for from, want := range map[string]bool{
+		"merge": true, "rebase": true, "squash": true, "open": false, "main": false,
+		"squash2": false, "fresh": false, // these cannot be told apart from branches that are not merged
+	} {
+		if got, err := Merged(context.Background(), dir, Pair{Into: "main", From: from}); err != nil || got != want {
+			t.Errorf("%s: got %v, want %v, err %v", from, got, want, err)
+		}
+	}
+}
