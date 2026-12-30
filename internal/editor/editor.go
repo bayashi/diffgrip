@@ -70,6 +70,10 @@ func (c Command) Open(repo, file string, line int) error {
 	args, named := make([]string, len(c.Args)), false
 	for i, a := range c.Args {
 		args[i] = fill.Replace(a)
+		// An editor would take a file named "--something" as an option.
+		if strings.HasPrefix(a, "{file}") && strings.HasPrefix(name, "-") {
+			args[i] = "./" + args[i]
+		}
 		named = named || strings.Contains(a, "{path}")
 	}
 	if !named {
