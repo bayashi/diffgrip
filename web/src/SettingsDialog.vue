@@ -65,7 +65,7 @@ async function turn() {
           <input type="checkbox" :checked="settings.allFiles" @change="emit('change', { allFiles: ($event.target as HTMLInputElement).checked })" />
           Show all files by default
         </label>
-        <label class="number">
+        <label class="value-row">
           Commits shown without scrolling
           <input type="number" min="1" max="100" :value="settings.commitRows" @change="setRows" />
         </label>
@@ -91,6 +91,14 @@ async function turn() {
         <label class="check">
           <input type="checkbox" :checked="settings.editBinary" @change="emit('change', { editBinary: ($event.target as HTMLInputElement).checked })" />
           Show "Open in Editor" for binaries
+        </label>
+        <label class="value-row">
+          Tab Action Location
+          <select :value="settings.tabAction" @change="emit('change', { tabAction: ($event.target as HTMLSelectElement).value as Settings['tabAction'] })">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="menu">Menu only</option>
+          </select>
         </label>
       </SettingsSection>
       <EditorSetting @save="(command, args) => emit('editor', command, args)" />

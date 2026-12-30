@@ -49,8 +49,8 @@ export const draftsIn = (repo: string, scope: Scope) =>
 export const draftScopes = (repo: string) =>
   [...new Set(Object.entries(drafts).flatMap(([key, d]) => (key.startsWith(`${repo}/`) && d.body.trim() ? [key.split("/")[1] as Scope] : [])))];
 
-export function dropDrafts(repos: string[]) {
-  for (const key of Object.keys(drafts)) if (repos.some((r) => key.startsWith(`${r}/`))) setDraft(key);
+export function dropDrafts(session: string) {
+  for (const key of Object.keys(drafts)) if (key.startsWith(`${session}:`)) setDraft(key);
 }
 
 export const lineLabel = (side: Side, start: number, count: number) => `${side === "old" ? "Deleted " : ""}L${start}${count > 1 ? `-L${start + count - 1}` : ""}`;

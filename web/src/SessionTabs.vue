@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
-import type { Session } from "./api";
+import { api, type Session, type Settings } from "./api";
 import ConfirmDialog from "./ConfirmDialog.vue";
 import { vCloseMenu, vSelectText } from "./directives";
 import MenuIcon from "./MenuIcon.vue";
 
-const props = defineProps<{ sessions: Session[]; /** IDs, like current and target. */ unseen: string[]; current: string; target?: string; openCount: number; resolvedCount: number }>();
+const props = defineProps<{ sessions: Session[]; /** IDs, like current and target. */ unseen: string[]; current: string; target?: string; openCount: number; resolvedCount: number; /** Where each tab has its remove button. */ action: Settings["tabAction"] }>();
 const emit = defineEmits<{ select: [id: string]; create: []; rename: [id: string, name: string]; move: [id: string, before: string]; remove: [id: string] }>();
 
 const menu = ref(false);
@@ -16,6 +16,16 @@ function toggleMenu(e: MouseEvent) {
   menu.value = !menu.value;
 }
 const removing = ref<Session>(); // to confirm
+const counts = ref<{ open: number; resolved: number }>(); // of the comments in that session, undefined when unknown
+async function askRemove(p: Session) {
+  menu.value = false;
+  counts.value = { open: props.openCount, resolved: props.resolvedCount };
+  removing.value = p;
+  if (p.id === props.current) return;
+  counts.value = { open: 0, resolved: 0 };
+  const found = await api.sessionComments(p.id).catch(() => undefined);
+  if (removing.value === p) counts.value = found && { open: Object.values(found.counts).reduce((a, b) => a + b, 0), resolved: found.resolved };
+}
 const renaming = ref(""); // ID of the session whose tab has the field
 const name = ref("");
 
@@ -95,7 +105,7 @@ onBeforeUnmount(() => stop?.abort());
   <nav ref="bar" class="tabs" aria-label="Sessions">
     <div
       v-for="p in sessions" :key="p.id" class="tab"
-      :class="{ current: p.id === current, target: p.id === target, held: p.id === held?.id, before: p.id === spot?.id && !spot.after, after: p.id === spot?.id && spot.after }"
+      :class="[action, { current: p.id === current, target: p.id === target, held: p.id === held?.id, before: p.id === spot?.id && !spot.after, after: p.id === spot?.id && spot.after }]"
       :style="p.id === held?.id ? { transform: `translate(${held.dx}px, ${held.dy}px)` } : undefined" :data-session="p.id"
     >
       <form v-if="p.id === renaming" @submit.prevent="save">
@@ -103,6 +113,9 @@ onBeforeUnmount(() => stop?.abort());
       </form>
       <template v-else>
         <button class="tab-name" :aria-current="p.id === current" :title="p.name === p.id ? p.id : `${p.name} - ${p.id}`" @pointerdown="hold(p.id, $event)" @click="select(p.id)"><span v-if="unseen.includes(p.id)" class="unseen" role="img" aria-label="New:" />{{ p.name }}</button>
+        <button v-if="action !== 'menu'" class="tab-remove" :aria-label="`Remove session ${p.name}`" title="Remove session" @click="askRemove(p)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
+        </button>
       </template>
     </div>
     <div class="tabs-menu">
@@ -114,7 +127,7 @@ onBeforeUnmount(() => stop?.abort());
           <div role="group" :aria-label="open.name">
             <p class="menu-title" :title="open.name">{{ open.name }}</p>
             <button @click="start(open)">Rename</button>
-            <button @click="menu = false; removing = open">Remove</button>
+            <button @click="askRemove(open)">Remove</button>
           </div>
         </template>
       </div>
@@ -122,9 +135,9 @@ onBeforeUnmount(() => stop?.abort());
     <ConfirmDialog v-if="removing" :title="`Remove session ${removing.name}?`" action="Remove" @confirm="emit('remove', removing.id)" @close="removing = undefined">
       <p>
         This cannot be undone.<br />
-        <template v-if="openCount || resolvedCount">
+        <template v-if="!counts || counts.open || counts.resolved">
           The comments in this session will no longer be shown.<br />
-          ({{ openCount }} open, {{ resolvedCount }} resolved)<br />
+          <template v-if="counts">({{ counts.open }} open, {{ counts.resolved }} resolved)<br /></template>
         </template>
         Your repositories do not change.
       </p>

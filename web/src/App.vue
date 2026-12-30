@@ -336,9 +336,8 @@ const moveSession = async (id: string, before: string) => {
   if (!(await attempt(() => api.moveSession(id, before)))) await reloadSessions();
 };
 const removeSession = async (id: string) => {
-  const ids = repos.value.map((r) => r.id);
   if (!(await attempt(() => api.removeSession(id)))) return;
-  dropDrafts(ids);
+  dropDrafts(id);
   pairsOf.delete(id);
   lastRepo.delete(id);
   await reloadSessions();
@@ -507,7 +506,7 @@ async function openFile(id: string, path: string) {
   fileViews.get(path)?.reveal();
 }
 
-const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, commitRows: 5, fetchOnReload: false });
+const settings = ref<Settings>({ sidebarWidth: 350, branchSort: "recent", session: "", theme: "system", fontSize: 14, ignoreSpace: false, diffView: "unified", stickyHeader: true, markUnseen: true, showSpaces: false, allFiles: false, editBinary: false, tabAction: "left", commitRows: 5, fetchOnReload: false });
 const pane = ref<HTMLElement>();
 const paneWidth = ref(0);
 const roomy = computed(() => paneWidth.value >= 800);
@@ -631,7 +630,7 @@ onBeforeUnmount(() => {
       <GearIcon />
     </button>
     <SessionTabs
-      :sessions="sessions ?? []" :unseen="unseen" :current="session" :target="target" :open-count="openCount" :resolved-count="resolvedInSession"
+      :sessions="sessions ?? []" :unseen="unseen" :current="session" :target="target" :open-count="openCount" :resolved-count="resolvedInSession" :action="settings.tabAction"
       @select="openSession" @create="createSession" @rename="renameSession" @move="moveSession" @remove="removeSession"
     />
 
