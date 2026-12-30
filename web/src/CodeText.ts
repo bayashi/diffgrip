@@ -27,7 +27,7 @@ const CodeText: FunctionalComponent<{ line: Line; parts?: ThemedToken[]; marks?:
   const shown = marks?.length ? cut(plain, marks) : plain;
   return [
     h("span", { class: "sign" }, SIGNS[line.kind]),
-    shown.map((p, i) => (p.colored || p.changed ? h("span", { key: i, class: { tok: p.colored, changed: p.changed }, style: p.style }, seen(p.text)) : seen(p.text))),
+    shown.map((p, i) => (p.colored || p.changed ? h("span", { key: i, class: { tok: p.colored, changed: p.changed }, style: p.style }, seen(p.text, true)) : seen(p.text, true))),
   ];
 };
 CodeText.props = ["line", "parts", "marks"];

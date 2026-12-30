@@ -125,12 +125,12 @@ func TestTreeFiles(t *testing.T) {
 func TestSettings(t *testing.T) {
 	h, repo := setup(t)
 	get := func() string { return strings.TrimSpace(call(h, "GET", "/api/settings", "").Body.String()) }
-	if got := get(); got != `{"sidebarWidth":350,"branchSort":"recent","session":"","theme":"system","fontSize":14,"ignoreSpace":false,"diffView":"unified","stickyHeader":true,"markUnseen":true,"allFiles":false,"editBinary":false}` {
+	if got := get(); got != `{"sidebarWidth":350,"branchSort":"recent","session":"","theme":"system","fontSize":14,"ignoreSpace":false,"diffView":"unified","stickyHeader":true,"markUnseen":true,"showSpaces":false,"allFiles":false,"editBinary":false}` {
 		t.Errorf("defaults: %s", got)
 	}
 	call(h, "PUT", "/api/settings", `{"sidebarWidth":9999,"branchSort":"name","session":""}`)
 	call(h, "PATCH", repo+"/view", `{"allFiles":true}`)
-	if got := get(); got != `{"sidebarWidth":800,"branchSort":"name","session":"","theme":"system","fontSize":14,"ignoreSpace":false,"diffView":"unified","stickyHeader":true,"markUnseen":true,"allFiles":false,"editBinary":false}` {
+	if got := get(); got != `{"sidebarWidth":800,"branchSort":"name","session":"","theme":"system","fontSize":14,"ignoreSpace":false,"diffView":"unified","stickyHeader":true,"markUnseen":true,"showSpaces":false,"allFiles":false,"editBinary":false}` {
 		t.Errorf("saved: %s", got)
 	}
 	if w := call(h, "GET", "/api/sessions", ""); !strings.Contains(w.Body.String(), `"name":"p"`) {

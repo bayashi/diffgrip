@@ -396,6 +396,7 @@ type UI struct {
 	DiffView     string `json:"diffView"` // "unified" or "split"
 	StickyHeader bool   `json:"stickyHeader"`
 	MarkUnseen   bool   `json:"markUnseen"` // invisible characters
+	ShowSpaces   bool   `json:"showSpaces"`
 	AllFiles     bool   `json:"allFiles"`   // for repositories where the person did not choose
 	EditBinary   bool   `json:"editBinary"` // Open in Editor for binary files
 }
@@ -445,6 +446,7 @@ func (s *Store) EditUI(edit func(*UI) error) error {
 		m["ignoreSpace"] = ui.IgnoreSpace
 		m["stickyHeader"] = ui.StickyHeader
 		m["markUnseen"] = ui.MarkUnseen
+		m["showSpaces"] = ui.ShowSpaces
 		m["allFiles"] = ui.AllFiles
 		m["editBinary"] = ui.EditBinary
 		if ui.DiffView == "unified" || ui.DiffView == "split" {

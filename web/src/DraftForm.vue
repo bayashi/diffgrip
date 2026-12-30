@@ -42,7 +42,7 @@ async function save() {
 <template>
   <form v-if="draft" class="comment" @submit.prevent="save">
     <header><span class="where">{{ lineLabel(draft.side, draft.startLine, draft.code.length) }}</span></header>
-    <pre v-if="showCode && draft.code.some((l) => l.trim())" class="quote"><SeenText :text="draft.code.join('\n')" /></pre>
+    <pre v-if="showCode && draft.code.some((l) => l.trim())" class="quote"><SeenText code :text="draft.code.join('\n')" /></pre>
     <span class="field">
       <textarea
         ref="area" :value="draft.body" rows="3" aria-label="New comment" :readonly="saving"
