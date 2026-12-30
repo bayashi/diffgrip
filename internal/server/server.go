@@ -58,6 +58,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/repos/{repo}/ignored-folder", s.withRepo(s.ignoredFolder))
 	mux.HandleFunc("GET /api/repos/{repo}/branches", s.withRepo(s.branches))
 	mux.HandleFunc("GET /api/repos/{repo}/branch-state", s.withRepo(s.branchState))
+	mux.HandleFunc("GET /api/repos/{repo}/merged", s.withRepo(s.merged))
 	mux.HandleFunc("GET /api/repos/{repo}/diff", s.withRepo(s.diff))
 	mux.HandleFunc("GET /api/repos/{repo}/diff-state", s.withRepo(s.diffState))
 	mux.HandleFunc("GET /api/repos/{repo}/diff-file", s.withRepo(s.diffFile))
@@ -232,6 +233,16 @@ func (s *Server) branchState(w http.ResponseWriter, r *http.Request, at place) {
 		return
 	}
 	reply(w, http.StatusOK, state)
+}
+
+// It is not part of branchState, because it can take longer in a large repository.
+func (s *Server) merged(w http.ResponseWriter, r *http.Request, at place) {
+	done, err := gitread.Merged(r.Context(), at.root, at.pair(r))
+	if err != nil {
+		diffError(w, err)
+		return
+	}
+	reply(w, http.StatusOK, done)
 }
 
 func (s *Server) noSpace() bool {

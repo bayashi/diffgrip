@@ -36,6 +36,8 @@ const scope = ref<Scope>("uncommitted");
 const diff = shallowRef<Diff>(); // it can have very many lines
 const viewing = ref(""); // the path of the file that is open by itself, over the diff
 const branchState = ref<BranchState>(); // does not depend on the scope
+const mergedPair = ref(""); // the last two branches that were found to be merged
+const pairName = (b?: BranchState) => (b?.into ? [repoId.value, b.into, b.from].join("\n") : "none");
 const commitsOpen = ref(true);
 const pairs = ref<Record<string, Pair>>({}); // repository → branches chosen to compare, in this session
 const pairsOf = new Map<string, Record<string, Pair>>(); // the same for all sessions
@@ -100,7 +102,16 @@ async function loadDiff() {
   try {
     const pair = pairs.value[repoId.value];
     const state = api.branchState(repoId.value, pair).catch(() => undefined);
-    void state.then((b) => id === diffRequest && (branchState.value = b));
+    void state.then(async (b) => {
+      if (id !== diffRequest) return;
+      branchState.value = b;
+      if (!b?.into) return;
+      const name = pairName(b);
+      const yes = await api.merged(repoId.value, { into: b.into, from: b.from }).catch(() => false);
+      if (id !== diffRequest) return;
+      if (yes) mergedPair.value = name;
+      else if (mergedPair.value === name) mergedPair.value = "";
+    });
     const d = await api.diff(repoId.value, scope.value, pair);
     if (id !== diffRequest) return; // a newer request replaced this one
     if (d.ignoreSpace !== diff.value?.ignoreSpace) lazy.reset(); // the lines differ, but not the hashes
@@ -639,7 +650,7 @@ onBeforeUnmount(() => {
         <button :aria-pressed="scope === 'branch' || !!listed" title="Changes committed on this branch" @click="chooseScope('branch')">Branch</button>
         <button v-if="commit" aria-pressed="true" class="hash">{{ commit.slice(0, 7) }}</button>
       </div>
-      <BranchBar v-if="branchState" :key="repoId" :repo="repoId" :state="branchState" :sort="settings.branchSort" :open="commitsOpen && !viewing" @toggle="toggleCommits" @compare="compare" @sort="changeSettings({ branchSort: $event })" />
+      <BranchBar v-if="branchState" :key="repoId" :repo="repoId" :state="branchState" :merged="mergedPair === pairName(branchState)" :sort="settings.branchSort" :open="commitsOpen && !viewing" @toggle="toggleCommits" @compare="compare" @sort="changeSettings({ branchSort: $event })" />
       <span class="space" />
       <span v-if="diff?.files.length" class="progress" :style="{ '--seen': `${(viewedCount / diff.files.length) * 100}%` }" title="Files you marked as Viewed">Viewed <b>{{ viewedCount }}</b> of {{ diff.files.length }} {{ diff.files.length === 1 ? "file" : "files" }}</span>
       <label v-if="resolvedCount && !viewing"><input v-model="showResolved" type="checkbox" /> Show {{ resolvedCount }} resolved</label>

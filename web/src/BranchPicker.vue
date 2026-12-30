@@ -4,7 +4,7 @@ import { api, type BranchSort } from "./api";
 import { vCloseMenu, vSelectText } from "./directives";
 import { errorText } from "./errors";
 
-const props = defineProps<{ repo: string; label: string; value: string; current: string; sort: BranchSort }>();
+const props = defineProps<{ repo: string; label: string; value: string; current: string; sort: BranchSort; /** What the color for a merged branch means. */ note?: string }>();
 const emit = defineEmits<{ pick: [name: string]; sort: [by: BranchSort] }>();
 
 const open = ref(false);
@@ -38,7 +38,7 @@ function pick(name?: string) {
 
 <template>
   <span class="picker-at">
-    <button class="branch" :class="{ here: value === current }" :aria-label="`${label}: ${value || 'choose a branch'}`" :aria-expanded="open" :title="value" @click="toggle">
+    <button class="branch" :class="{ here: value === current, merged: note }" :aria-label="`${label}: ${value || 'choose a branch'}${note ? `. ${note}` : ''}`" :aria-expanded="open" :title="note ? `${value}\n${note}` : value" @click="toggle">
       <span>{{ value || "choose a branch" }}</span> <span aria-hidden="true">▾</span>
     </button>
     <span v-if="open" v-close-menu="() => (open = false)" class="menu branches">
