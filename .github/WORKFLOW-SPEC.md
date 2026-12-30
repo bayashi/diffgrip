@@ -5,4 +5,4 @@
 | Windows     | no         | yes                    | no  |
 | macOS Arm   | no         | yes                    | no  |
 | macOS Intel | no         | no                     | no  |
-| Linux       | no         | yes                    | no  |
+| Linux       | no         | yes                    | yes |
